@@ -7,7 +7,7 @@
      vive solo en memoria; al terminar lo detiene y borra su carpeta de datos.
    - Sin -TempServer: usa un PostgreSQL local que ya tengas (se te pide su contraseña de forma oculta).
   Uso:
-    .\verify-restore.ps1 -PgBin "D:\tools\pgsql\bin" -DumpFile "D:\...\kolla_full_XXXX.dump" -TempServer
+    .\verify-restore.ps1 -PgBin "D:\tools\postgresql-17.12\bin" -DumpFile "D:\...\kolla_full_XXXX.dump" -TempServer
 #>
 param(
   [Parameter(Mandatory)][string]$DumpFile,

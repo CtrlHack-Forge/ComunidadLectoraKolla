@@ -1,4 +1,4 @@
-# K0-08 — Respaldo completo de PostgreSQL y verificación de restauración
+﻿# K0-08 — Respaldo completo de PostgreSQL y verificación de restauración
 
 - Fecha: 2026-11-18 · Proyecto: `qiolmvlqilnxqrbrkzux` ("Kolla", us-east-1, PostgreSQL 17.6, **plan Free**).
 - Estado: **PROCEDIMIENTO PREPARADO. El respaldo completo NO existe todavía.** Requiere acción de la persona propietaria (§4).
@@ -43,7 +43,7 @@
 
 | Script | Cambio | Motivo |
 |---|---|---|
-| `backup-kolla.ps1` | Parámetro `-PgBin "D:\tools\pgsql\bin"` | Usar las herramientas del zip **sin tocar el PATH** del sistema (solo el proceso) |
+| `backup-kolla.ps1` | Parámetro `-PgBin "D:\tools\postgresql-17.12\bin"` | Usar las herramientas del zip **sin tocar el PATH** del sistema (solo el proceso) |
 | `backup-kolla.ps1` | Parámetro `-ConnectOnly` + consulta de comprobación | Verificar conexión y permisos **sin crear ningún archivo** (consulta de solo lectura ya validada contra la base real: usuario `postgres`, `bypass_rls=true`, `puede_leer_auth_users=true`, 6 usuarios, 11 historias, 0 relaciones sin SELECT) |
 | `backup-kolla.ps1` | Rechaza el host `db.*.supabase.co` | Es solo IPv6; evita un fallo confuso |
 | `backup-kolla.ps1` | Muestra la ruta, versión y **firma digital** de `pg_dump.exe` | Comprobar que el binario descargado es el esperado |
@@ -52,6 +52,25 @@
 | `verify-restore.ps1` | Se comparan huellas con la huella de producción **tomada en el momento del respaldo** | Evita falsos negativos por actividad de la app |
 | Ambos | Sin contraseñas en texto plano: entrada oculta (`SecureString`), `PGPASSWORD` solo en el proceso y se elimina en `finally`; el único archivo temporal (`initdb --pwfile`) se borra al instante | Requisito de seguridad |
 | Ambos | Codificación UTF-8 con BOM y análisis sintáctico: **0 errores** (no ejecutados) | PowerShell 5.1 |
+
+---
+
+## 0.6 Actualización v3 (2026-11-18) — herramientas descargadas y verificadas (autorizado por el propietario)
+
+| Comprobación | Resultado |
+|---|---|
+| Origen | Enlace "Binaries from installer, Version 17.12, Windows x86-64" de https://www.enterprisedb.com/download-postgresql-binaries (enlazada desde postgresql.org/download/windows) → `get.enterprisedb.com`; certificado TLS válido para ese host |
+| Archivo | `postgresql-17.12-1-windows-x64-binaries.zip`, 386.263.884 B |
+| SHA-256 calculado | `a2cd8a774389347b70be7748ac4a37ef43cb6ee539c5fc3e85ae264b15e4a04c` = **el publicado por EDB** (`.sha256`); MD5 `8bee5128…350d30` también coincide |
+| Inspección previa | 22.221 entradas; raíz única `pgsql/`; 0 rutas absolutas o con `..`; 961 MB descomprimido (pgAdmin 4 = 779 MB) |
+| Extracción | `D:\tools\postgresql-17.12\` con `bin`, `lib`, `share` y licencias (1.574 archivos, **136,7 MB**). No se extrajo pgAdmin, `doc`, `include` ni StackBuilder. El zip se conserva |
+| Firma digital | `Valid`, CN = EnterpriseDB Corporation, en `pg_dump`, `pg_restore`, `psql`, `pg_dumpall`, `initdb`, `pg_ctl`, `postgres` |
+| Funcionamiento | `pg_dump`, `pg_restore`, `psql`, `initdb`, `pg_ctl`, `postgres` → **17.12** (solo `--version`; código 0) |
+| Sistema | 0 servicios de PostgreSQL; `D:\tools` no está en el PATH; registro y archivos preexistentes sin tocar |
+| Conexión a Supabase / respaldo / restauración | **No realizados** |
+
+Ruta para los scripts: `-PgBin "D:\tools\postgresql-17.12\bin"`.
+*Nota:* el SHA-256 lo publica EDB en el mismo servidor que el zip (prueba de integridad, no de procedencia independiente); la procedencia se apoya en la firma digital válida de los ejecutables.
 
 ---
 
@@ -105,17 +124,17 @@ Respaldo existente: `D:\VEXORA\FOREGE\backups\kolla-supabase-2026-11-18\data.jso
 ### 4.2 Obtener las herramientas (requiere TU aprobación; **no se ha descargado nada**) — *versión v2: zip oficial, sin instalador*
 1. Descarga `postgresql-17.12-1-windows-x64-binaries.zip` (≈ 368 MiB) desde la URL de §0.2. Guárdalo en `D:\tools\` (u otra carpeta fuera del repo).
 2. Calcula su SHA-256 (`Get-FileHash`) y **anótalo**: EDB no publica una suma en la página; sirve para dejar constancia de lo que se usó.
-3. Extráelo (`tar -xf` o `Expand-Archive`) en `D:\tools\`. Debería crearse `D:\tools\pgsql\bin\pg_dump.exe` *(estructura sin verificar)*. Opcional para ahorrar espacio: extraer solo `pgsql\bin`, `pgsql\lib` y `pgsql\share`.
-4. No toques el PATH. Los scripts reciben `-PgBin "D:\tools\pgsql\bin"`.
+3. Extráelo (`tar -xf` o `Expand-Archive`) en `D:\tools\`. Debería crearse `D:\tools\postgresql-17.12\bin\pg_dump.exe` *(estructura sin verificar)*. Opcional para ahorrar espacio: extraer solo `pgsql\bin`, `pgsql\lib` y `pgsql\share`.
+4. No toques el PATH. Los scripts reciben `-PgBin "D:\tools\postgresql-17.12\bin"`.
 5. Al terminar todo: borra `D:\tools\pgsql` (y el zip si quieres).
 
 ### 4.3 Hacer el respaldo
 ```powershell
 cd D:\VEXORA\FOREGE\ComunidadLectoraKolla\docs\db\backup
 # Paso A — solo comprobar conexión y permisos (NO crea archivos):
-.\backup-kolla.ps1 -PgBin "D:\tools\pgsql\bin" -ConnectOnly
+.\backup-kolla.ps1 -PgBin "D:\tools\postgresql-17.12\bin" -ConnectOnly
 # Paso B — si el paso A salió bien, el respaldo real:
-.\backup-kolla.ps1 -PgBin "D:\tools\pgsql\bin"
+.\backup-kolla.ps1 -PgBin "D:\tools\postgresql-17.12\bin"
 ```
 El script pide: carpeta de salida (**fuera del repo**), host, usuario y contraseña (oculta; no se guarda). Genera, en esa carpeta:
 
@@ -137,7 +156,7 @@ Si `pg_dump` da un error de **permisos sobre el esquema `auth`**, **no sigas**: 
 Principio: restaurar **solo en tu PostgreSQL local** (localhost), en una base nueva `kolla_restore_test`, y comparar *huellas* contra producción.
 
 ```powershell
-.\verify-restore.ps1 -PgBin "D:\tools\pgsql\bin" -DumpFile "D:\...\kolla_full_<fecha>.dump" -TempServer
+.\verify-restore.ps1 -PgBin "D:\tools\postgresql-17.12\bin" -DumpFile "D:\...\kolla_full_<fecha>.dump" -TempServer
 ```
 Garantías del script: **rechaza cualquier host que no sea localhost** (nunca usa credenciales de producción); con `-TempServer` crea un servidor portátil en `%TEMP%\kolla_pg_restore_test`, solo en `127.0.0.1:55433`, con contraseña aleatoria en memoria, y al terminar lo detiene y pide confirmación para borrar la carpeta de datos; crea una base nueva (si existe, pide confirmación escrita antes de borrarla); registra todos los errores de `pg_restore` en un log.
 

@@ -8,9 +8,9 @@
 
   Uso:
     # 1) Solo comprobar conexión y permisos (NO crea ningún respaldo):
-    .\backup-kolla.ps1 -PgBin "D:\tools\pgsql\bin" -ConnectOnly
+    .\backup-kolla.ps1 -PgBin "D:\tools\postgresql-17.12\bin" -ConnectOnly
     # 2) Respaldo real:
-    .\backup-kolla.ps1 -PgBin "D:\tools\pgsql\bin"
+    .\backup-kolla.ps1 -PgBin "D:\tools\postgresql-17.12\bin"
   -PgBin  Carpeta con pg_dump/psql/pg_restore (p. ej. el zip oficial descomprimido). Solo afecta a este
           proceso; NO modifica el PATH del sistema. Si ya están en el PATH, puede omitirse.
 #>
