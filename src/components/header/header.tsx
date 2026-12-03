@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 import logoCompleto from '../../../public/logoCompleto.png';
 import minilogo from '../../../public/minilogo.png';
-import Link from 'next/link';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { NavigationMenu, NavigationMenuList } from '../ui/navigation-menu';
@@ -26,10 +26,7 @@ import styles from './styles/header.module.css';
 // 👇 Asegúrate de tener este hook en tu AuthContext de Firebase
 import { useAuth } from '@/context/AuthContext';
 
-interface MenuItem {
-  title: string;
-  href: string;
-}
+import { MenuItem } from './data';
 
 const Header: React.FC = () => {
   const { user, logout } = useAuth(); // <- estado de Firebase
