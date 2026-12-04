@@ -74,6 +74,58 @@ Ruta para los scripts: `-PgBin "D:\tools\postgresql-17.12\bin"`.
 
 ---
 
+## 0.7 Corrección v4 (2026-11-18) — error al ejecutar `backup-kolla.ps1 -ConnectOnly`
+
+**Síntoma (reportado por el propietario):**
+```
+psql: precaución: se ignoró argumento extra «postgres» en línea de órdenes
+psql: error: no se pudo traducir el nombre «--port» a una dirección: Name or service not known
+```
+**Causa raíz (reproducida localmente, sin Supabase):** el script armaba los argumentos como `@('--host',$dbHost,'--port','5432','--username',$dbUser,'--dbname','postgres')`. **PowerShell 5.1 elimina los argumentos vacíos** al llamar a un `.exe`. Con host **y** usuario vacíos, `psql` recibía `--host --port 5432 --username --dbname postgres`: tomaba `--port` como nombre de host y `postgres` quedaba como argumento sobrante. Con host y usuario vacíos el mensaje es idéntico al reportado (probado; otras combinaciones dan mensajes distintos). Es decir, **al ejecutar, el script no recibió host ni usuario**.
+*(Por qué estaban vacíos no se puede saber desde aquí: lo más probable es que se pulsó Enter sin pegar el valor, o que el script se lanzó en una ventana que no permite escribir —p. ej. desde un comando que redirige la entrada—. El script v4 detecta ambos casos y se detiene con un mensaje claro antes de intentar conectar.)*
+
+**Otros defectos del mismo tipo hallados y corregidos al revisar todas las llamadas (`psql`, `pg_dump`, `pg_restore`, `initdb`, `pg_ctl`):**
+1. Todas las llamadas usaban la misma construcción (`@conn` / `@c`) → mismo riesgo. *Corregido.*
+2. `pg_restore --verbose *> log` con `$ErrorActionPreference='Stop'`: lo que un `.exe` escribe por stderr **lanza una excepción terminante** en PowerShell 5.1 (reproducido). Habría abortado la restauración en la primera línea de `--verbose`. *Corregido.*
+3. El operador `>`/`*>` de PowerShell 5.1 escribe **UTF-16**; las huellas y el inventario habrían quedado en una codificación incómoda. *Corregido: se usa `psql -o`, `pg_restore --list --file=` y `Out-File -Encoding utf8`.*
+4. Comprobaciones de código de salida ausentes o mal ubicadas tras `Remove-Item`/`Out-Null`. *Corregido.*
+
+**Cambios (solo los necesarios):**
+
+| Archivo | Cambio |
+|---|---|
+| `kolla-pg-helpers.ps1` (**nuevo**) | Funciones compartidas: `New-PgConnArgs` (forma `--opcion=valor`, rechaza valores vacíos), `Invoke-Pg` (rechaza argumentos vacíos, trabaja con `ErrorActionPreference='Continue'`, devuelve `ExitCode`/`Output`, log UTF-8), `Read-RequiredText`, `Test-PgHostName`, `Test-PgUserName`, `ConvertTo-CleanInput` |
+| `backup-kolla.ps1` | Usa los helpers; parámetros opcionales `-DbHost` y `-DbUser` (datos **no** secretos); valida host/usuario (formato, no vacío, no `db.*.supabase.co`); **exige ventana interactiva**; rechaza contraseña vacía; muestra un **resumen no secreto** antes de conectar (`host=… puerto=… usuario=… contraseña=(oculta, N caracteres)`); `psql -X` primero; salidas con `-o`/`--file=` |
+| `verify-restore.ps1` | Usa los helpers; mismas protecciones; `pg_restore --verbose` registrado en log UTF-8 sin excepciones; comprueba el código de salida de cada paso |
+
+**Pruebas locales realizadas (sin conectar a Supabase; hosts falsos `.invalid`, puerto cerrado y un servidor TCP falso local):**
+
+| Prueba | Resultado |
+|---|---|
+| Reproducir el error original (host/usuario vacíos) | **Reproducido** con el mensaje exacto |
+| Validación de entradas y construcción de argumentos (22 comprobaciones) | **22/22 OK** |
+| `psql`, `pg_dump` (completo y esquema), `pg_restore` (`--dbname`, `--list --file`) con los binarios reales 17.12: ¿aceptan todas las opciones? | Sí: el único fallo es de conexión/archivo inexistente, nunca "opción no reconocida" ni "argumento extra" |
+| Cadena SQL multilínea con comillas simples pasada a `-c` | Llega íntegra (1 argumento, con saltos de línea) |
+| Guardas de los scripts completos (ventana no interactiva, sin contraseña, host directo IPv6, host mal formado, host no local, dump inexistente) | Todas se detienen con mensaje claro **antes** de conectar; no se creó ningún archivo ni servidor |
+| **Contraseña** (valor de mentira `CANARY-…` en `PGPASSWORD`): salidas capturadas, logs, mensajes de error, transcripción de PowerShell, historial (`Get-History` y PSReadLine), archivos creados | **No aparece en ninguna** |
+| Línea de comandos de un `psql` **en ejecución** (retenido por un servidor TCP falso en 127.0.0.1) | `psql.exe -X --host=127.0.0.1 --port=55999 --username=postgres.test --dbname=postgres -c SELECT 1` — **sin contraseña** |
+| `PGPASSWORD` tras cada ejecución | Eliminada (no queda en el entorno del proceso, usuario ni máquina) |
+
+**Límites de estas pruebas (honestidad):** no se probó el inicio de sesión real ni el mensaje exacto de error de Supabase ante una contraseña incorrecta (psql no imprime la contraseña, pero eso no se ha observado contra un servidor real); no se probó la lectura interactiva con `Read-Host` (la ventana de pruebas no es interactiva), solo las protecciones que la rodean; no se levantó el servidor temporal de `verify-restore.ps1` ni se ejecutó ningún respaldo/restauración.
+
+**Comando para reintentar** (en una ventana de PowerShell **normal**, p. ej. Windows Terminal; no desde un comando que redirija la entrada):
+```powershell
+cd D:\VEXORA\FOREGE\ComunidadLectoraKolla\docs\db\backup
+.\backup-kolla.ps1 -PgBin "D:\tools\postgresql-17.12\bin" -ConnectOnly
+```
+Pedirá host, usuario y contraseña. Antes de conectar mostrará el resumen no secreto; **comprueba que host y usuario no salgan vacíos**. Alternativa: pasar host y usuario como parámetros (no son secretos):
+```powershell
+.\backup-kolla.ps1 -PgBin "D:\tools\postgresql-17.12\bin" -ConnectOnly -DbHost "<host-del-pooler>" -DbUser "postgres.<ref>"
+```
+Si Windows bloquea el script por la política de ejecución, usa: `powershell -ExecutionPolicy Bypass -File .\backup-kolla.ps1 -PgBin "D:\tools\postgresql-17.12\bin" -ConnectOnly`.
+
+---
+
 ## 1. Qué cubre y qué no cubre el respaldo actual
 
 Respaldo existente: `D:\VEXORA\FOREGE\backups\kolla-supabase-2026-11-18\data.json` (39.658 B, SHA-256 `21ea42d038f33581685fbfed6402ff2242be73b8a2e88f0e49ee508d7e180560`).
