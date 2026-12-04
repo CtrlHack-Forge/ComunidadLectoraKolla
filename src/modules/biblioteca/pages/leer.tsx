@@ -55,7 +55,7 @@ export default function LeerPage() {
 
     (async () => {
       const { data, error } = await supabase
-        .from<Chapter>('chapters')
+        .from('chapters')
         .select('*')
         .eq('story_id', storyId)
         .order('chapter_number', { ascending: true });
@@ -100,7 +100,7 @@ export default function LeerPage() {
             chapter_id: chapterId,
             percentage: overall,
           },
-          { onConflict: ['user_id', 'story_id'] }
+          { onConflict: 'user_id,story_id' }
         );
       }
     },
@@ -163,7 +163,7 @@ export default function LeerPage() {
       <div className="leer-book-progress">
         <small>Progreso del libro</small>
         <div className="leer-bar-row">
-          <div className="leer-progress" style={{ ['--progress' as any]: `${bookPercentage}%` }}></div>
+          <div className="leer-progress" style={{ '--progress': `${bookPercentage}%` } as React.CSSProperties}></div>
           <span className="leer-pct">{bookPercentage}%</span>
         </div>
       </div>
@@ -208,7 +208,7 @@ export default function LeerPage() {
 
           <div className="leer-chapter-progress">
             <small>Progreso del capítulo</small>
-            <div className="leer-progress" style={{ ['--progress' as any]: `${chapterPercentage}%` }}></div>
+            <div className="leer-progress" style={{ '--progress': `${chapterPercentage}%` } as React.CSSProperties}></div>
 
             <div className="leer-save-wrap">
               {/*<button className="outline glass" onClick={saveManual}>Guardar</button>

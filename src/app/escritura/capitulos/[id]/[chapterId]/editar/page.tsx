@@ -4,11 +4,11 @@ import Footer from "@/components/footer/footer";
 import EditarCapitulo from "@/modules/escritura/pages/editarCapitulo";
 
 interface Props {
-  params: { id: string; chapterId: string };
+  params: Promise<{ id: string; chapterId: string }>;
 }
 
-export default function Page({ params }: Props) {
-  const { id, chapterId } = params;
+export default async function Page({ params }: Props) {
+  const { id, chapterId } = await params;
   return (
     <div className="flex flex-col min-h-screen">
       <Header />

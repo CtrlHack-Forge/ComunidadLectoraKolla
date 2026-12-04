@@ -1,7 +1,7 @@
 /* src/modules/registro/Register.module.css */
 
 /* ===== Paleta (ajústala si quieres la de EMI/KOLLA) ===== */
-:root {
+.container {
   --bg: #070b12;
   --surface: #0e1523;
   --primary: #4f7dff;
