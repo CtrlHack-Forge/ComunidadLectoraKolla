@@ -1,105 +1,98 @@
+"use client";
+
 import React from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
 import Stars from "./Stars";
-
-// =====================================================
-// 🎨 Paleta (puedes ajustar estos tokens a tu gusto/EMI)
-// =====================================================
-const palette = {
-  card: "bg-neutral-900",
-  border: "border-neutral-700",
-  surface: "bg-neutral-800",
-  muted: "text-neutral-400",
-  text: "text-neutral-100",
-  primaryBg: "bg-emerald-500/10",
-  primary: "text-emerald-400",
-};
+import "../styles/BookCard.css";
 
 export type Book = {
   id: string;
   title: string;
   author: string;
-  genres: string[]; // e.g., ["Fantasía", "Romance"]
-  tags: string[];   // e.g., ["BL", "Dark", "Spicy"]
-  cover?: string;   // URL opcional
-  rating?: number;  // 0..5
+  genres: string[];
+  tags: string[];
+  cover?: string;
+  rating?: number;
 };
 
 interface BookCardProps {
   book: Book;
 }
 
-export default function BookCard({ book }: BookCardProps) {
+const BookCard: React.FC<BookCardProps> = ({ book }) => {
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 12, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 12, scale: 0.98 }}
-      transition={{ type: "spring", stiffness: 260, damping: 24 }}
-      className={`group relative overflow-hidden rounded-2xl border ${palette.border} ${palette.card}`}
-    >
-      <div className="grid grid-cols-[112px_1fr] gap-4 p-4">
-        {/* Portada */}
-        <div className="relative">
-          <div className="aspect-[2/3] overflow-hidden rounded-xl">
+    <motion.article className="book-card" aria-labelledby={`book-title-${book.id}`}>
+      <div className="book-card-grid">
+        <div className="book-cover">
+          <div className="book-cover-inner" style={{ position: "relative" }}>
             {book.cover ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={book.cover}
-                alt={`Portada de ${book.title}`}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
+                alt={book.title}
+                fill
+                style={{ objectFit: "cover" }}
+                sizes="(max-width: 640px) 100px, 150px"
               />
             ) : (
-              <div className={`h-full w-full ${palette.surface} grid place-items-center text-sm ${palette.muted}`}>
+              <div className="book-nocover" aria-hidden>
                 Sin portada
               </div>
             )}
           </div>
         </div>
 
-        {/* Info */}
-        <div className="flex flex-col gap-2 min-w-0">
-          <h3 className="text-lg font-semibold truncate">{book.title}</h3>
-          <div className={`${palette.muted} text-sm`}>por <span className="text-neutral-200">{book.author}</span></div>
+        <div className="book-info">
+          <h3 id={`book-title-${book.id}`} className="book-title">
+            {book.title}
+          </h3>
+
+          <div className="book-author">
+            por <strong>{book.author}</strong>
+          </div>
+
           <Stars value={book.rating ?? 0} />
 
-          <div className="flex flex-wrap gap-2 mt-1">
+          <div className="book-tags">
             {book.genres.map((g) => (
-              <span key={g} className={`text-xs px-2 py-1 rounded-full border ${palette.border} ${palette.primaryBg} ${palette.primary}`}>
+              <span className="book-tag book-tag-primary" key={g}>
                 {g}
               </span>
             ))}
             {book.tags.map((t) => (
-              <span key={t} className={`text-xs px-2 py-1 rounded-full border ${palette.border}`}>{t}</span>
+              <span className="book-tag" key={t}>
+                {t}
+              </span>
             ))}
           </div>
 
-          <div className="mt-auto flex gap-2">
-            <button className="px-3 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-sm hover:bg-emerald-500/20 transition-colors">
-              Leer ahora
-            </button>
-            <button className="px-3 py-2 rounded-xl border border-neutral-700 text-neutral-200 text-sm hover:bg-neutral-800 transition-colors">
+          <div className="book-actions">
+          <Link
+            href={`/biblioteca/leer?storyId=${encodeURIComponent(book.id)}`}
+            prefetch={false}
+            className="book-btn book-btn-secondary inline-flex items-center justify-center"
+            aria-label={`Leer ${book.title}`}
+          >
+            Leer
+          </Link>
+
+
+            <Link
+              href={`/biblioteca/ver-info/${encodeURIComponent(book.id)}`}
+              prefetch={false}
+              className="book-btn book-btn-secondary inline-flex items-center justify-center"
+              aria-label={`Ver detalles de ${book.title}`}
+            >
               Ver detalles
-            </button>
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Glow animado */}
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.2 }}
-        whileHover={{ opacity: 0.35 }}
-        transition={{ duration: 0.4 }}
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(600px 120px at 20% 0%, rgba(16,185,129,0.12), rgba(16,185,129,0) 60%), radial-gradient(600px 120px at 80% 100%, rgba(16,185,129,0.12), rgba(16,185,129,0) 60%)",
-        }}
-      />
+      <motion.div className="book-glow" aria-hidden />
     </motion.article>
   );
-}
+};
+
+export default BookCard;

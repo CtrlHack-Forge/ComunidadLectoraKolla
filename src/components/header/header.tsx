@@ -17,7 +17,7 @@ import {
 } from '../ui/dropdown-menu';
 import { Menu, Search, LogOut, User, ChevronDown } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import GenreMenu from './components/GenreMenu';
+//import GenreMenu from './components/GenreMenu';
 import CommunityMenu from './components/CommunityMenu';
 import CreateMenu from './components/CreateMenu';
 import { genres, community, createOptions } from './data';
@@ -125,7 +125,7 @@ const Header: React.FC = () => {
         <nav className={styles.desktopNav}>
           <NavigationMenu>
             <NavigationMenuList className={styles.navList}>
-              <GenreMenu />
+              {/*<GenreMenu />*/}
               <CommunityMenu />
             </NavigationMenuList>
           </NavigationMenu>
@@ -141,8 +141,8 @@ const Header: React.FC = () => {
               <DropdownMenuTrigger asChild>
                 <button className="relative h-8 w-8 rounded-full border-none bg-transparent hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300">
                   <Avatar className="h-8 w-8">
-                    <AvatarImage src={user.photoURL || ''} alt={user.displayName || 'Usuario'} />
-                    <AvatarFallback>{user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
+                    <AvatarImage src={user.user_metadata?.avatar_url || ''} alt={user.user_metadata?.full_name || 'Usuario'} />
+                    <AvatarFallback>{user.user_metadata?.full_name?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
                   </Avatar>
                 </button>
               </DropdownMenuTrigger>

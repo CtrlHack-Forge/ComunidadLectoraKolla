@@ -1,9 +1,9 @@
 import React from 'react';
+import Link from 'next/link';
 import {
   NavigationMenuItem,
   NavigationMenuTrigger,
   NavigationMenuContent,
-  NavigationMenuLink,
 } from '../../ui/navigation-menu';
 import { community } from '../data';
 import styles from './styles/CommunityMenu.module.css';
@@ -21,9 +21,9 @@ const CommunityMenu: React.FC = () => {
         <ul className={styles.menuList}>
           {community.map((item) => (
             <li key={item.title}>
-              <NavigationMenuLink className={styles.menuLink}>
+              <Link href={item.href} className={styles.menuLink}>
                 {item.title}
-              </NavigationMenuLink>
+              </Link>
             </li>
           ))}
         </ul>
