@@ -3,11 +3,11 @@ import React from "react";
 import VerInfoHistoria from "@/modules/biblioteca/pages/VerInfoHistoria";
 
 type Props = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
-export default function Page({ params }: Props) {
-  const { id } = params;
+export default async function Page({ params }: Props) {
+  const { id } = await params;
   // Pasamos el id como prop al componente cliente
   // VerInfoHistoria ya soporta recibir storyId prop
   return <VerInfoHistoria storyId={id} />;

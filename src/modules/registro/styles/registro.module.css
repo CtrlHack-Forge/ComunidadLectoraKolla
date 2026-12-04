@@ -1,4 +1,4 @@
-:root {
+.container {
   --rg-primary-2: var(--kolla-primary-hover);
   --rg-accent-1: var(--kolla-primary-soft);
   --rg-surface: var(--kolla-surface);

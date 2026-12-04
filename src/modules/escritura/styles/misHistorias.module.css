@@ -1,4 +1,4 @@
-:root {
+.container {
   --es-surface-2: var(--kolla-surface-soft);
   --es-surface: var(--kolla-surface);
   --es-brand-2: var(--kolla-primary-soft);

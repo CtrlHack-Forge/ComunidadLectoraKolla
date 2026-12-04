@@ -1,4 +1,4 @@
-:root {
+.header {
   --header-bg: color-mix(in srgb, var(--kolla-background) 95%, transparent);
   --header-text: var(--kolla-text);
   --header-hover: var(--kolla-primary);

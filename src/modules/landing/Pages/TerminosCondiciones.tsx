@@ -9,7 +9,7 @@ const TerminosCondiciones: React.FC = () => {
       <Header />
       <div className={styles.terminosContainer}>
         <div className={styles.heroSection}>
-          <h1 className={styles.mainTitle}>T&eacute;rminos y Condiciones</h1>
+          <h1 className={styles.mainTitle}>Términos y Condiciones</h1>
           <p className={styles.heroSubtitle}>
             Reglas y condiciones de uso de Comunidad Lectora Bolivia
           </p>
@@ -19,8 +19,8 @@ const TerminosCondiciones: React.FC = () => {
           <div className={styles.card}>
             <h2>1. Aceptación de los Términos</h2>
             <p>
-              Al acceder y utilizar Comunidad Lectora Bolivia, aceptas estar sujeto a estos &#34;t&eacute;rminos y condiciones de uso&#34;.
-              Si no est&aacute;s de acuerdo con alguna parte de estos t&eacute;rminos, no podr&aacute;s acceder al servicio.
+              Al acceder y utilizar Comunidad Lectora Bolivia, aceptas estar sujeto a estos términos y condiciones de uso.
+              Si no estás de acuerdo con alguna parte de estos términos, no podrás acceder al servicio.
             </p>
           </div>
 
@@ -61,7 +61,7 @@ const TerminosCondiciones: React.FC = () => {
             <h2>6. Limitación de Responsabilidad</h2>
             <p>
               Comunidad Lectora Bolivia no se hace responsable por daños directos, indirectos o consecuentes que puedan surgir
-              del uso del servicio. El servicio se proporciona &#34;tal cual&#34; sin garantías.
+              del uso del servicio. El servicio se proporciona &ldquo;tal cual&rdquo; sin garantías.
             </p>
           </div>
 
@@ -76,8 +76,8 @@ const TerminosCondiciones: React.FC = () => {
           <div className={styles.card}>
             <h2>8. Contacto</h2>
             <p>
-nuestro &#34;formulario&#34;
-              de contacto o enviando un correo electrónico a soporte@comunidadlectorabolivia.com.
+              Si tienes preguntas sobre estos términos y condiciones, puedes contactarnos a través de nuestro &ldquo;formulario
+              de contacto&rdquo; o enviando un &ldquo;correo electrónico&rdquo; a soporte@comunidadlectorabolivia.com.
             </p>
           </div>
         </div>
