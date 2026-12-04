@@ -1,6 +1,6 @@
 .footer {
-  background: #165C1E;
-  border-top: 1px solid #2C8E2C;
+  background: var(--kolla-primary-hover);
+  border-top: 1px solid var(--kolla-primary);
   padding: 2rem 0;
 }
 
@@ -20,7 +20,7 @@
 }
 
 .footerLink {
-  color: #3F875F;
+  color: var(--kolla-primary);
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 500;
@@ -28,17 +28,17 @@
 }
 
 .footerLink:hover {
-  color: #4CD23D;
+  color: var(--kolla-primary-soft);
 }
 
 .footerDivider {
-  border-top: 1px solid #2C8E2C;
+  border-top: 1px solid var(--kolla-primary);
   margin: 1.5rem 0;
 }
 
 .footerCopyright {
   text-align: center;
-  color: #3F875F;
+  color: var(--kolla-primary);
   font-size: 0.875rem;
 }
 

@@ -1,10 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import KollaLogo from '@/components/brand/KollaLogo';
 import Link from 'next/link';
-import Image from 'next/image';
-import logoCompleto from '../../../public/logoCompleto.png';
-import minilogo from '../../../public/minilogo.png';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { NavigationMenu, NavigationMenuList } from '../ui/navigation-menu';
@@ -26,7 +24,10 @@ import styles from './styles/header.module.css';
 // 👇 Asegúrate de tener este hook en tu AuthContext de Firebase
 import { useAuth } from '@/context/AuthContext';
 
-import { MenuItem } from './data';
+interface MenuItem {
+  title: string;
+  href: string;
+}
 
 const Header: React.FC = () => {
   const { user, logout } = useAuth(); // <- estado de Firebase
@@ -94,22 +95,8 @@ const Header: React.FC = () => {
         {/* Logo - Left */}
         <div className={styles.logoContainer}>
           <Link href="/">
-            <Image
-              src={logoCompleto}
-              alt="Comunidad Lectora Bolivia"
-              width={120}
-              height={15}
-              className={styles.logoCompleto}
-              priority
-            />
-            <Image
-              src={minilogo}
-              alt="Comunidad Lectora Bolivia"
-              width={120}
-              height={15}
-              className={styles.minilogo}
-              priority
-            />
+            <span className={styles.logoCompleto}><KollaLogo variant="horizontal" height={32} /></span>
+            <span className={styles.minilogo}><KollaLogo variant="isotipo" height={32} /></span>
           </Link>
         </div>
 
@@ -141,8 +128,8 @@ const Header: React.FC = () => {
               <DropdownMenuTrigger asChild>
                 <button className="relative h-8 w-8 rounded-full border-none bg-transparent hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300">
                   <Avatar className="h-8 w-8">
-                    <AvatarImage src={user.user_metadata?.avatar_url || ''} alt={user.user_metadata?.full_name || 'Usuario'} />
-                    <AvatarFallback>{user.user_metadata?.full_name?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
+                    <AvatarImage src={(user.user_metadata?.avatar_url as string | undefined) || ''} alt={(user.user_metadata?.full_name as string | undefined) || 'Usuario'} />
+                    <AvatarFallback>{(user.user_metadata?.full_name as string | undefined)?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
                   </Avatar>
                 </button>
               </DropdownMenuTrigger>

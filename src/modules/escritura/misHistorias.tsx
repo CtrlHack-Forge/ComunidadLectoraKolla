@@ -167,7 +167,7 @@ export default function MisHistorias() {
           console.error('Error cargando historias:', error);
           setStories([]);
         } else {
-          setStories(data ?? []);
+          setStories((data ?? []) as StoryRow[]);
         }
       } catch (err) {
         console.error(err);
@@ -237,7 +237,7 @@ export default function MisHistorias() {
       if (error) throw error;
 
       // OK: la BD hizo la cascada atómica
-    } catch (err: unknown) {
+    } catch (err) {
       console.error('RPC soft-delete failed:', err);
       // show helpful message
       const msg = err instanceof Error ? err.message : JSON.stringify(err);

@@ -61,7 +61,7 @@ export default function LeerPage() {
         .order('chapter_number', { ascending: true });
 
       if (!error && data) {
-        setChapters(data);
+        setChapters(data as Chapter[]);
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           try {
@@ -163,7 +163,7 @@ export default function LeerPage() {
       <div className="leer-book-progress">
         <small>Progreso del libro</small>
         <div className="leer-bar-row">
-          <div className="leer-progress" style={{ '--progress': `${bookPercentage}%` } as React.CSSProperties}></div>
+          <div className="leer-progress" style={{ ['--progress' as string]: `${bookPercentage}%` }}></div>
           <span className="leer-pct">{bookPercentage}%</span>
         </div>
       </div>
@@ -208,7 +208,7 @@ export default function LeerPage() {
 
           <div className="leer-chapter-progress">
             <small>Progreso del capítulo</small>
-            <div className="leer-progress" style={{ '--progress': `${chapterPercentage}%` } as React.CSSProperties}></div>
+            <div className="leer-progress" style={{ ['--progress' as string]: `${chapterPercentage}%` }}></div>
 
             <div className="leer-save-wrap">
               {/*<button className="outline glass" onClick={saveManual}>Guardar</button>

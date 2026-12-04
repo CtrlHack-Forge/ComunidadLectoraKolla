@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { createBrowserClient } from '@supabase/ssr';
+import { supabase } from '@/lib/supabase';
 
 type Profile = {
   id: string;
@@ -20,7 +20,6 @@ const ROLE_OPTIONS = ['reader', 'editor', 'admin'] as const;
 type Role = typeof ROLE_OPTIONS[number];
 
 export default function AdminPanelPage() {
-  const supabase = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
   const [users, setUsers] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
@@ -181,7 +180,7 @@ export default function AdminPanelPage() {
                         onClick={() => toggleActive(u.id, u.is_active)}
                         disabled={!!actionLoading[u.id]}
                         className={`px-3 py-1 rounded-full text-sm border ${
-                          u.is_active ? 'bg-transparent border-green-500' : 'bg-red-600'
+                          u.is_active ? 'bg-transparent border-[#4F8068]' : 'bg-[#B85C5C]'
                         }`}
                       >
                         {actionLoading[u.id] ? '…' : u.is_active ? 'Activo' : 'Inactivo'}
