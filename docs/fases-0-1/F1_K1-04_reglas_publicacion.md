@@ -1,0 +1,75 @@
+# K1-04 — Reglas de publicación: qué es público, spoilers, contenido adulto y moderación
+
+> **Estado:** PROPUESTA para decidir en reunión. · **Responsable:** Gera · **Fecha:** 2026-12-17
+> **Desbloquea:** K2-02 de Roger (modelo de datos y tabla de permisos) y K3-03 (reglas de acceso).
+> Se apoya en los principios del Plan Maestro §04.5: *privado por defecto; publicar es explícito y reversible; contenido de trabajo ≠ contenido publicado.*
+
+## 1. Qué es público (propuesta)
+
+| Elemento | Público cuando… | Quién más lo ve siempre |
+|---|---|---|
+| Historia (ficha: título, descripción, portada, etiquetas) | `status = 'published'` y no borrada | El autor; admin/moderación |
+| Capítulo | `is_published = true` **y** su historia es pública | El autor; admin/moderación |
+| Capítulo no publicado / borrador (`chapter_drafts`) | Nunca | Solo el autor (admin solo por moderación, con registro) |
+| Historia `draft`, `active` o borrada | Nunca (ver N-02) | Autor; admin |
+| Progreso de escritura (`writing_progress`) | Solo de historias públicas | Autor |
+| Perfil público: nombre visible, usuario, avatar, bio | Siempre que el usuario tenga al menos una historia pública **o** ponga su perfil como público | — |
+| Perfil privado: correo, rol, proveedor, fecha de último acceso | Nunca | Solo el propio usuario (admin: solo rol y estado) |
+| Progreso de lectura, listas, pendientes | Nunca (salvo lista marcada `is_public`) | Solo el usuario |
+| Fichas de personajes, lugares, cronologías (Fase 4) | Solo la "versión pública" que el autor publique (snapshot, D-04) | Autor |
+
+**Reglas generales**
+1. Publicar es **siempre** una acción del autor (un botón). Nada se publica como efecto secundario (hoy pasa: ver N-02).
+2. Despublicar es posible siempre y es inmediato. La historia deja de verse; el progreso de lectura de los lectores se conserva por si vuelve.
+3. Borrar es lógico (`deleted_at`) durante 30 días y luego definitivo (a decidir el plazo).
+4. Lo que no es público no se devuelve **desde la base** (RLS). El filtro en la pantalla no cuenta como protección.
+
+## 2. Spoilers
+
+| Fase | Propuesta |
+|---|---|
+| Ahora (Kolla 1.0) | No hace falta nada: solo se publican capítulos enteros y el autor decide cuáles. |
+| Fase 4 (fichas, cronologías) | El autor marca qué campos de una ficha son públicos y "desde qué capítulo" se pueden ver. El lector solo ve lo que corresponde a los capítulos públicos (ORG-04, K4-10). |
+| Opcional | Etiqueta `spoiler` en comentarios/reseñas cuando existan. |
+
+## 3. Contenido adulto
+
+Hoy existe la etiqueta "Spicy" en los datos de ejemplo (`src/modules/biblioteca/data/books.ts`) y no hay ninguna regla.
+
+**Propuesta mínima para publicar Kolla 1.0:**
+- [ ] Campo `stories.content_rating` con valores `todo_publico` / `mayores_13` / `adulto` (por defecto `todo_publico`). Lo elige el autor al publicar.
+- [ ] Las historias `adulto` **no aparecen** en la biblioteca para visitantes sin sesión ni para quien no haya confirmado ser mayor de edad en su perfil (casilla + fecha).
+- [ ] La portada de una historia `adulto` se muestra difuminada hasta confirmar.
+- [ ] Prohibido siempre (y motivo de baja): contenido sexual con menores, apología de violencia real, odio contra grupos protegidos, datos personales de terceros (doxxing), plagio comprobado.
+- [ ] Términos y condiciones y la página de privacidad actualizados con estas reglas (texto a revisar; si el proyecto es académico, basta con revisión del equipo/tutor).
+
+**Decisión pendiente:** ¿Kolla acepta contenido adulto, o directamente se prohíbe? (Si se prohíbe, el campo se reduce a `todo_publico` / `mayores_13`.)
+
+## 4. Moderación
+
+**Kolla 1.0 (antes de tener panel de admin):**
+- Moderación manual: un admin designado puede despublicar una historia desde el SQL Editor **con una migración/registro**, nunca editando el texto del autor.
+- Correo de contacto para reportes en la página de ayuda.
+
+**Fase 4 (K4-11, panel de administración):**
+| Acción | Quién | Queda registrada |
+|---|---|---|
+| Reportar historia/capítulo/perfil (motivo + texto) | Cualquier usuario con sesión | Sí |
+| Ocultar temporalmente (sin borrar) | Moderador | Sí, con motivo visible para el autor |
+| Despublicar / borrar | Admin | Sí |
+| Cambiar roles | Admin, solo por función segura del servidor | Sí |
+| Ver borradores ajenos | Nadie por defecto; admin solo si hay un reporte abierto sobre esa historia | Sí |
+
+## 5. Cómo se traduce a la base (para K2-02 / K3-03)
+
+- `stories`: lectura pública `status = 'published' AND deleted_at IS NULL` (+ filtro `content_rating` cuando exista).
+- `chapters`: lectura pública `is_published AND` historia pública.
+- `profiles`: nunca abrir la tabla; crear `public_profiles` (id, display_name, username, avatar_url, bio) para la ficha (N-06).
+- Admin/moderador: función `is_admin()` / `is_moderator()` en vez de leer `profiles.role` en cada política.
+
+## 6. Para firmar en la reunión
+- [ ] ¿De acuerdo con la tabla de §1? Cambios: ___
+- [ ] ¿Contenido adulto: se acepta con clasificación / se prohíbe? ___
+- [ ] Plazo de borrado definitivo: ___ días
+- [ ] Persona(s) admin para Kolla 1.0: ___
+- [ ] Anotar en el Plan Maestro §14 como decisión nueva (D-19 "Reglas de publicación").

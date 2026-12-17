@@ -71,12 +71,12 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | ID | Tarea | Prioridad | Dependencias | Dificultad | Estado | Responsable |
 |---|---|---|---|---|---|---|
 | K0-08 | Hacer el **respaldo completo** de la base (incluye usuarios) y probar que se puede restaurar | 🔴 | Contraseña de la base (solo el dueño) | Media | En curso (scripts listos, falta ejecutarlo) | Roger |
-| N-01 | **NUEVA** — Guardar en el repo el parche de seguridad del 12-dic (`supabase/migrations`) con su versión para deshacerlo | 🔴 | — | Baja | Pendiente | Gera |
-| K0-09a | **Probar que el parche funciona** (matriz de pruebas T1–T20 del plan de seguridad) en un entorno aislado con datos falsos — **Parte A — pruebas de lectura:** qué ve cada persona (T4–T8, T14, T17) | 🔴 | K0-08 o K3-02 | Alta | Pendiente | Gera |
+| N-01 | **NUEVA** — Guardar en el repo el parche de seguridad del 12-dic (`supabase/migrations`) con su versión para deshacerlo | 🔴 | — | Baja | Hecha y probada (17-dic: archivo idéntico al de Supabase, MD5; reversión escrita sin probar — `supabase/`) | Gera |
+| K0-09a | **Probar que el parche funciona** (matriz de pruebas T1–T20 del plan de seguridad) en un entorno aislado con datos falsos — **Parte A — pruebas de lectura:** qué ve cada persona (T4–T8, T14, T17) | 🔴 | K0-08 o K3-02 | Alta | En curso (17-dic: catálogo verificado; script `supabase/tests/K0-09a_pruebas_lectura.sql` listo, falta ejecutarlo en entorno aislado) | Gera |
 | K0-09b | **Probar que el parche funciona** (matriz de pruebas T1–T20 del plan de seguridad) en un entorno aislado con datos falsos — **Parte B — pruebas de escritura y funciones:** qué puede cambiar cada persona (T1–T3, T9–T13, T15, T16, T18–T20) | 🔴 | K0-08 o K3-02 | Alta | Pendiente | Roger |
-| K0-07 | Revisar la configuración de login (Auth) en Dashboard: direcciones permitidas, confirmación de correo, Google, y revisar registros de uso indebido | 🔴 | Acceso al Dashboard | Baja | Pendiente | Gera |
+| K0-07 | Revisar la configuración de login (Auth) en Dashboard: direcciones permitidas, confirmación de correo, Google, y revisar registros de uso indebido | 🔴 | Acceso al Dashboard | Baja | En curso (17-dic: parte sin Dashboard hecha; checklist en `docs/fases-0-1/F0_K0-07_revision_auth.md`) | Gera |
 | K0-04 | Revisar la configuración de Cloudinary (restricciones del preset) | 🟠 | Acceso al panel | Baja | Pendiente | Roger |
-| K0-01 | Línea base técnica: `lint`, `tsc`, `build` | 🟠 | — | Baja | Hecha y probada parcialmente (`tsc` y `lint` hoy; falta `build`) | Gera |
+| K0-01 | Línea base técnica: `lint`, `tsc`, `build` | 🟠 | — | Baja | Hecha y probada (17-dic: `tsc` 0 errores, `lint` 0 errores/14 avisos, `build` OK) | Gera |
 | K0-05 | Revisión visual de la landing y flujos (claro/oscuro, móvil) | 🟠 | K0-01 | Baja | Pendiente | Roger |
 | K0-06 | Medir accesibilidad y rendimiento (axe + Lighthouse) | 🟢 | K0-01 | Baja | Pendiente | Gera |
 | K0-02 | Reactivar Supabase y respaldo parcial | — | — | — | Hecha y probada (con limitaciones) | Roger |
@@ -91,12 +91,12 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | ID | Tarea | Prioridad | Dependencias | Dificultad | Estado | Responsable |
 |---|---|---|---|---|---|---|
 | K1-01 | Decidir **cuenta única** (¿se quita elegir lector/escritor al registrarse?) y qué pasa con los roles actuales | 🔴 (solo lo mínimo) | — | Baja | Pendiente | Roger |
-| K1-02 | Definir el **MVP de Kolla 2.0** y ordenar el backlog | 🟠 | — | Baja | Pendiente | Gera |
+| K1-02 | Definir el **MVP de Kolla 2.0** y ordenar el backlog | 🟠 | — | Baja | En curso (propuesta para reunión: `docs/fases-0-1/F1_K1-02_mvp_backlog.md`) | Gera |
 | K1-03 | Decidir imágenes: ¿Cloudinary firmado o Supabase Storage? | 🟠 | K0-04 | Baja | Pendiente | Roger |
-| K1-04 | Reglas de publicación: qué es público, spoilers, contenido adulto, moderación | 🟠 | — | Media | Pendiente | Gera |
+| K1-04 | Reglas de publicación: qué es público, spoilers, contenido adulto, moderación | 🟠 | — | Media | En curso (propuesta para reunión: `docs/fases-0-1/F1_K1-04_reglas_publicacion.md`) | Gera |
 | K1-05 | Investigar IA (proveedores, costos, privacidad) | 🟢 | — | Media | Pendiente | Roger |
 | K1-06 | Evaluar costos y derechos de la narración con voz | 🟢 | K1-05 | Media | Pendiente | Roger |
-| N-02 | **NUEVA** — Decidir si las historias en estado `active` son públicas igual que `published` (D-17) | 🔴 | — | Baja | Pendiente | Gera |
+| N-02 | **NUEVA** — Decidir si las historias en estado `active` son públicas igual que `published` (D-17) | 🔴 | — | Baja | En curso (propuesta para reunión: `docs/fases-0-1/F1_N-02_estado_active.md` — **`active` lo pone el trigger de capítulos por error**) | Gera |
 
 ### Fase 2 — Arquitectura y diseño
 - **Qué queremos:** dejar por escrito cómo se organizará lo nuevo (datos, diseño, navegación, pruebas).
@@ -342,9 +342,9 @@ Cuenta única completa (K3-10) · ordenar reglas de acceso (K3-03) · cabeceras 
 | Rutas privadas sin sesión | Sin protección | ❌ Falla | Navegador local |
 | Panel de administración | Solo código, sin ruta | ❌ No disponible | `/admin` da 404 |
 | Corrector con IA | Solo pantalla | ❌ No funciona | No existe el servicio |
-| Parche de seguridad del 12-dic | Aplicado | ❓ Sin probar | Solo se leyó el estado de la base |
+| Parche de seguridad del 12-dic | Aplicado y guardado en el repo (`supabase/migrations`) | ⚠️ Catálogo verificado; pruebas por persona pendientes | Catálogo (17-dic), ver `docs/fases-0-1/F0_informe_gera.md` |
 | `tsc` y `lint` | — | ✅ Sin errores | Ejecutado hoy |
-| `build` de producción | — | ❓ No ejecutado hoy | Los commits indican que pasó en Vercel |
+| `build` de producción | — | ✅ Compila (17-dic) | `npm run build` local |
 | Paleta de modo claro | Sí | ✅ Sí: se ve bien en inicio, biblioteca, ficha, lector, login, registro y perfil | Navegador local, forzando `theme=light` |
 | Botón para activar el modo claro | ❌ Casi no existe (solo en `/reset` y en el lector, separados) | ❌ Falla: el usuario no puede cambiarlo desde el sitio | Navegador local |
 | Vista móvil real | Sí | ⚠️ Solo ventana angosta | Navegador local |
