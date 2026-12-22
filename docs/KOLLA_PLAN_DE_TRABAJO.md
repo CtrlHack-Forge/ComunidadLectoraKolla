@@ -183,8 +183,10 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K4-08 | Lugares, cronologías y relaciones | 🟢 | K4-07 | Alta | Pendiente | Roger |
 | K4-09 | Colecciones y series | 🟢 | K3-03 | Media | Pendiente | Roger |
 | K4-10 | Publicar solo lo elegido (versiones públicas anti-spoilers) | 🟢 | K4-07 | Alta | Pendiente | Roger |
-| K4-11a | Panel de administración protegido (usuarios, moderación, reportes, registro de acciones) — **Parte A (base de datos):** permisos de admin, moderación y registro de acciones | 🟠 | K3-10, K4-10 | Alta | Pendiente | Roger |
-| K4-11b | Panel de administración protegido (usuarios, moderación, reportes, registro de acciones) — **Parte B (pantallas):** panel de administración | 🟠 | K3-10, K4-10 | Alta | Pendiente | Gera |
+| K4-11a | Panel de administración protegido (usuarios, moderación, reportes, registro de acciones) — **Parte A (base de datos):** permisos de admin, moderación y registro de acciones | 🟠 | K3-10 | Alta | Pendiente | Roger |
+| K4-11b | Panel de administración protegido (usuarios, moderación, reportes, registro de acciones) — **Parte B (pantallas):** panel de administración | 🟠 | K3-10 | Alta | Pendiente | Gera |
+
+El panel mínimo de usuarios e historias no depende de las fichas públicas (K4-10). La moderación de fichas se definirá cuando se desarrolle esa función.
 
 ### Fase 5 — Experiencias avanzadas e IA
 - **Qué queremos:** capas opcionales que el usuario puede apagar.

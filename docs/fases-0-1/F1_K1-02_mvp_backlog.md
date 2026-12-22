@@ -27,15 +27,15 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 | 5 | Nombre y perfil público del autor | — (S-07) | N-06a/b | Hoy la ficha dice "Por: —" |
 | 6 | Sistema de diseño aplicado a todas las pantallas + accesibilidad | DIS-02, DIS-06 | K2-03, K4-02a/b | Coherencia visual de los dos espacios |
 | 7 | Proyectos literarios (agrupar historias, privado por defecto) | TAL-02 | K4-06 | Primer paso del "taller"; base de fichas |
-| 8 | Fichas de personajes (privadas) | TAL-03 | K4-07 | La función más pedida del espacio escritor |
-| 9 | Panel de administración mínimo (usuarios y despublicar con motivo) | ADM-01, ADM-02 (parcial) | K4-11a/b | Necesario para moderar en cuanto haya usuarios reales |
-| 10 | Reglas de publicación aplicadas (clasificación de contenido, reportes) | — | K1-04 → K3-03 | Ver `F1_K1-04_reglas_publicacion.md` |
+| 8 | Panel de administración mínimo (usuarios y despublicar con motivo) | ADM-01, ADM-02 (parcial) | K4-11a/b | Gera propone incluirlo para moderar; pendiente de acordar con Roger. |
+| 9 | Reglas de publicación aplicadas (clasificación de contenido, reportes) | — | K1-04 → K3-03 | Ver `F1_K1-04_reglas_publicacion.md` |
 
-**Criterio de "MVP terminado":** las 10 filas en `Hecha y probada`, pruebas de humo (K3-05) ampliadas a: *registrarse → elegir espacio → crear proyecto → historia → capítulo → publicar → otro usuario la guarda → la lee → cierra → vuelve y continúa donde iba*.
+**Criterio de "MVP terminado":** las 9 filas en `Hecha y probada`, pruebas de humo (K3-05) ampliadas a: *registrarse → elegir espacio → crear proyecto → historia → capítulo → publicar → otro usuario la guarda → la lee → cierra → vuelve y continúa donde iba*.
 
 ### Fuera del MVP (Escalón 2, en este orden)
 | Orden | Qué | ID | Por qué después |
 |---|---|---|---|
+| Por definir | Fichas de personajes privadas | TAL-03 / K4-07 | Gera propone dejarlas para una actualización futura y priorizar la lectura y escritura; pendiente de acordar con Roger. |
 | 1 | Personalizar lectura (letra, ancho) | LEC-04 / K4-05 | Mejora, no imprescindible |
 | 2 | Colecciones y series | ORG-01/02 / K4-09 | Útil cuando haya varias historias por autor |
 | 3 | Versión pública de fichas (anti-spoilers) | ORG-04 / K4-10 | Depende de fichas y de reglas de K1-04 |
@@ -50,11 +50,12 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 ## 2. Por qué este recorte
 - **Valor visible rápido:** 1–5 cambian la experiencia de todos los usuarios con poco código nuevo (mucho ya existe a medias).
 - **Respeta las dependencias del plan:** nada del MVP necesita IA, audio ni presupuesto externo.
-- **Reparto equilibrado:** MVP Gera ≈ filas 2, 3, 4, 5b, 6b, 9b; Roger ≈ 1b, 5a, 6a, 7, 8, 9a (según el reparto actual).
+- **Reparto:** ambos participan en el MVP; las tareas compartidas de autor, diseño y administración están divididas en partes de base de datos y pantallas.
 - **Riesgo controlado:** las funciones más complejas (fichas públicas, cronologías, IA) quedan fuera hasta que las reglas de acceso estén ordenadas (K3-03).
 
 ## 3. Preguntas para la reunión
-- [ ] ¿Fichas de personajes (fila 8) entran en el MVP o pasan al escalón 2? (Es lo más grande del MVP.)
-- [ ] ¿Panel de admin mínimo (fila 9) en el MVP, o se modera por SQL hasta tener más usuarios?
-- [ ] ¿Hay fecha objetivo (entrega académica, demo)? Si la hay, recortar desde abajo de la tabla del MVP.
+- [ ] Confirmar con Roger la propuesta de Gera: fichas de personajes después del MVP, priorizando lectura y escritura.
+- [ ] Confirmar con Roger la propuesta de Gera: incluir el panel de administración mínimo en el MVP.
+- [x] El panel mínimo no depende de K4-10; la moderación de fichas se definirá cuando se desarrolle esa función.
+- [x] Fecha objetivo: Gera indica que por ahora no hay una fecha de entrega ni de demostración.
 - [ ] Anotar el MVP aprobado en el Plan Maestro §09 (prioridades) y §14.
