@@ -225,7 +225,7 @@ export default function LeerPage() {
           ) : (
             <>
               <h2 className="leer-chapter-title">{chapters[currentIdx]?.title}</h2>
-              <div ref={contentRef} className="leer-content" dangerouslySetInnerHTML={{ __html: chapters[currentIdx]?.content ?? '(Sin contenido)' }} />
+              <div ref={contentRef} className="leer-content">{chapters[currentIdx]?.content ?? '(Sin contenido)'}</div>
             </>
           )}
         </main>
