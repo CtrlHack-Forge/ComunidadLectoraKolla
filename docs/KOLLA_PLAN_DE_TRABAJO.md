@@ -124,7 +124,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 
 | ID | Tarea | Prioridad | Dependencias | Dificultad | Estado | Responsable |
 |---|---|---|---|---|---|---|
-| N-03 | **NUEVA** — **Proteger el contenido de los capítulos contra código malicioso** (el lector hoy lo muestra sin limpiar) | 🔴 | — | Baja | Pendiente | Gera |
+| N-03 | **NUEVA** — **Proteger el contenido de los capítulos contra código malicioso** | 🔴 | — | Baja | En curso (cambio implementado en `20c087a`; TypeScript sin errores; falta probar en el navegador con contenido normal y de prueba) | Gera |
 | N-04 | **NUEVA** — Revisar si ya hay código sospechoso guardado en capítulos, descripciones o biografías, y limpiarlo | 🔴 | K0-08 | Baja | Pendiente | Roger |
 | K3-15 | **Lector:** pedir solo capítulos publicados, respetar los saltos de línea (párrafos) y unir el tema con el de toda la app | 🔴 | N-03 | Media | Pendiente | Gera |
 | K3-09 | **Un solo cliente de Supabase + `middleware`** que proteja `/escritura`, `/perfil` y redirija a login sin sesión | 🔴 | K3-04 (recomendado) | Alta | Pendiente | Roger |
@@ -405,3 +405,4 @@ Son los puntos donde uno necesita algo del otro. Conviene resolverlas pronto o a
 - Archivos compartidos, avisar antes de tocar: `leer.tsx` (solo Gera), `services/auth.ts`, `lib/supabase*.ts`, `middleware` (solo Roger), `next.config` y `package.json` (Gera, y N-09 de Roger solo al final), `header/*` (K3-07 de Roger primero, luego N-10 de Gera).
 - **Nada se cambia a mano en Supabase:** todo por archivo de migración en el repo y con respaldo previo.
 - Al terminar una tarea: cambiar su *Estado* aquí y anotar cómo se probó.
+- Hacer un commit por tarea, sin agrupar tareas diferentes en un mismo commit. Si una tarea requiere varios avances, sus commits deben identificarla claramente.
