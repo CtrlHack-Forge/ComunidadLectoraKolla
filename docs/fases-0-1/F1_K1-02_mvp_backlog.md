@@ -27,7 +27,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 | 5 | Nombre y perfil público del autor | — (S-07) | N-06a/b | Hoy la ficha dice "Por: —" |
 | 6 | Sistema de diseño aplicado a todas las pantallas + accesibilidad | DIS-02, DIS-06 | K2-03, K4-02a/b | Coherencia visual de los dos espacios |
 | 7 | Proyectos literarios (agrupar historias, privado por defecto) | TAL-02 | K4-06 | Primer paso del "taller"; base de fichas |
-| 8 | Panel de administración mínimo (usuarios y despublicar con motivo) | ADM-01, ADM-02 (parcial) | K4-11a/b | Gera propone incluirlo para moderar; pendiente de acordar con Roger. |
+| 8 | Panel de administración mínimo (usuarios y despublicar con motivo) | ADM-01, ADM-02 (parcial) | K4-11a/b | Gera y Roger acordaron incluirlo para moderar. |
 | 9 | Reglas de publicación aplicadas (clasificación de contenido, reportes) | — | K1-04 → K3-03 | Ver `F1_K1-04_reglas_publicacion.md` |
 
 **Criterio de "MVP terminado":** las 9 filas en `Hecha y probada`, pruebas de humo (K3-05) ampliadas a: *registrarse → elegir espacio → crear proyecto → historia → capítulo → publicar → otro usuario la guarda → la lee → cierra → vuelve y continúa donde iba*.
@@ -35,7 +35,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 ### Fuera del MVP (Escalón 2, en este orden)
 | Orden | Qué | ID | Por qué después |
 |---|---|---|---|
-| Por definir | Fichas de personajes privadas | TAL-03 / K4-07 | Gera propone dejarlas para una actualización futura y priorizar la lectura y escritura; pendiente de acordar con Roger. |
+| Por definir | Fichas de personajes privadas | TAL-03 / K4-07 | Gera y Roger acordaron dejarlas para una actualización futura y priorizar la lectura y escritura. |
 | 1 | Personalizar lectura (letra, ancho) | LEC-04 / K4-05 | Mejora, no imprescindible |
 | 2 | Colecciones y series | ORG-01/02 / K4-09 | Útil cuando haya varias historias por autor |
 | 3 | Versión pública de fichas (anti-spoilers) | ORG-04 / K4-10 | Depende de fichas y de reglas de K1-04 |
@@ -54,8 +54,8 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 - **Riesgo controlado:** las funciones más complejas (fichas públicas, cronologías, IA) quedan fuera hasta que las reglas de acceso estén ordenadas (K3-03).
 
 ## 3. Preguntas para la reunión
-- [ ] Confirmar con Roger la propuesta de Gera: fichas de personajes después del MVP, priorizando lectura y escritura.
-- [ ] Confirmar con Roger la propuesta de Gera: incluir el panel de administración mínimo en el MVP.
+- [x] Gera y Roger acordaron dejar las fichas de personajes para después del MVP, priorizando lectura y escritura.
+- [x] Gera y Roger acordaron incluir el panel de administración mínimo en el MVP.
 - [x] El panel mínimo no depende de K4-10; la moderación de fichas se definirá cuando se desarrolle esa función.
 - [x] Fecha objetivo: Gera indica que por ahora no hay una fecha de entrega ni de demostración.
 - [ ] Anotar el MVP aprobado en el Plan Maestro §09 (prioridades) y §14.
