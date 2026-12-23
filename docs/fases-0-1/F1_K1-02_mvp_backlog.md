@@ -23,7 +23,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 | 1 | Cuenta única (sin elegir lector/escritor) | EST-03 | K1-01, K3-10a/b | Es la idea central de 2.0 |
 | 2 | Selector de espacio Escritor / Lector y navegación unificada | DIS-03 | K2-04, K4-01 | Sin esto los dos espacios no existen |
 | 3 | "Continuar leyendo" y progreso entre dispositivos | LEC-07 | K4-03 | Ya existe a medias (`leer.tsx`); poco esfuerzo, mucho valor |
-| 4 | Biblioteca personal (guardar, estantes básicos, seguir autor) | LEC-01 | K4-04 | Lo mínimo que hace "suyo" el espacio del lector |
+| 4 | Biblioteca personal (guardar historias, estantes básicos y seguir autores) | LEC-01 | K4-04 | Gera propone incluir las tres opciones en el MVP; pendiente de acordar con Roger. |
 | 5 | Nombre y perfil público del autor | — (S-07) | N-06a/b | Hoy la ficha dice "Por: —" |
 | 6 | Sistema de diseño aplicado a todas las pantallas + accesibilidad | DIS-02, DIS-06 | K2-03, K4-02a/b | Coherencia visual de los dos espacios |
 | 7 | Proyectos literarios (agrupar historias, privado por defecto) | TAL-02 | K4-06 | Gera propone incluirlos en el MVP; pendiente de acordar con Roger. |
@@ -57,6 +57,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 - [x] Gera y Roger acordaron dejar las fichas de personajes para después del MVP, priorizando lectura y escritura.
 - [x] Gera y Roger acordaron incluir el panel de administración mínimo en el MVP.
 - [ ] Confirmar con Roger la propuesta de Gera de incluir proyectos literarios en el MVP.
+- [ ] Confirmar con Roger la propuesta de Gera de incluir guardar historias, estantes básicos y seguimiento de autores en el MVP.
 - [x] El panel mínimo no depende de K4-10; la moderación de fichas se definirá cuando se desarrolle esa función.
 - [x] Fecha objetivo: Gera indica que por ahora no hay una fecha de entrega ni de demostración.
 - [ ] Anotar el MVP aprobado en el Plan Maestro §09 (prioridades) y §14.
