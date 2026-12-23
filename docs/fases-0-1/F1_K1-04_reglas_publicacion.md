@@ -26,6 +26,8 @@
 
 **Propuesta de Gera:** el autor puede despublicar su historia cuando quiera y volver a publicarla después. Por ahora no se conservará el lugar de lectura al volver a publicarla; esta función se considerará más adelante. Pendiente de consultar con Roger.
 
+**Propuesta de Gera sobre borradores:** son privados, pero los administradores podrían acceder en determinadas situaciones. Las condiciones y el registro de acceso aún no están definidos; consultar con Roger. La regla de reporte abierto de la sección 4 sigue siendo solo una opción.
+
 ## 2. Spoilers
 
 | Fase | Propuesta |
