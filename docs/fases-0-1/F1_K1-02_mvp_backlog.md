@@ -27,7 +27,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 | 5 | Nombre y perfil público del autor | — (S-07) | N-06a/b | Gera propone incluirlos en el MVP; pendiente de acordar con Roger. Hoy la ficha dice "Por: —". |
 | 6 | Sistema de diseño aplicado a todas las pantallas + accesibilidad | DIS-02, DIS-06 | K2-03, K4-02a/b | Gera propone incluirlo en el MVP; pendiente de acordar con Roger. |
 | 7 | Proyectos literarios (agrupar historias, privado por defecto) | TAL-02 | K4-06 | Gera propone incluirlos en el MVP; pendiente de acordar con Roger. |
-| 8 | Panel de administración mínimo (usuarios y despublicar con motivo) | ADM-01, ADM-02 (parcial) | K4-11a/b | Gera y Roger acordaron incluirlo para moderar. |
+| 8 | Panel de administración mínimo (usuarios y despublicar con motivo) | ADM-01, ADM-02 (parcial) | K4-11a/b | Gera propone incluirlo para moderar; pendiente de consultar con Roger. |
 | 9 | Reglas de publicación aplicadas (clasificación de contenido, reportes) | — | K1-04 → K3-03 | Gera propone incluir reglas básicas en el MVP; detalles pendientes en K1-04 y acuerdo con Roger. |
 
 **Criterio de "MVP terminado":** las 9 filas en `Hecha y probada`, pruebas de humo (K3-05) ampliadas a: *registrarse → elegir espacio → crear proyecto → historia → capítulo → publicar → otro usuario la guarda → la lee → cierra → vuelve y continúa donde iba*.
@@ -35,7 +35,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 ### Fuera del MVP (Escalón 2, en este orden)
 | Orden | Qué | ID | Por qué después |
 |---|---|---|---|
-| Por definir | Fichas de personajes privadas | TAL-03 / K4-07 | Gera y Roger acordaron dejarlas para una actualización futura y priorizar la lectura y escritura. |
+| Por definir | Fichas de personajes privadas | TAL-03 / K4-07 | Gera propone dejarlas para una actualización futura y priorizar la lectura y escritura; pendiente de consultar con Roger. |
 | 1 | Personalizar lectura (letra, ancho) | LEC-04 / K4-05 | Mejora, no imprescindible |
 | 2 | Colecciones y series | ORG-01/02 / K4-09 | Útil cuando haya varias historias por autor |
 | 3 | Versión pública de fichas (anti-spoilers) | ORG-04 / K4-10 | Depende de fichas y de reglas de K1-04 |
@@ -54,8 +54,8 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 - **Riesgo controlado:** las funciones más complejas (fichas públicas, cronologías, IA) quedan fuera hasta que las reglas de acceso estén ordenadas (K3-03).
 
 ## 3. Preguntas para la reunión
-- [x] Gera y Roger acordaron dejar las fichas de personajes para después del MVP, priorizando lectura y escritura.
-- [x] Gera y Roger acordaron incluir el panel de administración mínimo en el MVP.
+- [ ] Consultar con Roger la propuesta de Gera de dejar las fichas de personajes para después del MVP, priorizando lectura y escritura.
+- [ ] Consultar con Roger la propuesta de Gera de incluir el panel de administración mínimo en el MVP.
 - [ ] Confirmar con Roger la propuesta de Gera de incluir proyectos literarios en el MVP.
 - [ ] Confirmar con Roger la propuesta de Gera de incluir guardar historias, estantes básicos y seguimiento de autores en el MVP.
 - [ ] Confirmar con Roger la propuesta de Gera de incluir «continuar leyendo» y progreso entre dispositivos en el MVP.
@@ -64,6 +64,6 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 - [ ] Confirmar con Roger la propuesta de Gera de incluir el selector de espacio y la navegación unificada en el MVP.
 - [ ] Confirmar con Roger la propuesta de Gera de aplicar el diseño y la accesibilidad a todas las pantallas del MVP.
 - [ ] Acordar con Roger las reglas básicas de publicación para el MVP; definir sus detalles en K1-04.
-- [x] El panel mínimo no depende de K4-10; la moderación de fichas se definirá cuando se desarrolle esa función.
+- [ ] Consultar con Roger la propuesta de que el panel mínimo no dependa de K4-10 y que la moderación de fichas se defina cuando se desarrolle esa función.
 - [x] Fecha objetivo: Gera indica que por ahora no hay una fecha de entrega ni de demostración.
 - [ ] Anotar el MVP aprobado en el Plan Maestro §09 (prioridades) y §14.
