@@ -24,6 +24,8 @@
 3. Borrar es lógico (`deleted_at`) durante 30 días y luego definitivo (a decidir el plazo).
 4. Lo que no es público no se devuelve **desde la base** (RLS). El filtro en la pantalla no cuenta como protección.
 
+**Propuesta de Gera:** el autor puede despublicar su historia cuando quiera y volver a publicarla después. Pendiente de consultar con Roger; la conservación del progreso de los lectores sigue pendiente de decisión.
+
 ## 2. Spoilers
 
 | Fase | Propuesta |
