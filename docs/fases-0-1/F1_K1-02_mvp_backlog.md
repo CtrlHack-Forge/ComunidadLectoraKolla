@@ -28,7 +28,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 | 6 | Sistema de diseño aplicado a todas las pantallas + accesibilidad | DIS-02, DIS-06 | K2-03, K4-02a/b | Gera propone incluirlo en el MVP; pendiente de acordar con Roger. |
 | 7 | Proyectos literarios (agrupar historias, privado por defecto) | TAL-02 | K4-06 | Gera propone incluirlos en el MVP; pendiente de acordar con Roger. |
 | 8 | Panel de administración mínimo (usuarios y despublicar con motivo) | ADM-01, ADM-02 (parcial) | K4-11a/b | Gera y Roger acordaron incluirlo para moderar. |
-| 9 | Reglas de publicación aplicadas (clasificación de contenido, reportes) | — | K1-04 → K3-03 | Ver `F1_K1-04_reglas_publicacion.md` |
+| 9 | Reglas de publicación aplicadas (clasificación de contenido, reportes) | — | K1-04 → K3-03 | Gera propone incluir reglas básicas en el MVP; detalles pendientes en K1-04 y acuerdo con Roger. |
 
 **Criterio de "MVP terminado":** las 9 filas en `Hecha y probada`, pruebas de humo (K3-05) ampliadas a: *registrarse → elegir espacio → crear proyecto → historia → capítulo → publicar → otro usuario la guarda → la lee → cierra → vuelve y continúa donde iba*.
 
@@ -63,6 +63,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 - [ ] Acordar con Roger la cuenta única y el tratamiento de los roles actuales en K1-01.
 - [ ] Confirmar con Roger la propuesta de Gera de incluir el selector de espacio y la navegación unificada en el MVP.
 - [ ] Confirmar con Roger la propuesta de Gera de aplicar el diseño y la accesibilidad a todas las pantallas del MVP.
+- [ ] Acordar con Roger las reglas básicas de publicación para el MVP; definir sus detalles en K1-04.
 - [x] El panel mínimo no depende de K4-10; la moderación de fichas se definirá cuando se desarrolle esa función.
 - [x] Fecha objetivo: Gera indica que por ahora no hay una fecha de entrega ni de demostración.
 - [ ] Anotar el MVP aprobado en el Plan Maestro §09 (prioridades) y §14.
