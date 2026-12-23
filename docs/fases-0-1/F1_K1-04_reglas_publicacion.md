@@ -43,7 +43,7 @@ Hoy existe la etiqueta "Spicy" en los datos de ejemplo (`src/modules/biblioteca/
 - [ ] Prohibido siempre (y motivo de baja): contenido sexual con menores, apología de violencia real, odio contra grupos protegidos, datos personales de terceros (doxxing), plagio comprobado.
 - [ ] Términos y condiciones y la página de privacidad actualizados con estas reglas (texto a revisar; si el proyecto es académico, basta con revisión del equipo/tutor).
 
-**Decisión pendiente:** ¿Kolla acepta contenido adulto, o directamente se prohíbe? (Si se prohíbe, el campo se reduce a `todo_publico` / `mayores_13`.)
+**Propuesta de Gera:** permitir contenido para adultos con una clasificación clara. Pendiente de consultar con Roger y decidir cómo se muestra y controla el acceso; las medidas de la lista anterior siguen siendo propuestas.
 
 ## 4. Moderación
 
@@ -69,7 +69,7 @@ Hoy existe la etiqueta "Spicy" en los datos de ejemplo (`src/modules/biblioteca/
 
 ## 6. Para firmar en la reunión
 - [ ] ¿De acuerdo con la tabla de §1? Cambios: ___
-- [ ] ¿Contenido adulto: se acepta con clasificación / se prohíbe? ___
+- [ ] Consultar con Roger la propuesta de Gera de aceptar contenido adulto con clasificación y definir los controles de acceso.
 - [ ] Plazo de borrado definitivo: ___ días
 - [ ] Persona(s) admin para Kolla 1.0: ___
 - [ ] Anotar en el Plan Maestro §14 como decisión nueva (D-19 "Reglas de publicación").
