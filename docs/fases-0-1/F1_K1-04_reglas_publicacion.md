@@ -20,11 +20,11 @@
 
 **Reglas generales**
 1. Publicar es **siempre** una acción del autor (un botón). Nada se publica como efecto secundario (hoy pasa: ver N-02).
-2. Despublicar es posible siempre y es inmediato. La historia deja de verse; el progreso de lectura de los lectores se conserva por si vuelve.
+2. Despublicar es posible siempre y es inmediato. La historia deja de verse. La conservación del progreso de lectura se considerará más adelante, según la propuesta de Gera.
 3. Borrar es lógico (`deleted_at`) durante 30 días y luego definitivo (a decidir el plazo).
 4. Lo que no es público no se devuelve **desde la base** (RLS). El filtro en la pantalla no cuenta como protección.
 
-**Propuesta de Gera:** el autor puede despublicar su historia cuando quiera y volver a publicarla después. Pendiente de consultar con Roger; la conservación del progreso de los lectores sigue pendiente de decisión.
+**Propuesta de Gera:** el autor puede despublicar su historia cuando quiera y volver a publicarla después. Por ahora no se conservará el lugar de lectura al volver a publicarla; esta función se considerará más adelante. Pendiente de consultar con Roger.
 
 ## 2. Spoilers
 
