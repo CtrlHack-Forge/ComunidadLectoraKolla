@@ -26,7 +26,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 | 4 | Biblioteca personal (guardar, estantes básicos, seguir autor) | LEC-01 | K4-04 | Lo mínimo que hace "suyo" el espacio del lector |
 | 5 | Nombre y perfil público del autor | — (S-07) | N-06a/b | Hoy la ficha dice "Por: —" |
 | 6 | Sistema de diseño aplicado a todas las pantallas + accesibilidad | DIS-02, DIS-06 | K2-03, K4-02a/b | Coherencia visual de los dos espacios |
-| 7 | Proyectos literarios (agrupar historias, privado por defecto) | TAL-02 | K4-06 | Primer paso del "taller"; base de fichas |
+| 7 | Proyectos literarios (agrupar historias, privado por defecto) | TAL-02 | K4-06 | Gera propone incluirlos en el MVP; pendiente de acordar con Roger. |
 | 8 | Panel de administración mínimo (usuarios y despublicar con motivo) | ADM-01, ADM-02 (parcial) | K4-11a/b | Gera y Roger acordaron incluirlo para moderar. |
 | 9 | Reglas de publicación aplicadas (clasificación de contenido, reportes) | — | K1-04 → K3-03 | Ver `F1_K1-04_reglas_publicacion.md` |
 
@@ -56,6 +56,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 ## 3. Preguntas para la reunión
 - [x] Gera y Roger acordaron dejar las fichas de personajes para después del MVP, priorizando lectura y escritura.
 - [x] Gera y Roger acordaron incluir el panel de administración mínimo en el MVP.
+- [ ] Confirmar con Roger la propuesta de Gera de incluir proyectos literarios en el MVP.
 - [x] El panel mínimo no depende de K4-10; la moderación de fichas se definirá cuando se desarrolle esa función.
 - [x] Fecha objetivo: Gera indica que por ahora no hay una fecha de entrega ni de demostración.
 - [ ] Anotar el MVP aprobado en el Plan Maestro §09 (prioridades) y §14.
