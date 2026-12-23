@@ -30,6 +30,8 @@
 
 **Propuesta de Gera sobre perfiles:** mostrar públicamente nombre, nombre de usuario, foto y biografía; mantener privado el correo. El perfil se hace público cuando la persona publica una historia o decide hacerlo público por su cuenta. Pendiente de consultar con Roger.
 
+**Propuesta de Gera sobre biblioteca personal:** en la primera etapa, las historias guardadas y los estantes son privados. Más adelante se evaluará permitir que cada usuario decida hacerlos públicos. Pendiente de consultar con Roger; la opción de lista pública de la tabla sigue siendo futura.
+
 ## 2. Spoilers
 
 | Fase | Propuesta |
