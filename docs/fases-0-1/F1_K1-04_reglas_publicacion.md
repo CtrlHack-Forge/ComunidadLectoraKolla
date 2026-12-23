@@ -55,6 +55,8 @@ Hoy existe la etiqueta "Spicy" en los datos de ejemplo (`src/modules/biblioteca/
 
 ## 4. Moderación
 
+**Propuesta de Gera:** dejar la opción de reportar historias y capítulos para una actualización posterior. Pendiente de consultar con Roger; los reportes de la tabla siguiente no forman parte de su propuesta para el MVP.
+
 **Kolla 1.0 (antes de tener panel de admin):**
 - Moderación manual: un admin designado puede despublicar una historia desde el SQL Editor **con una migración/registro**, nunca editando el texto del autor.
 - Correo de contacto para reportes en la página de ayuda.

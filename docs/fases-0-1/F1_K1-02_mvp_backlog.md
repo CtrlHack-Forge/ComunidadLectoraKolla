@@ -28,7 +28,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 | 6 | Sistema de diseño aplicado a todas las pantallas + accesibilidad | DIS-02, DIS-06 | K2-03, K4-02a/b | Gera propone incluirlo en el MVP; pendiente de acordar con Roger. |
 | 7 | Proyectos literarios (agrupar historias, privado por defecto) | TAL-02 | K4-06 | Gera propone incluirlos en el MVP; pendiente de acordar con Roger. |
 | 8 | Panel de administración mínimo (usuarios y despublicar con motivo) | ADM-01, ADM-02 (parcial) | K4-11a/b | Gera propone incluirlo para moderar; pendiente de consultar con Roger. |
-| 9 | Reglas de publicación aplicadas (clasificación de contenido, reportes) | — | K1-04 → K3-03 | Gera propone incluir reglas básicas en el MVP; detalles pendientes en K1-04 y acuerdo con Roger. |
+| 9 | Reglas de publicación aplicadas (clasificación de contenido) | — | K1-04 → K3-03 | Gera propone incluir reglas básicas en el MVP y dejar los reportes para después; detalles pendientes en K1-04 y acuerdo con Roger. |
 
 **Criterio de "MVP terminado":** las 9 filas en `Hecha y probada`, pruebas de humo (K3-05) ampliadas a: *registrarse → elegir espacio → crear proyecto → historia → capítulo → publicar → otro usuario la guarda → la lee → cierra → vuelve y continúa donde iba*.
 
@@ -41,7 +41,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 | 3 | Versión pública de fichas (anti-spoilers) | ORG-04 / K4-10 | Depende de fichas y de reglas de K1-04 |
 | 4 | Lugares, cronologías, relaciones | TAL-04/05/06 / K4-08 | Alta complejidad |
 | 5 | Corrector con IA real | IAE-01 / K5-01 | Depende de presupuesto y privacidad (K1-05) |
-| 6 | Reportes completos y auditoría de admin | ADM-03/04/05 | Tras el panel mínimo |
+| 6 | Reportes de historias y capítulos, y auditoría de admin | ADM-03/04/05 | Gera propone dejar los reportes para después del MVP; pendiente de consultar con Roger. |
 | 7 | Gamificación opcional | GAM-01 / K5-05 | Opcional por principio |
 | 8 | Estanterías inmersivas | LEC-03 / K5-03 | Riesgo de rendimiento en móvil |
 | 9 | Recomendaciones, universos compartidos | LEC-05/06, ORG-03 / K5-04 | Necesitan muchos datos/usuarios |
