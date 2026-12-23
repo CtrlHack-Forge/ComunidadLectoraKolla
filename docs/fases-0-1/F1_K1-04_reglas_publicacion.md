@@ -28,6 +28,8 @@
 
 **Propuesta de Gera sobre borradores:** son privados, pero los administradores podrían acceder en determinadas situaciones. Las condiciones y el registro de acceso aún no están definidos; consultar con Roger. La regla de reporte abierto de la sección 4 sigue siendo solo una opción.
 
+**Propuesta de Gera sobre perfiles:** mostrar públicamente nombre, nombre de usuario, foto y biografía; mantener privado el correo. Pendiente de consultar con Roger.
+
 ## 2. Spoilers
 
 | Fase | Propuesta |
