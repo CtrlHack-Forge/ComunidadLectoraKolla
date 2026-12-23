@@ -61,6 +61,7 @@ Conteo actual (sin leer contenido): 3 `published`, **1 `active`**, 6 `draft`, 1 
 - Propuesta de Gera: eliminar el uso del estado `active` y distinguir claramente los capítulos publicados de los no publicados. Crear o editar capítulos no debería asignar automáticamente `active` a la historia. Pendiente de consultar con Roger; no se ha cambiado la base de datos.
 - Propuesta de Gera para ediciones: al guardar cambios en un capítulo ya publicado, los cambios se ven inmediatamente. Pendiente de consultar con Roger.
 - Propuesta de Gera para publicación: el autor publica la historia y cada capítulo por separado; una historia publicada puede tener capítulos visibles y otros en borrador. Pendiente de consultar con Roger.
+- Propuesta de Gera para la historia registrada como `active`: dejarla como borrador. Verificar su estado actual antes de cualquier migración y consultar con Roger; no se ha modificado ningún dato.
 - [ ] Opción elegida: ___ · Fecha: ___ · Roger ☐ Gera ☐
 - [ ] ¿Qué hacemos con la historia que hoy está en `active`? ___
 - [ ] Anotar la decisión en el Plan Maestro §14 (D-17 → APROBADA).
