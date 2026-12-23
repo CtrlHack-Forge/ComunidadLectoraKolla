@@ -62,6 +62,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 - [ ] Confirmar con Roger la propuesta de Gera de incluir el nombre y perfil público del autor en el MVP.
 - [ ] Acordar con Roger la cuenta única y el tratamiento de los roles actuales en K1-01.
   - Propuesta de Gera: conservar las cuentas existentes y permitir que sus usuarios lean y escriban sin registrarse de nuevo. Pendiente de consultar con Roger y definir la migración de roles en K1-01.
+  - Propuesta de Gera: mantener usuarios y administradores, sin un rol de editor por ahora. Pendiente de consultar con Roger y definir qué pasa con los roles existentes.
 - [ ] Confirmar con Roger la propuesta de Gera de incluir el selector de espacio y la navegación unificada en el MVP.
 - [ ] Confirmar con Roger la propuesta de Gera de aplicar el diseño y la accesibilidad a todas las pantallas del MVP.
 - [ ] Acordar con Roger las reglas básicas de publicación para el MVP; definir sus detalles en K1-04.
