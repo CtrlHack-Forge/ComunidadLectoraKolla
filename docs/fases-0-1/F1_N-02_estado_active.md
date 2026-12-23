@@ -58,6 +58,7 @@ Conteo actual (sin leer contenido): 3 `published`, **1 `active`**, 6 `draft`, 1 
 - Las pruebas K0-09a tienen el caso `N02` como informativo; tras la migración su valor esperado pasa a **0**.
 
 ## 4. Para firmar en la reunión
+- Propuesta de Gera: eliminar el uso del estado `active` y distinguir claramente los capítulos publicados de los no publicados. Crear o editar capítulos no debería asignar automáticamente `active` a la historia. Pendiente de concretar el comportamiento de las ediciones y consultar con Roger; no se ha cambiado la base de datos.
 - [ ] Opción elegida: ___ · Fecha: ___ · Roger ☐ Gera ☐
 - [ ] ¿Qué hacemos con la historia que hoy está en `active`? ___
 - [ ] Anotar la decisión en el Plan Maestro §14 (D-17 → APROBADA).
