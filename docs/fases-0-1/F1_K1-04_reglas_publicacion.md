@@ -21,7 +21,7 @@
 **Reglas generales**
 1. Publicar es **siempre** una acción del autor (un botón). Nada se publica como efecto secundario (hoy pasa: ver N-02).
 2. Despublicar es posible siempre y es inmediato. La historia deja de verse. La conservación del progreso de lectura se considerará más adelante, según la propuesta de Gera.
-3. Borrar es lógico (`deleted_at`) durante 30 días y luego definitivo (a decidir el plazo).
+3. Propuesta de Gera: conservar las historias borradas durante 30 días para que el autor pueda recuperarlas y luego eliminarlas definitivamente. Pendiente de consultar con Roger.
 4. Lo que no es público no se devuelve **desde la base** (RLS). El filtro en la pantalla no cuenta como protección.
 
 **Propuesta de Gera:** el autor puede despublicar su historia cuando quiera y volver a publicarla después. Por ahora no se conservará el lugar de lectura al volver a publicarla; esta función se considerará más adelante. Pendiente de consultar con Roger.
@@ -76,6 +76,6 @@ Hoy existe la etiqueta "Spicy" en los datos de ejemplo (`src/modules/biblioteca/
 ## 6. Para firmar en la reunión
 - [ ] ¿De acuerdo con la tabla de §1? Cambios: ___
 - [ ] Consultar con Roger la propuesta de Gera de aceptar contenido adulto con clasificación y definir los controles de acceso.
-- [ ] Plazo de borrado definitivo: ___ días
+- [ ] Consultar con Roger el plazo de 30 días propuesto por Gera antes del borrado definitivo.
 - [ ] Persona(s) admin para Kolla 1.0: ___
 - [ ] Anotar en el Plan Maestro §14 como decisión nueva (D-19 "Reglas de publicación").
