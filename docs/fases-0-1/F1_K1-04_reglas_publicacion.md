@@ -45,7 +45,7 @@ Hoy existe la etiqueta "Spicy" en los datos de ejemplo (`src/modules/biblioteca/
 
 **Propuesta de Gera:** permitir contenido para adultos con una clasificación clara. Pendiente de consultar con Roger y decidir cómo se muestra y controla el acceso; las medidas de la lista anterior siguen siendo propuestas.
 
-**Propuesta de Gera sobre visualización:** por ahora, mostrar la ficha con una advertencia antes de entrar. Considerar para una actualización posterior ocultar las historias hasta confirmar la mayoría de edad. Pendiente de consultar con Roger; esta propuesta sustituye para el MVP el ocultamiento indicado arriba.
+**Propuesta de Gera sobre visualización:** por ahora, mostrar la ficha y la portada sin difuminar, con una advertencia antes de entrar a la historia. Considerar para una actualización posterior ocultar las historias hasta confirmar la mayoría de edad. Pendiente de consultar con Roger; esta propuesta sustituye para el MVP el ocultamiento y el difuminado indicados arriba.
 
 ## 4. Moderación
 
