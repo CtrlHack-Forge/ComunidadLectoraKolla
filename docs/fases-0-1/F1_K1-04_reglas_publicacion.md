@@ -47,6 +47,8 @@ Hoy existe la etiqueta "Spicy" en los datos de ejemplo (`src/modules/biblioteca/
 
 **Propuesta de Gera sobre visualización:** por ahora, mostrar la ficha y la portada sin difuminar, con una advertencia antes de entrar a la historia. Considerar para una actualización posterior ocultar las historias hasta confirmar la mayoría de edad. Pendiente de consultar con Roger; esta propuesta sustituye para el MVP el ocultamiento y el difuminado indicados arriba.
 
+**Propuesta de Gera sobre clasificación:** usar inicialmente las categorías «todo público», «mayores de 13 años» y «adultos», elegidas por el autor al publicar; revisarlas más adelante. Pendiente de consultar con Roger.
+
 ## 4. Moderación
 
 **Kolla 1.0 (antes de tener panel de admin):**
