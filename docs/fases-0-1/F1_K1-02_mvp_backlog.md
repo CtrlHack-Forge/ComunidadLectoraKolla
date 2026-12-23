@@ -20,7 +20,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 
 | # | Entra en el MVP | ID backlog | Tarea(s) | Por qué entra |
 |---|---|---|---|---|
-| 1 | Cuenta única (sin elegir lector/escritor) | EST-03 | K1-01, K3-10a/b | Es la idea central de 2.0 |
+| 1 | Cuenta única (sin elegir lector/escritor) | EST-03 | K1-01, K3-10a/b | Gera propone incluirla en el MVP; pendiente de acordar con Roger en K1-01. |
 | 2 | Selector de espacio Escritor / Lector y navegación unificada | DIS-03 | K2-04, K4-01 | Sin esto los dos espacios no existen |
 | 3 | "Continuar leyendo" y progreso entre dispositivos | LEC-07 | K4-03 | Gera propone incluirlo en el MVP; pendiente de acordar con Roger. |
 | 4 | Biblioteca personal (guardar historias, estantes básicos y seguir autores) | LEC-01 | K4-04 | Gera propone incluir las tres opciones en el MVP; pendiente de acordar con Roger. |
@@ -60,6 +60,7 @@ Lo 🔴 de las Fases 0 y 3 (checklist §D del plan de trabajo). **No se añade n
 - [ ] Confirmar con Roger la propuesta de Gera de incluir guardar historias, estantes básicos y seguimiento de autores en el MVP.
 - [ ] Confirmar con Roger la propuesta de Gera de incluir «continuar leyendo» y progreso entre dispositivos en el MVP.
 - [ ] Confirmar con Roger la propuesta de Gera de incluir el nombre y perfil público del autor en el MVP.
+- [ ] Acordar con Roger la cuenta única y el tratamiento de los roles actuales en K1-01.
 - [x] El panel mínimo no depende de K4-10; la moderación de fichas se definirá cuando se desarrolle esa función.
 - [x] Fecha objetivo: Gera indica que por ahora no hay una fecha de entrega ni de demostración.
 - [ ] Anotar el MVP aprobado en el Plan Maestro §09 (prioridades) y §14.
