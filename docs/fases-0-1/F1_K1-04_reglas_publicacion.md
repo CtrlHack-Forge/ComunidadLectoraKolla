@@ -85,5 +85,5 @@ Hoy existe la etiqueta "Spicy" en los datos de ejemplo (`src/modules/biblioteca/
 - [ ] ¿De acuerdo con la tabla de §1? Cambios: ___
 - [ ] Consultar con Roger la propuesta de Gera de aceptar contenido adulto con clasificación y definir los controles de acceso.
 - [ ] Consultar con Roger el plazo de 30 días propuesto por Gera antes del borrado definitivo.
-- [ ] Persona(s) admin para Kolla 1.0: ___
+- [ ] Consultar con Roger la propuesta de Gera: que inicialmente solo Gera y Roger sean administradores y reevaluarlo más adelante.
 - [ ] Anotar en el Plan Maestro §14 como decisión nueva (D-19 "Reglas de publicación").
