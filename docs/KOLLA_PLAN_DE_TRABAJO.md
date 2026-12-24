@@ -91,7 +91,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | ID | Tarea | Prioridad | Dependencias | Dificultad | Estado | Responsable |
 |---|---|---|---|---|---|---|
 | K1-01 | Decidir **cuenta única** (¿se quita elegir lector/escritor al registrarse?) y qué pasa con los roles actuales | 🔴 (solo lo mínimo) | — | Baja | Pendiente | Roger |
-| K1-02 | Definir el **MVP de Kolla 2.0** y ordenar el backlog | 🟠 | — | Baja | En curso (propuesta para reunión: `docs/fases-0-1/F1_K1-02_mvp_backlog.md`) | Gera |
+| K1-02 | Definir el **MVP de Kolla 2.0** y ordenar el backlog | 🟠 | — | Baja | Hecha (MVP aprobado con Roger; ver `docs/fases-0-1/F1_K1-02_mvp_backlog.md`) | Gera |
 | K1-03 | Decidir imágenes: ¿Cloudinary firmado o Supabase Storage? | 🟠 | K0-04 | Baja | Pendiente | Roger |
 | K1-04 | Reglas de publicación: qué es público, spoilers, contenido adulto, moderación | 🟠 | — | Media | En curso (propuesta para reunión: `docs/fases-0-1/F1_K1-04_reglas_publicacion.md`) | Gera |
 | K1-05 | Investigar IA (proveedores, costos, privacidad) | 🟢 | — | Media | Pendiente | Roger |
@@ -186,7 +186,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K4-11a | Panel de administración protegido (usuarios, moderación, reportes, registro de acciones) — **Parte A (base de datos):** permisos de admin, moderación y registro de acciones | 🟠 | K3-10 | Alta | Pendiente | Roger |
 | K4-11b | Panel de administración protegido (usuarios, moderación, reportes, registro de acciones) — **Parte B (pantallas):** panel de administración | 🟠 | K3-10 | Alta | Pendiente | Gera |
 
-**Propuesta de Gera, pendiente de consultar con Roger:** el panel mínimo de usuarios e historias no depende de las fichas públicas (K4-10). La moderación de fichas se definiría cuando se desarrolle esa función. Las dependencias anteriores de la tabla reflejan esta propuesta y no una decisión aprobada.
+**Aprobado con Roger (K1-02):** el panel mínimo de usuarios e historias no depende de las fichas públicas (K4-10). La moderación de fichas se define cuando se desarrolle esa función.
 
 ### Fase 5 — Experiencias avanzadas e IA
 - **Qué queremos:** capas opcionales que el usuario puede apagar.
