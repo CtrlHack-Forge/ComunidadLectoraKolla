@@ -161,7 +161,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K3-05b | Pruebas automáticas de humo: registrarse → crear historia → capítulo → publicar → leer; enlaces sin 404 — **Parte B — flujo del lector:** leer, progreso y enlaces sin 404 | 🔴 | K3-04 | Alta | Pendiente | Gera |
 | K3-12 | Ordenar la configuración (`next.config`, estilos duplicados, `luxe.json`, imágenes) | 🟠 | K3-05 | Baja | Pendiente | Gera |
 | K3-13 | Declarar o quitar `framer-motion` y unificar animaciones | 🟠 | K3-05 | Media | Pendiente | Gera |
-| K3-16 | README actualizado y documentos de diseño en `docs/` | 🟠 | K3-06 | Baja | Pendiente | Gera |
+| K3-16 | README actualizado y documentos de diseño en `docs/` | 🟠 | K3-06 | Baja | Hecha (24-dic: README nuevo con stack real, reglas, rutas y documentos; 5 documentos de diseño y la hoja del sistema visual movidos a `docs/diseno/` sin cambiar su contenido) | Gera |
 | N-09 | **NUEVA** — Revisar dependencias con `npm audit` | 🟠 | — | Baja | Pendiente | Roger |
 | N-10 | **NUEVA** — **Añadir un selector de tema en el encabezado con 3 opciones: Sistema / Claro / Oscuro**, que recuerde la elección del usuario (hoy guarda el tema de la primera visita y después ignora los cambios del navegador, por eso se queda en oscuro) y que el lector use el mismo tema | 🟠 | K3-15 (el lector comparte código) | Baja | Pendiente | Gera |
 
