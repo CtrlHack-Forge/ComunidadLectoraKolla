@@ -126,7 +126,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 |---|---|---|---|---|---|---|
 | N-03 | **NUEVA** — **Proteger el contenido de los capítulos contra código malicioso** | 🔴 | — | Baja | En curso (cambio implementado en `20c087a`; TypeScript sin errores; falta probar en el navegador con contenido normal y de prueba) | Gera |
 | N-04 | **NUEVA** — Revisar si ya hay código sospechoso guardado en capítulos, descripciones o biografías, y limpiarlo | 🔴 | K0-08 | Baja | Pendiente | Roger |
-| K3-15 | **Lector:** pedir solo capítulos publicados, respetar los saltos de línea (párrafos) y unir el tema con el de toda la app | 🔴 | N-03 | Media | Pendiente | Gera |
+| K3-15 | **Lector:** pedir solo capítulos publicados, respetar los saltos de línea (párrafos) y unir el tema con el de toda la app | 🔴 | N-03 | Media | Hecha sin probar (24-dic: pide solo `is_published = true`, usa el tema global en lugar de `lectorTheme`, los saltos de línea ya venían de N-03; accesibilidad del lector 89 → 95. Falta probar con sesión que el borrador de un autor no aparezca) | Gera |
 | K3-09 | **Un solo cliente de Supabase + `middleware`** que proteja `/escritura`, `/perfil` y redirija a login sin sesión | 🔴 | K3-04 (recomendado) | Alta | Pendiente | Roger |
 | K3-06 | Borrar `/test-signup` y archivos muertos (stub colaborativo, datos de ejemplo, `obra/[id]` duplicada) | 🔴 | — | Baja | Hecha y probada (24-dic: `/test-signup` da 404, `obra/[id]` redirige a `ver-info`, build y `tsc` OK. La cuenta `a@a.com` no existe en Auth, no hay nada que borrar en la base) | Gera |
 | K3-07 | Arreglar enlaces rotos: `/dashboard`, `/community/embajadores`, llamada a `toggle` | 🔴 | K1-01 | Baja | Pendiente | Roger |

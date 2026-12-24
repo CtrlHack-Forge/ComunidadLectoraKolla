@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import supabase from '@/lib/supabaseClient';
+import { useTheme } from '@/lib/theme-provider';
 import '../styles/leer.css';
 
 type Chapter = {
@@ -25,20 +26,9 @@ export default function LeerPage() {
   const [userId, setUserId] = useState<string | null>(null);
 
   const STORAGE_KEY = `reading_progress::${storyId}`;
-  const THEME_KEY = 'lectorTheme';
 
-  /* --- THEME HANDLING --- */
-  useEffect(() => {
-    const saved = localStorage.getItem(THEME_KEY) || 'light';
-    document.documentElement.setAttribute('data-theme', saved);
-  }, []);
-
-  const toggleTheme = () => {
-    const current = document.documentElement.getAttribute('data-theme') ?? 'light';
-    const next = current === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem(THEME_KEY, next);
-  };
+  /* --- THEME: el mismo tema de toda la app (antes el lector tenía uno propio) --- */
+  const { toggleTheme } = useTheme();
 
   /* --- AUTH --- */
   useEffect(() => {
@@ -56,8 +46,10 @@ export default function LeerPage() {
     (async () => {
       const { data, error } = await supabase
         .from('chapters')
-        .select('*')
+        .select('id, title, content, chapter_number')
         .eq('story_id', storyId)
+        // El lector solo muestra capítulos publicados (los borradores son del autor).
+        .eq('is_published', true)
         .order('chapter_number', { ascending: true });
 
       if (!error && data) {
@@ -170,8 +162,8 @@ export default function LeerPage() {
 
       <div className="leer-toolbar">
         <div className="leer-select-group">
-          <label>Capítulos</label>
-          <select value={currentIdx} onChange={(e) => goTo(Number(e.target.value))}>
+          <label htmlFor="leer-capitulo">Capítulos</label>
+          <select id="leer-capitulo" value={currentIdx} onChange={(e) => goTo(Number(e.target.value))}>
             {chapters.map((c, i) => (
               <option key={c.id} value={i}>
                 {c.chapter_number ? `Cap. ${c.chapter_number} — ${c.title}` : c.title ?? `Capítulo ${i + 1}`}
@@ -193,7 +185,7 @@ export default function LeerPage() {
       <div className="leer-main">
         <aside className="leer-aside glass">
 
-          <h3>Índice</h3>
+          <h2 className="leer-aside-title">Índice</h2>
 
           <ul>
             {chapters.map((c, i) => (

@@ -158,6 +158,13 @@
     gap: 20px;
   }
   
+  /* Título del índice: es un h2 por orden de títulos (accesibilidad), con el tamaño que tenía como h3 */
+  .leer-aside-title {
+    font-size: 1.17em;
+    font-weight: bold;
+    margin: 1em 0;
+  }
+
   .leer-aside {
     padding: 16px;
     border-radius: 12px;
