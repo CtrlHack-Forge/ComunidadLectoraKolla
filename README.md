@@ -28,6 +28,13 @@ Plataforma web para lectura y escritura colaborativa desarrollada con **Next.js 
 
 ---
 
+## 📝 Reglas del proyecto: informes de tareas
+
+- Si se hacen informes de las tareas, va **un solo informe por miembro y por fase**: dos por fase en total, uno de Roger y uno de Gera.
+- No se crea un archivo por tarea: todas las tareas de la fase van juntas en el informe de cada uno.
+
+---
+
 ## 🚀 Stack Tecnológico
 
 - **Next.js 15** con App Router y `src/` directory  
