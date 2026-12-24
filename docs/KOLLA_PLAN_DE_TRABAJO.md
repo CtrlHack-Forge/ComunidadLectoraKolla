@@ -78,7 +78,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K0-04 | Revisar la configuración de Cloudinary (restricciones del preset) | 🟠 | Acceso al panel | Baja | Pendiente | Roger |
 | K0-01 | Línea base técnica: `lint`, `tsc`, `build` | 🟠 | — | Baja | Hecha y probada (17-dic: `tsc` 0 errores, `lint` 0 errores/14 avisos, `build` OK) | Gera |
 | K0-05 | Revisión visual de la landing y flujos (claro/oscuro, móvil) | 🟠 | K0-01 | Baja | Pendiente | Roger |
-| K0-06 | Medir accesibilidad y rendimiento (axe + Lighthouse) | 🟢 | K0-01 | Baja | Pendiente | Gera |
+| K0-06 | Medir accesibilidad y rendimiento (axe + Lighthouse) | 🟢 | K0-01 | Baja | Hecha y probada (24-dic: línea base de 6 páginas; ver `docs/fases-0-1/F0_informe_gera.md` §6) | Gera |
 | K0-02 | Reactivar Supabase y respaldo parcial | — | — | — | Hecha y probada (con limitaciones) | Roger |
 | K0-03 | Documentar esquema, permisos y avisos de Supabase | — | — | — | Hecha y probada (con limitaciones) | Gera |
 
