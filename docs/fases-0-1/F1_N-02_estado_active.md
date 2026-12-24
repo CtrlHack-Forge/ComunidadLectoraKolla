@@ -1,6 +1,6 @@
 # N-02 (D-17) — ¿Las historias `active` son públicas como las `published`?
 
-> **Estado:** PROPUESTA para decidir en reunión (Roger + Gera). · **Responsable:** Gera · **Fecha:** 2026-12-17
+> **Estado:** APROBADA con Roger (registrada el 2026-12-23). · **Responsable:** Gera · **Fecha:** 2026-12-17
 > **Bloquea:** K3-03a/K3-03b (reglas de acceso) y la publicación (checklist §D).
 
 ## 1. Lo que encontramos (verificado hoy, solo lectura)
@@ -57,11 +57,11 @@ Conteo actual (sin leer contenido): 3 `published`, **1 `active`**, 6 `draft`, 1 
 - La historia `active` deja de leerse por la API. En la app **no cambia nada** (ya no aparecía en la biblioteca).
 - Las pruebas K0-09a tienen el caso `N02` como informativo; tras la migración su valor esperado pasa a **0**.
 
-## 4. Para firmar en la reunión
-- Propuesta de Gera: eliminar el uso del estado `active` y distinguir claramente los capítulos publicados de los no publicados. Crear o editar capítulos no debería asignar automáticamente `active` a la historia. Pendiente de consultar con Roger; no se ha cambiado la base de datos.
-- Propuesta de Gera para ediciones: al guardar cambios en un capítulo ya publicado, los cambios se ven inmediatamente. Pendiente de consultar con Roger.
-- Propuesta de Gera para publicación: el autor publica la historia y cada capítulo por separado; una historia publicada puede tener capítulos visibles y otros en borrador. Pendiente de consultar con Roger.
-- Propuesta de Gera para la historia registrada como `active`: dejarla como borrador. Verificar su estado actual antes de cualquier migración y consultar con Roger; no se ha modificado ningún dato.
-- [ ] Opción elegida: ___ · Fecha: ___ · Roger ☐ Gera ☐
-- [ ] ¿Qué hacemos con la historia que hoy está en `active`? ___
+## 4. Decisión (aprobada con Roger, registrada el 2026-12-23)
+- **Se elimina el uso del estado `active`.** Solo `published` (y no borrada) es pública. Crear o editar capítulos no cambia el estado de la historia.
+- **Ediciones:** al guardar cambios en un capítulo ya publicado, los cambios se ven inmediatamente.
+- **Publicación:** el autor publica la historia y cada capítulo por separado; una historia publicada puede tener capítulos visibles y otros en borrador.
+- **La historia que hoy está en `active`:** pasa a borrador. Antes de la migración se verifica su estado actual. Todavía no se ha cambiado ningún dato ni la base de datos: se hace en K3-03a, con respaldo previo (K0-08).
+- [x] Opción elegida: A (solo `published` es pública) + C (eliminar `active`) · Roger ☑ Gera ☑
+- [x] Historia en `active`: pasa a borrador.
 - [ ] Anotar la decisión en el Plan Maestro §14 (D-17 → APROBADA).
