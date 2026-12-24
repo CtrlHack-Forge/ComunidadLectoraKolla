@@ -71,12 +71,12 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | ID | Tarea | Prioridad | Dependencias | Dificultad | Estado | Responsable |
 |---|---|---|---|---|---|---|
 | K0-08 | Hacer el **respaldo completo** de la base (incluye usuarios) y probar que se puede restaurar | 🔴 | Contraseña de la base (solo el dueño) | Media | En curso (scripts listos, falta ejecutarlo) | Roger |
-| N-01 | **NUEVA** — Guardar en el repo el parche de seguridad del 12-dic (`supabase/migrations`) con su versión para deshacerlo | 🔴 | — | Baja | Pendiente | Gera |
-| K0-09a | **Probar que el parche funciona** (matriz de pruebas T1–T20 del plan de seguridad) en un entorno aislado con datos falsos — **Parte A — pruebas de lectura:** qué ve cada persona (T4–T8, T14, T17) | 🔴 | K0-08 o K3-02 | Alta | Pendiente | Gera |
+| N-01 | **NUEVA** — Guardar en el repo el parche de seguridad del 12-dic (`supabase/migrations`) con su versión para deshacerlo | 🔴 | — | Baja | Hecha y probada (17-dic: archivo idéntico al de Supabase, MD5; reversión escrita sin probar — `supabase/`) | Gera |
+| K0-09a | **Probar que el parche funciona** (matriz de pruebas T1–T20 del plan de seguridad) en un entorno aislado con datos falsos — **Parte A — pruebas de lectura:** qué ve cada persona (T4–T8, T14, T17) | 🔴 | K0-08 o K3-02 | Alta | En curso (17-dic: catálogo verificado; script `supabase/tests/K0-09a_pruebas_lectura.sql` listo, falta ejecutarlo en entorno aislado) | Gera |
 | K0-09b | **Probar que el parche funciona** (matriz de pruebas T1–T20 del plan de seguridad) en un entorno aislado con datos falsos — **Parte B — pruebas de escritura y funciones:** qué puede cambiar cada persona (T1–T3, T9–T13, T15, T16, T18–T20) | 🔴 | K0-08 o K3-02 | Alta | Pendiente | Roger |
-| K0-07 | Revisar la configuración de login (Auth) en Dashboard: direcciones permitidas, confirmación de correo, Google, y revisar registros de uso indebido | 🔴 | Acceso al Dashboard | Baja | Pendiente | Gera |
+| K0-07 | Revisar la configuración de login (Auth) en Dashboard: direcciones permitidas, confirmación de correo, Google, y revisar registros de uso indebido | 🔴 | Acceso al Dashboard | Baja | En curso (23-dic: Dashboard revisado y comodín `*-starlabs3.vercel.app` quitado; faltan decisiones con Roger, límites, sesiones y logs de API. Ver `docs/fases-0-1/F0_K0-07_revision_auth.md`) | Gera |
 | K0-04 | Revisar la configuración de Cloudinary (restricciones del preset) | 🟠 | Acceso al panel | Baja | Pendiente | Roger |
-| K0-01 | Línea base técnica: `lint`, `tsc`, `build` | 🟠 | — | Baja | Hecha y probada parcialmente (`tsc` y `lint` hoy; falta `build`) | Gera |
+| K0-01 | Línea base técnica: `lint`, `tsc`, `build` | 🟠 | — | Baja | Hecha y probada (17-dic: `tsc` 0 errores, `lint` 0 errores/14 avisos, `build` OK) | Gera |
 | K0-05 | Revisión visual de la landing y flujos (claro/oscuro, móvil) | 🟠 | K0-01 | Baja | Pendiente | Roger |
 | K0-06 | Medir accesibilidad y rendimiento (axe + Lighthouse) | 🟢 | K0-01 | Baja | Pendiente | Gera |
 | K0-02 | Reactivar Supabase y respaldo parcial | — | — | — | Hecha y probada (con limitaciones) | Roger |
@@ -91,12 +91,12 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | ID | Tarea | Prioridad | Dependencias | Dificultad | Estado | Responsable |
 |---|---|---|---|---|---|---|
 | K1-01 | Decidir **cuenta única** (¿se quita elegir lector/escritor al registrarse?) y qué pasa con los roles actuales | 🔴 (solo lo mínimo) | — | Baja | Pendiente | Roger |
-| K1-02 | Definir el **MVP de Kolla 2.0** y ordenar el backlog | 🟠 | — | Baja | Pendiente | Gera |
+| K1-02 | Definir el **MVP de Kolla 2.0** y ordenar el backlog | 🟠 | — | Baja | Hecha (MVP aprobado con Roger; ver `docs/fases-0-1/F1_K1-02_mvp_backlog.md`) | Gera |
 | K1-03 | Decidir imágenes: ¿Cloudinary firmado o Supabase Storage? | 🟠 | K0-04 | Baja | Pendiente | Roger |
-| K1-04 | Reglas de publicación: qué es público, spoilers, contenido adulto, moderación | 🟠 | — | Media | Pendiente | Gera |
+| K1-04 | Reglas de publicación: qué es público, spoilers, contenido adulto, moderación | 🟠 | — | Media | En curso (reglas aprobadas con Roger; **falta definir el acceso de administradores a borradores**. Ver `docs/fases-0-1/F1_K1-04_reglas_publicacion.md`) | Gera |
 | K1-05 | Investigar IA (proveedores, costos, privacidad) | 🟢 | — | Media | Pendiente | Roger |
 | K1-06 | Evaluar costos y derechos de la narración con voz | 🟢 | K1-05 | Media | Pendiente | Roger |
-| N-02 | **NUEVA** — Decidir si las historias en estado `active` son públicas igual que `published` (D-17) | 🔴 | — | Baja | Pendiente | Gera |
+| N-02 | **NUEVA** — Decidir si las historias en estado `active` son públicas igual que `published` (D-17) | 🔴 | — | Baja | Hecha (aprobada con Roger: solo `published` es pública y se elimina `active`; ver `docs/fases-0-1/F1_N-02_estado_active.md`. El cambio en la base se hace en K3-03a) | Gera |
 
 ### Fase 2 — Arquitectura y diseño
 - **Qué queremos:** dejar por escrito cómo se organizará lo nuevo (datos, diseño, navegación, pruebas).
@@ -124,7 +124,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 
 | ID | Tarea | Prioridad | Dependencias | Dificultad | Estado | Responsable |
 |---|---|---|---|---|---|---|
-| N-03 | **NUEVA** — **Proteger el contenido de los capítulos contra código malicioso** (el lector hoy lo muestra sin limpiar) | 🔴 | — | Baja | Pendiente | Gera |
+| N-03 | **NUEVA** — **Proteger el contenido de los capítulos contra código malicioso** | 🔴 | — | Baja | En curso (cambio implementado en `20c087a`; TypeScript sin errores; falta probar en el navegador con contenido normal y de prueba) | Gera |
 | N-04 | **NUEVA** — Revisar si ya hay código sospechoso guardado en capítulos, descripciones o biografías, y limpiarlo | 🔴 | K0-08 | Baja | Pendiente | Roger |
 | K3-15 | **Lector:** pedir solo capítulos publicados, respetar los saltos de línea (párrafos) y unir el tema con el de toda la app | 🔴 | N-03 | Media | Pendiente | Gera |
 | K3-09 | **Un solo cliente de Supabase + `middleware`** que proteja `/escritura`, `/perfil` y redirija a login sin sesión | 🔴 | K3-04 (recomendado) | Alta | Pendiente | Roger |
@@ -146,7 +146,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K3-02 | Guardar el esquema completo en el repo (`supabase/migrations`) para poder recrear la base | 🔴 | K2-05, N-01 | Media | Pendiente | Gera |
 | K3-03a | Ordenar y probar las reglas de acceso (de ~17 en capítulos a ~5), ocultar capítulos de historias borradas, limitar permisos de más, vista segura — **Parte A — reglas de lectura** (capítulos, historias, etiquetas) y ocultar capítulos de historias borradas | 🟠 | K0-09, N-02 | Alta | Pendiente | Gera |
 | K3-03b | Ordenar y probar las reglas de acceso (de ~17 en capítulos a ~5), ocultar capítulos de historias borradas, limitar permisos de más, vista segura — **Parte B — reglas de escritura**, quitar permisos de más y dejar la vista segura | 🟠 | K0-09, N-02 | Alta | Pendiente | Roger |
-| N-08 | **NUEVA** — Activar protección contra contraseñas filtradas y revisar redirecciones de login en el Dashboard | 🔴 | K0-07 | Baja | Pendiente | Gera |
+| N-08 | **NUEVA** — Activar protección contra contraseñas filtradas y revisar redirecciones de login en el Dashboard | 🔴 | K0-07 | Baja | Bloqueada (23-dic: contraseñas filtradas solo en plan Pro; redirecciones ya revisadas en K0-07) | Gera |
 | K3-10a | Cuenta única: sacar el rol de los datos que edita el usuario y ordenar los roles — **Parte A (base de datos):** ordenar roles y sacar el rol de los datos editables | 🟢 | K1-01, K3-03, K3-09 | Alta | Pendiente | Gera |
 | K3-10b | Cuenta única: sacar el rol de los datos que edita el usuario y ordenar los roles — **Parte B (pantallas):** registro sin elegir rol y redirección tras el login | 🟢 | K1-01, K3-03, K3-09 | Alta | Pendiente | Roger |
 
@@ -183,8 +183,10 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K4-08 | Lugares, cronologías y relaciones | 🟢 | K4-07 | Alta | Pendiente | Roger |
 | K4-09 | Colecciones y series | 🟢 | K3-03 | Media | Pendiente | Roger |
 | K4-10 | Publicar solo lo elegido (versiones públicas anti-spoilers) | 🟢 | K4-07 | Alta | Pendiente | Roger |
-| K4-11a | Panel de administración protegido (usuarios, moderación, reportes, registro de acciones) — **Parte A (base de datos):** permisos de admin, moderación y registro de acciones | 🟠 | K3-10, K4-10 | Alta | Pendiente | Roger |
-| K4-11b | Panel de administración protegido (usuarios, moderación, reportes, registro de acciones) — **Parte B (pantallas):** panel de administración | 🟠 | K3-10, K4-10 | Alta | Pendiente | Gera |
+| K4-11a | Panel de administración protegido (usuarios, moderación, reportes, registro de acciones) — **Parte A (base de datos):** permisos de admin, moderación y registro de acciones | 🟠 | K3-10 | Alta | Pendiente | Roger |
+| K4-11b | Panel de administración protegido (usuarios, moderación, reportes, registro de acciones) — **Parte B (pantallas):** panel de administración | 🟠 | K3-10 | Alta | Pendiente | Gera |
+
+**Aprobado con Roger (K1-02):** el panel mínimo de usuarios e historias no depende de las fichas públicas (K4-10). La moderación de fichas se define cuando se desarrolle esa función.
 
 ### Fase 5 — Experiencias avanzadas e IA
 - **Qué queremos:** capas opcionales que el usuario puede apagar.
@@ -342,9 +344,9 @@ Cuenta única completa (K3-10) · ordenar reglas de acceso (K3-03) · cabeceras 
 | Rutas privadas sin sesión | Sin protección | ❌ Falla | Navegador local |
 | Panel de administración | Solo código, sin ruta | ❌ No disponible | `/admin` da 404 |
 | Corrector con IA | Solo pantalla | ❌ No funciona | No existe el servicio |
-| Parche de seguridad del 12-dic | Aplicado | ❓ Sin probar | Solo se leyó el estado de la base |
+| Parche de seguridad del 12-dic | Aplicado y guardado en el repo (`supabase/migrations`) | ⚠️ Catálogo verificado; pruebas por persona pendientes | Catálogo (17-dic), ver `docs/fases-0-1/F0_informe_gera.md` |
 | `tsc` y `lint` | — | ✅ Sin errores | Ejecutado hoy |
-| `build` de producción | — | ❓ No ejecutado hoy | Los commits indican que pasó en Vercel |
+| `build` de producción | — | ✅ Compila (17-dic) | `npm run build` local |
 | Paleta de modo claro | Sí | ✅ Sí: se ve bien en inicio, biblioteca, ficha, lector, login, registro y perfil | Navegador local, forzando `theme=light` |
 | Botón para activar el modo claro | ❌ Casi no existe (solo en `/reset` y en el lector, separados) | ❌ Falla: el usuario no puede cambiarlo desde el sitio | Navegador local |
 | Vista móvil real | Sí | ⚠️ Solo ventana angosta | Navegador local |
@@ -405,3 +407,4 @@ Son los puntos donde uno necesita algo del otro. Conviene resolverlas pronto o a
 - Archivos compartidos, avisar antes de tocar: `leer.tsx` (solo Gera), `services/auth.ts`, `lib/supabase*.ts`, `middleware` (solo Roger), `next.config` y `package.json` (Gera, y N-09 de Roger solo al final), `header/*` (K3-07 de Roger primero, luego N-10 de Gera).
 - **Nada se cambia a mano en Supabase:** todo por archivo de migración en el repo y con respaldo previo.
 - Al terminar una tarea: cambiar su *Estado* aquí y anotar cómo se probó.
+- Hacer un commit por tarea, sin agrupar tareas diferentes en un mismo commit. Si una tarea requiere varios avances, sus commits deben identificarla claramente.
