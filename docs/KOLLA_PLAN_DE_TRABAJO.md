@@ -112,7 +112,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K2-02 | Modelo de datos detallado y tabla de permisos (quién puede qué) | 🟠 | K1-01, K1-04 | Alta | Pendiente | Roger |
 | K2-03 | Sistema de diseño (colores, componentes, animaciones) | 🟠 | K0-05 | Media | Pendiente | Roger |
 | K2-04 | Mapa de navegación y selector de espacio escritor/lector | 🟢 | K1-01 | Media | Pendiente | Gera |
-| K2-01 | Guía de arquitectura (carpetas y dominios) | 🟢 | K1-02 | Baja | Pendiente | Gera |
+| K2-01 | Guía de arquitectura (carpetas y dominios) | 🟢 | K1-02 | Baja | Hecha sin probar (24-dic: propuesta en `docs/fase-2/K2-01_guia_de_arquitectura.md`; falta revisarla con Roger) | Gera |
 
 ### Fase 3 — Estabilización (dejar sano lo que ya existe)
 - **Qué queremos:** que lo actual sea seguro y no se rompa. **Es la fase que decide cuándo publicamos.**
