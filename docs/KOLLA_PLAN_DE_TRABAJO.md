@@ -137,6 +137,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | N-06a | **NUEVA** — Mostrar el **nombre del autor** en la ficha (hoy sale "Por: —") — **Parte A (base de datos):** exponer de forma segura solo nombre y avatar del autor | 🟠 | K3-03 | Media | Pendiente | Roger |
 | N-06b | **NUEVA** — Mostrar el **nombre del autor** en la ficha (hoy sale "Por: —") — **Parte B (pantalla):** mostrar el nombre del autor en la ficha | 🟠 | K3-03 | Media | Pendiente | Gera |
 | N-07 | **NUEVA** — Investigar los errores 406 de la consola | 🟠 | — | Baja | Pendiente | Roger |
+| N-11 | **NUEVA** — **Login: aceptar solo destinos internos** en `?redirect=` (hoy `/login?redirect=//otro-sitio.com` manda a la persona fuera de Kolla tras entrar, con correo o con Google) | 🔴 | — | Baja | Hecha sin probar (24-dic: `src/lib/safeRedirect.ts`, 16 casos comprobados fuera del navegador; falta probar el login real) | Gera |
 
 **Base de datos**
 
@@ -296,6 +297,7 @@ Registro y login (correo y Google) · biblioteca con filtros · ficha de histori
 - [ ] **K3-06** `/test-signup` y archivos muertos fuera.
 - [ ] **K3-07** Sin enlaces rotos (404) en menú ni registro.
 - [ ] **K3-08** Corrector IA oculto.
+- [ ] **N-11** Login sin redirecciones a otros sitios.
 - [ ] **N-08 / K0-07** Auth revisado (contraseñas filtradas, direcciones permitidas, confirmación de correo).
 - [ ] **K3-04 / K3-05** CI en verde y la prueba "registrarse → crear → publicar → leer" pasa.
 - [ ] **N-02 / K1-01** Decididos (mínimo: a dónde va el usuario tras registrarse; si `active` es público).
