@@ -1,6 +1,6 @@
 # K0-07 — Revisión de la configuración de login (Auth) · y N-08
 
-> **Responsable:** Gera · **Fecha:** 2026-12-17 · **Estado:** Parte de solo lectura hecha; **falta la parte del Dashboard** (necesita entrar al Dashboard de Supabase con la cuenta dueña).
+> **Responsable:** Gera · **Fecha:** 2026-12-17 · **Estado:** Dashboard revisado el 2026-12-23 (ver §3). Faltan: decisiones con Roger, límites/sesiones y logs de API.
 > Esta revisión **no cambia nada**. Los ajustes (N-08) se hacen después, uno por uno, anotando el valor anterior.
 
 ## 1. Lo que ya se pudo comprobar sin el Dashboard
@@ -65,6 +65,35 @@ Pendiente de la parte Dashboard: "Leaked password protection" estaba **desactiva
 - [ ] Buscar llamadas a `/rest/v1/rpc/soft_delete_story_and_chapters`, `/rpc/create_chapter` y `PATCH /rest/v1/profiles` hechas **sin sesión** o con `role` en el cuerpo. Anotar si hay.
 - [ ] Buscar picos de `signup` o de `token?grant_type=password` fallidos.
 
-## 3. Resultado
-- [ ] Valores anotados arriba · fecha ___ · quién ___
-- [ ] Cambios propuestos para N-08 (lista): ___
+## 3. Resultado de la revisión en el Dashboard (2026-12-23, Gera)
+
+| Dónde | Ajuste | Valor encontrado | Valoración |
+|---|---|---|---|
+| User Signups | Allow new users to sign up | Encendido | ✅ Necesario |
+| User Signups | Allow manual linking | Apagado | ✅ |
+| User Signups | Allow anonymous sign-ins | Apagado | ✅ |
+| User Signups | **Confirm email** | **Apagado** (confirma lo inferido) | ⚠️ Decidir con Roger |
+| Email | Enable email provider | Encendido | ✅ |
+| Email | Secure email change | Encendido | ✅ |
+| Email | Secure password change | Apagado | ⚠️ Propuesta: encender |
+| Email | Require current password when updating | Apagado | ⚠️ Propuesta: encender |
+| Email | **Prevent use of leaked passwords (N-08)** | Apagado | ❌ **Solo plan Pro**: no se puede activar en el plan gratuito |
+| Email | Minimum password length | **6** | ⚠️ Propuesta: 8 |
+| URL Configuration | Site URL | `https://kolla-beryl.vercel.app` | ✅ |
+| URL Configuration | Redirect URLs | `http://localhost:3000/auth/callback`, `http://localhost:3000/**`, `http://localhost:3000/auth/update-password`, `https://kolla-beryl.vercel.app`, `https://kolla-beryl.vercel.app/**` | ✅ (las dos de `localhost/auth/...` sobran, las cubre `/**`) |
+| Google | Enable Sign in with Google | Encendido, 1 Client ID | ✅ |
+| Google | Skip nonce checks | Apagado | ✅ |
+| Google | Allow users without an email | Apagado | ✅ |
+| Google | Callback URL | `https://qiolmvlqilnxqrbrkzux.supabase.co/auth/v1/callback` | ✅ |
+| Users | Total | 6 | ✅ Cuadra con la base de datos |
+| Users | `a@a.com` | **No existe** | ✅ No hace falta borrarla en Auth (falta mirar si quedó algo en tablas) |
+| Logs → Auth | 21:12–21:24 | Solo actividad del propio panel y avisos internos de Supabase (*DEPRECATION NOTICE*) | ✅ Sin registros masivos ni intentos fallidos |
+
+### Cambio hecho
+- **2026-12-23 ~21:1x — Gera borró de Redirect URLs `https://*-starlabs3.vercel.app/**`.** El comodín aceptaba cualquier sitio de Vercel terminado en `-starlabs3`, no solo Kolla. Efecto: el login en las versiones de prueba (preview) de Vercel ya no vuelve a esa versión; va a la Site URL. Para deshacerlo, volver a agregarla o usar una más cerrada: `https://kolla-*-starlabs3.vercel.app/**`.
+- Los logs muestran **3** "Reloading api with new configuration" (21:14, 21:17, 21:19): uno es este cambio; **confirmar** que no se guardó nada más (volver a mirar Email y Google).
+
+### Pendiente
+- Decidir con Roger: *Confirm email*, largo mínimo 8 y las dos opciones de cambio de contraseña.
+- N-08 (contraseñas filtradas): **bloqueado por plan** (necesita Pro). Decidir si se paga o se acepta el riesgo.
+- No revisado todavía: Rate Limits / Attack Protection, Sessions, Logs → API, y Google Cloud Console.
