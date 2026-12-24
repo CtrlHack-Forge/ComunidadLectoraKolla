@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import supabase from "@/lib/supabaseClient";
 import AITextCorrector from "@/modules/escritura/components/AITextCorrector"; // ruta que indicaste
+import { AI_CORRECTOR_ENABLED } from "@/modules/escritura/config";
 import "../styles/capitulos-create.css";
 
 export default function NewChapterFromModules({ storyId }: { storyId?: string }) {
@@ -97,6 +98,7 @@ export default function NewChapterFromModules({ storyId }: { storyId?: string })
                 <div className="labelWithActions">
                   <label>Contenido / Resumen</label>
                   <div className="inlineActions">
+                  {AI_CORRECTOR_ENABLED && (
                   <button 
                     type="button" 
                     className={`kollaIAButton ${aiOpen ? "active" : ""}`}
@@ -104,6 +106,7 @@ export default function NewChapterFromModules({ storyId }: { storyId?: string })
                     >
                     🧠 KOLLA IA
                     </button>
+                  )}
 
                     <button type="button" className="btnGhost" onClick={() => { setChapterContent(""); }}>Limpiar</button>
                   </div>
@@ -132,7 +135,7 @@ export default function NewChapterFromModules({ storyId }: { storyId?: string })
             </div>
 
             {/* RIGHT: panel IA (visible si aiOpen) */}
-            {aiOpen && (
+            {AI_CORRECTOR_ENABLED && aiOpen && (
               <aside className="aiColumn" aria-label="Comparador IA">
                 <div className="aiHeader">
                   <h3>KOLLA IA — Corrección y comparación</h3>

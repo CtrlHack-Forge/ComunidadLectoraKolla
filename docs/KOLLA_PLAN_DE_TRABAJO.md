@@ -130,7 +130,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K3-09 | **Un solo cliente de Supabase + `middleware`** que proteja `/escritura`, `/perfil` y redirija a login sin sesión | 🔴 | K3-04 (recomendado) | Alta | Pendiente | Roger |
 | K3-06 | Borrar `/test-signup` y archivos muertos (stub colaborativo, datos de ejemplo, `obra/[id]` duplicada) | 🔴 | — | Baja | Hecha y probada (24-dic: `/test-signup` da 404, `obra/[id]` redirige a `ver-info`, build y `tsc` OK. La cuenta `a@a.com` no existe en Auth, no hay nada que borrar en la base) | Gera |
 | K3-07 | Arreglar enlaces rotos: `/dashboard`, `/community/embajadores`, llamada a `toggle` | 🔴 | K1-01 | Baja | Pendiente | Roger |
-| K3-08 | Ocultar el corrector con IA hasta que exista de verdad | 🔴 | — | Baja | Pendiente | Gera |
+| K3-08 | Ocultar el corrector con IA hasta que exista de verdad | 🔴 | — | Baja | Hecha sin probar (24-dic: interruptor `AI_CORRECTOR_ENABLED = false` en `modules/escritura/config.ts` oculta el botón y el panel al crear y editar capítulos; build OK; falta verlo con sesión iniciada) | Gera |
 | K3-14 | Proteger la subida de portadas (límites, sin mensajes de depuración) | 🟠 | K1-03 | Media | Pendiente | Roger |
 | K3-11 | Quitar Firebase y el ID de Supabase escrito a mano | 🟠 | K3-09 | Baja | Pendiente | Roger |
 | N-05 | **NUEVA** — Añadir cabeceras de seguridad al sitio (CSP, etc.) | 🟠 | N-03 | Media | Pendiente | Gera |
