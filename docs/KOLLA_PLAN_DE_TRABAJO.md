@@ -108,7 +108,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 |---|---|---|---|---|---|---|
 | K2-05 | Estrategia de migraciones y entornos (local / preview / producción) | 🔴 | K0-02 | Media | Hecha sin probar (24-dic: propuesta en `docs/fase-2/K2-05_migraciones_y_entornos.md`; falta revisarla con Roger) | Gera |
 | K2-06a | Definir cómo serán el CI y las pruebas — **Parte A — diseñar el CI** (qué se revisa en cada PR) | 🔴 | — | Baja | Pendiente | Roger |
-| K2-06b | Definir cómo serán el CI y las pruebas — **Parte B — diseñar la estrategia de pruebas** (base de datos y permisos, unitarias, e2e) | 🔴 | — | Baja | Pendiente | Gera |
+| K2-06b | Definir cómo serán el CI y las pruebas — **Parte B — diseñar la estrategia de pruebas** (base de datos y permisos, unitarias, e2e) | 🔴 | — | Baja | Hecha sin probar (24-dic: propuesta en `docs/fase-2/K2-06b_estrategia_de_pruebas.md`; falta revisarla con Roger y aprobar D-11) | Gera |
 | K2-02 | Modelo de datos detallado y tabla de permisos (quién puede qué) | 🟠 | K1-01, K1-04 | Alta | Pendiente | Roger |
 | K2-03 | Sistema de diseño (colores, componentes, animaciones) | 🟠 | K0-05 | Media | Pendiente | Roger |
 | K2-04 | Mapa de navegación y selector de espacio escritor/lector | 🟢 | K1-01 | Media | Pendiente | Gera |
