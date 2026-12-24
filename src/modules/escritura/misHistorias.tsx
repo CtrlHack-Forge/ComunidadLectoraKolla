@@ -313,7 +313,7 @@ export default function MisHistorias() {
             </div>
 
             <div className={styles.actions}>
-              <button className={`${styles.btn} ${styles.view}`} onClick={() => router.push(`/biblioteca/obra/${st.id}`)}>
+              <button className={`${styles.btn} ${styles.view}`} onClick={() => router.push(`/biblioteca/ver-info/${st.id}`)}>
                 <Eye size={18} /> Ver
               </button>
 
