@@ -93,7 +93,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K1-01 | Decidir **cuenta única** (¿se quita elegir lector/escritor al registrarse?) y qué pasa con los roles actuales | 🔴 (solo lo mínimo) | — | Baja | Pendiente | Roger |
 | K1-02 | Definir el **MVP de Kolla 2.0** y ordenar el backlog | 🟠 | — | Baja | Hecha (MVP aprobado con Roger; ver `docs/fases-0-1/F1_K1-02_mvp_backlog.md`) | Gera |
 | K1-03 | Decidir imágenes: ¿Cloudinary firmado o Supabase Storage? | 🟠 | K0-04 | Baja | Pendiente | Roger |
-| K1-04 | Reglas de publicación: qué es público, spoilers, contenido adulto, moderación | 🟠 | — | Media | En curso (propuesta para reunión: `docs/fases-0-1/F1_K1-04_reglas_publicacion.md`) | Gera |
+| K1-04 | Reglas de publicación: qué es público, spoilers, contenido adulto, moderación | 🟠 | — | Media | En curso (reglas aprobadas con Roger; **falta definir el acceso de administradores a borradores**. Ver `docs/fases-0-1/F1_K1-04_reglas_publicacion.md`) | Gera |
 | K1-05 | Investigar IA (proveedores, costos, privacidad) | 🟢 | — | Media | Pendiente | Roger |
 | K1-06 | Evaluar costos y derechos de la narración con voz | 🟢 | K1-05 | Media | Pendiente | Roger |
 | N-02 | **NUEVA** — Decidir si las historias en estado `active` son públicas igual que `published` (D-17) | 🔴 | — | Baja | Hecha (aprobada con Roger: solo `published` es pública y se elimina `active`; ver `docs/fases-0-1/F1_N-02_estado_active.md`. El cambio en la base se hace en K3-03a) | Gera |
