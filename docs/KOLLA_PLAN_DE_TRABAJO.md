@@ -126,18 +126,18 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 |---|---|---|---|---|---|---|
 | N-03 | **NUEVA** — **Proteger el contenido de los capítulos contra código malicioso** | 🔴 | — | Baja | En curso (cambio implementado en `20c087a`; TypeScript sin errores; falta probar en el navegador con contenido normal y de prueba) | Gera |
 | N-04 | **NUEVA** — Revisar si ya hay código sospechoso guardado en capítulos, descripciones o biografías, y limpiarlo | 🔴 | K0-08 | Baja | Pendiente | Roger |
-| K3-15 | **Lector:** pedir solo capítulos publicados, respetar los saltos de línea (párrafos) y unir el tema con el de toda la app | 🔴 | N-03 | Media | Hecha sin probar (24-dic: pide solo `is_published = true`, usa el tema global en lugar de `lectorTheme`, los saltos de línea ya venían de N-03; accesibilidad del lector 89 → 95. Falta probar con sesión que el borrador de un autor no aparezca) | Gera |
+| K3-15 | **Lector:** pedir solo capítulos publicados, respetar los saltos de línea (párrafos) y unir el tema con el de toda la app | 🔴 | N-03 | Media | Hecha y probada (24-dic: pide solo `is_published = true`, usa el tema global en lugar de `lectorTheme`, los saltos de línea ya venían de N-03; accesibilidad del lector 89 → 95. 25-dic: probado con sesión, el borrador del propio autor no aparece en el lector) | Gera |
 | K3-09 | **Un solo cliente de Supabase + `middleware`** que proteja `/escritura`, `/perfil` y redirija a login sin sesión | 🔴 | K3-04 (recomendado) | Alta | Pendiente | Roger |
 | K3-06 | Borrar `/test-signup` y archivos muertos (stub colaborativo, datos de ejemplo, `obra/[id]` duplicada) | 🔴 | — | Baja | Hecha y probada (24-dic: `/test-signup` da 404, `obra/[id]` redirige a `ver-info`, build y `tsc` OK. La cuenta `a@a.com` no existe en Auth, no hay nada que borrar en la base) | Gera |
 | K3-07 | Arreglar enlaces rotos: `/dashboard`, `/community/embajadores`, llamada a `toggle` | 🔴 | K1-01 | Baja | Pendiente | Roger |
-| K3-08 | Ocultar el corrector con IA hasta que exista de verdad | 🔴 | — | Baja | Hecha sin probar (24-dic: interruptor `AI_CORRECTOR_ENABLED = false` en `modules/escritura/config.ts` oculta el botón y el panel al crear y editar capítulos; build OK; falta verlo con sesión iniciada) | Gera |
+| K3-08 | Ocultar el corrector con IA hasta que exista de verdad | 🔴 | — | Baja | Hecha y probada (24-dic: interruptor `AI_CORRECTOR_ENABLED = false` en `modules/escritura/config.ts` oculta el botón y el panel al crear y editar capítulos; build OK. 25-dic: comprobado con sesión al crear y al editar capítulo) | Gera |
 | K3-14 | Proteger la subida de portadas (límites, sin mensajes de depuración) | 🟠 | K1-03 | Media | Pendiente | Roger |
 | K3-11 | Quitar Firebase y el ID de Supabase escrito a mano | 🟠 | K3-09 | Baja | Pendiente | Roger |
 | N-05 | **NUEVA** — Añadir cabeceras de seguridad al sitio (CSP, etc.) | 🟠 | N-03 | Media | Pendiente | Gera |
 | N-06a | **NUEVA** — Mostrar el **nombre del autor** en la ficha (hoy sale "Por: —") — **Parte A (base de datos):** exponer de forma segura solo nombre y avatar del autor | 🟠 | K3-03 | Media | Pendiente | Roger |
 | N-06b | **NUEVA** — Mostrar el **nombre del autor** en la ficha (hoy sale "Por: —") — **Parte B (pantalla):** mostrar el nombre del autor en la ficha | 🟠 | K3-03 | Media | Pendiente | Gera |
 | N-07 | **NUEVA** — Investigar los errores 406 de la consola | 🟠 | — | Baja | Pendiente | Roger |
-| N-11 | **NUEVA** — **Login: aceptar solo destinos internos** en `?redirect=` (hoy `/login?redirect=//otro-sitio.com` manda a la persona fuera de Kolla tras entrar, con correo o con Google) | 🔴 | — | Baja | Hecha sin probar (24-dic: `src/lib/safeRedirect.ts`, 16 casos comprobados fuera del navegador; falta probar el login real) | Gera |
+| N-11 | **NUEVA** — **Login: aceptar solo destinos internos** en `?redirect=` (hoy `/login?redirect=//otro-sitio.com` manda a la persona fuera de Kolla tras entrar, con correo o con Google) | 🔴 | — | Baja | Hecha (24-dic: `src/lib/safeRedirect.ts`, 16 casos comprobados. 25-dic: login real con `?redirect=//google.com` se queda en Kolla; falta comprobar que un destino interno como `?redirect=/biblioteca` se respete y repetirlo con el botón de Google) | Gera |
 
 **Base de datos**
 
@@ -163,6 +163,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K3-13 | Declarar o quitar `framer-motion` y unificar animaciones | 🟠 | K3-05 | Media | Pendiente | Gera |
 | K3-16 | README actualizado y documentos de diseño en `docs/` | 🟠 | K3-06 | Baja | Hecha (24-dic: README nuevo con stack real, reglas, rutas y documentos; 5 documentos de diseño y la hoja del sistema visual movidos a `docs/diseno/` sin cambiar su contenido) | Gera |
 | N-09 | **NUEVA** — Revisar dependencias con `npm audit` | 🟠 | — | Baja | Pendiente | Roger |
+| N-12 | **NUEVA** — **Interfaz: encabezado único en todas las pantallas** y arreglo de menús encimados y desfases | 🟠 | — | Media | Hecha (25-dic: `Header` se dibuja una sola vez en `src/app/providers.tsx`, **las páginas ya no deben incluirlo**; fondo y borde propios; menús del perfil y del celular reubicados, el del celular suma Perfil y Cerrar sesión; estilos de cada página limitados a esa página para que no se mezclen. Revisado en 20 pantallas a 1366 y 375 px. **Avisar a Roger: toca `header/*`, que también usa K3-07**) | Gera |
 | N-10 | **NUEVA** — **Añadir un selector de tema en el encabezado con 3 opciones: Sistema / Claro / Oscuro**, que recuerde la elección del usuario (hoy guarda el tema de la primera visita y después ignora los cambios del navegador, por eso se queda en oscuro) y que el lector use el mismo tema | 🟠 | K3-15 (el lector comparte código) | Baja | Pendiente | Gera |
 
 ### Fase 4 — Funcionalidades fundamentales (Kolla 2.0)
