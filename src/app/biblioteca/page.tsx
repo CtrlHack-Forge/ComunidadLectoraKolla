@@ -1,5 +1,4 @@
 import React from 'react'
-import Header from '@/components/header/header'
 import Footer from '@/components/footer/footer'
 import Biblioteca from '../../modules/biblioteca/biblioteca'
 
@@ -20,8 +19,7 @@ export default async function Page({ searchParams }: PageProps) {
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
+    <div className="flex flex-col min-h-[calc(100dvh-var(--header-height))]">
       <main className="flex-1">
         <Biblioteca genre={genre} />
       </main>

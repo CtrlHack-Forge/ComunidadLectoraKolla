@@ -4,7 +4,7 @@ import "../styles/comentsection.css"; // o usa Tailwind si prefieres
 
 const LandingSection: React.FC = () => {
   return (
-    <section className="landing-section">
+    <section className="coment-section">
       <div className="image-area">
         {/* Ilustración principal */}
         <Image

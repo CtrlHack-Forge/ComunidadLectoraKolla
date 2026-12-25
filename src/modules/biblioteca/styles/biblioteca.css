@@ -2,24 +2,24 @@
    🎨 Estilos para la página de biblioteca
    ===================================================== */
 
-.container {
-  min-height: 100vh;
+.biblioteca-page {
+  min-height: calc(100dvh - var(--header-height));
   background-color: var(--main-background);
   color: var(--main-foreground);
 }
 
-.section {
+.biblioteca-page .section {
   max-width: 80rem; /* 7xl */
   margin-left: auto;
   margin-right: auto;
-  margin-top: 6rem; /* Aumentado para más espacio del header */
+  margin-top: 0;
   padding-left: 1rem; /* 4 */
   padding-right: 1rem; /* 4 */
   padding-top: 2rem; /* 8 */
   padding-bottom: 3rem; /* 12 */
 }
 
-.title {
+.biblioteca-page .title {
   margin-bottom: 1.5rem; /* 6 */
   font-size: 1.875rem; /* 2xl */
   font-weight: 700;
@@ -27,23 +27,26 @@
   letter-spacing: -0.025em;
 }
 
-.subtitle {
+.biblioteca-page .subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
   margin-top: 0.25rem; /* 1 */
-  color: rgb(148 163 184); /* neutral-400 */
+  color: var(--kolla-text-secondary);
 }
 
-.grid {
+.biblioteca-page .grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem; /* 6 */
   margin-top: 1.5rem; /* 6 */
 }
 
-.grid-lg {
+.biblioteca-page .grid-lg {
   grid-template-columns: 280px 1fr;
 }
 
-.loading {
+.biblioteca-page .loading {
   display: flex;
   align-items: center;
   gap: 0.5rem; /* 2 */
@@ -57,22 +60,22 @@
   margin-bottom: 1rem; /* 4 */
 }
 
-.empty {
+.biblioteca-page .empty {
   border-radius: 1rem; /* 2xl */
-  border: 1px solid rgb(64 64 64); /* neutral-700 */
-  background-color: rgb(23 23 23); /* neutral-900 */
+  border: 1px solid var(--kolla-border);
+  background-color: var(--kolla-surface);
   padding: 2rem; /* 8 */
   text-align: center;
-  color: rgb(148 163 184); /* neutral-400 */
+  color: var(--kolla-text-secondary);
 }
 
 @media (min-width: 1024px) {
-  .grid {
+  .biblioteca-page .grid {
     grid-template-columns: 280px 1fr;
   }
 }
 
-.books-grid {
+.biblioteca-page .books-grid {
   display: grid;
   gap: 1.25rem;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -83,7 +86,7 @@
 
 /* Para pantallas pequeñas */
 @media (max-width: 500px) {
-  .books-grid {
+  .biblioteca-page .books-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
@@ -91,7 +94,7 @@
 
 /* Para pantallas grandes (como tu screenshot) */
 @media (min-width: 1280px) {
-  .books-grid {
+  .biblioteca-page .books-grid {
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   }
 }

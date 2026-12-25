@@ -47,6 +47,9 @@
 [data-theme="light"] {
   color-scheme: light;
 
+  /* Alto del encabezado común; las páginas lo restan para ocupar la pantalla */
+  --header-height: 4rem;
+
   /* Typography */
   --font-playfair: 'Playfair Display', serif;
   --font-dm-sans: 'DM Sans', sans-serif;

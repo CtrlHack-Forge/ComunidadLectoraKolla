@@ -3,13 +3,8 @@
   --coment-text: var(--kolla-text);
 }
 
-body {
-    font-family: 'Inter', sans-serif;
-    margin: 0;
-    padding: 0;
-  }
 
-  .landing-section {
+  .coment-section {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -21,7 +16,7 @@ body {
   }
 
   @media (max-width: 768px) {
-    .landing-section {
+    .coment-section {
       flex-direction: column;
       padding: 2rem 0.75rem;
       text-align: center;

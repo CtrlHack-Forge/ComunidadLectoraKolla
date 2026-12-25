@@ -1,5 +1,5 @@
 .container {
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--header-height));
   display: grid;
   place-items: center;
   padding: clamp(16px, 3vw, 40px);

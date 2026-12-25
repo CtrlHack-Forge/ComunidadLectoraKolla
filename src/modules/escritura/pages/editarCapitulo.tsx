@@ -97,8 +97,8 @@ export default function EditarCapitulo({ storyId, chapterId }: { storyId: string
     loadStoryTitle();
   }, [loadChapter, loadStoryTitle]);
 
-  if (loading) return <div className="page">Cargando capítulo...</div>;
-  if (!chapter) return <div className="page">Capítulo no encontrado.</div>;
+  if (loading) return <div className="page page-editar">Cargando capítulo...</div>;
+  if (!chapter) return <div className="page page-editar">Capítulo no encontrado.</div>;
 
   // Guardar en BD
   async function handleSave(e?: React.FormEvent) {
@@ -141,7 +141,7 @@ export default function EditarCapitulo({ storyId, chapterId }: { storyId: string
   }
 
   return (
-    <main className={`page ${showAI ? "formWithAISide" : ""}`}>
+    <main className={`page page-editar ${showAI ? "formWithAISide" : ""}`}>
       <header className="hero">
         <div className="heroGlow" />
         <div className="heroInner">

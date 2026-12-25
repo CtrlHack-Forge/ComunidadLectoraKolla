@@ -10,7 +10,7 @@ import styles from './styles/CommunityMenu.module.css';
 
 const CommunityMenu: React.FC = () => {
   return (
-    <NavigationMenuItem>
+    <NavigationMenuItem data-hover-menu>
       <NavigationMenuTrigger className={styles.menuTrigger}>
         Comunidad
       </NavigationMenuTrigger>

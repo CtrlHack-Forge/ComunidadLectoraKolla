@@ -1,5 +1,5 @@
 .acercaDeContainer {
-  min-height: 100vh;
+  min-height: calc(100dvh - var(--header-height));
   background: linear-gradient(135deg, var(--kolla-surface) 0%, var(--kolla-primary) 100%);
   padding: 2rem 1rem;
 }
@@ -118,6 +118,11 @@
 }
 
 @media (max-width: 768px) {
+  /* El logotipo tiene medidas fijas: se reduce para que entre en el celular */
+  .logoCompleto {
+    zoom: 0.55;
+  }
+
   .acercaDeContainer {
     padding: 1rem 0.5rem;
   }

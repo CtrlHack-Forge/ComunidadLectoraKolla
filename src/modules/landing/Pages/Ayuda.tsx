@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Header from '../../../components/header/header';
 import Footer from '../../../components/footer/footer';
 import styles from '../styles/Ayuda.module.css';
 
@@ -66,7 +65,6 @@ const Ayuda: React.FC = () => {
 
   return (
     <>
-      <Header />
       <div className={styles.ayudaContainer}>
         <div className={styles.heroSection}>
           <h1 className={styles.mainTitle}>Centro de Ayuda</h1>

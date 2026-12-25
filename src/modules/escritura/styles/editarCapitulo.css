@@ -2,15 +2,15 @@
    LAYOUT GENERAL - CENTRADO
 ========================================= */
 
-.centerContainer {
-  max-width: 1350px;
+.page.page-editar .centerContainer {
+  max-width: 1100px;
   margin: 0 auto;
   padding: 20px;
   width: 100%;
 }
 
 /* Tarjeta principal */
-.cardWide {
+.page.page-editar .cardWide {
   width: 100%;
   background: var(--kolla-surface);
   border-radius: 14px;
@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.cardTitle {
+.page.page-editar .cardTitle {
   margin-bottom: 12px;
 }
 
@@ -27,7 +27,7 @@
    FORMULARIO Y DISTRIBUCIÓN
 ========================================= */
 
-.formRow {
+.page.page-editar .formRow {
   display: flex;
   width: 100%;
   gap: 24px;
@@ -35,26 +35,26 @@
 }
 
 /* Cuando la IA está abierta → modo dos columnas */
-.formWithAISide .formRow {
+.page.page-editar .formWithAISide .formRow {
   flex-direction: row;
 }
 
 /* Cuando la IA está cerrada → editor full width */
-.noAI .editorColumn {
+.page.page-editar .noAI .editorColumn {
   width: 100%;
 }
 
 /* Dos columnas cuando IA está activa */
-.withAI .editorColumn {
+.page.page-editar .withAI .editorColumn {
   width: 60%;
 }
 
-.withAI .aiColumn {
+.page.page-editar .withAI .aiColumn {
   width: 40%;
 }
 
 /* Columnas */
-.editorColumn {
+.page.page-editar .editorColumn {
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -64,19 +64,19 @@
    FILA DEL TÍTULO + BOTÓN KOLLA IA
 ========================================= */
 
-.titleRow {
+.page.page-editar .titleRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
 }
 
-.titleField {
+.page.page-editar .titleField {
   flex: 1;
 }
 
 /* Contenedor del botón de IA */
-.iaButtonWrapper {
+.page.page-editar .iaButtonWrapper {
   display: flex;
   align-items: center;
 }
@@ -85,9 +85,9 @@
    TEXTAREAS Y INPUTS
 ========================================= */
 
-.textarea,
-.contentTextarea,
-.mainTextarea {
+.page.page-editar .textarea,
+.page.page-editar .contentTextarea,
+.page.page-editar .mainTextarea {
   width: 100%;
   min-height: 200px;
   padding: 14px;
@@ -100,7 +100,7 @@
   line-height: 1.55;
 }
 
-.contentTextarea {
+.page.page-editar .contentTextarea {
   min-height: 420px;
 }
 
@@ -108,7 +108,7 @@
    BOTÓN KOLLA IA (estético)
 ========================================= */
 
-.kollaIAButton {
+.page.page-editar .kollaIAButton {
   padding: 12px 22px;
   border-radius: 12px;
   background: linear-gradient(90deg, var(--kolla-primary), var(--kolla-primary-soft));
@@ -123,12 +123,12 @@
   gap: 8px;
 }
 
-.kollaIAButton:hover {
+.page.page-editar .kollaIAButton:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(0,0,0,0.35);
 }
 
-.kollaIAButton.active {
+.page.page-editar .kollaIAButton.active {
   background: linear-gradient(90deg, var(--kolla-warning), var(--kolla-primary));
   box-shadow: 0 0 20px rgba(255,170,60,0.35);
 }
@@ -137,7 +137,7 @@
    PANEL IA
 ========================================= */
 
-.aiColumn {
+.page.page-editar .aiColumn {
   background: var(--kolla-surface-soft);
   border-radius: 12px;
   border: 1px solid var(--kolla-border);
@@ -151,20 +151,20 @@
 }
 
 /* Header IA */
-.aiHeader {
+.page.page-editar .aiHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
 }
 
-.aiHeaderActions {
+.page.page-editar .aiHeaderActions {
   display: flex;
   gap: 10px;
 }
 
 /* Botones IA internos */
-.aiBtn {
+.page.page-editar .aiBtn {
   padding: 10px 20px;
   border-radius: 10px;
   background: var(--kolla-primary);
@@ -176,13 +176,13 @@
   transition: 0.25s ease;
 }
 
-.aiBtn:hover {
+.page.page-editar .aiBtn:hover {
   border-color: var(--kolla-primary);
   box-shadow: 0 0 20px #6ee7ff80;
   transform: translateY(-2px);
 }
 
-.aiBtn.active {
+.page.page-editar .aiBtn.active {
   border-color: var(--kolla-primary);
   color: var(--kolla-primary);
   text-shadow: 0 0 6px #7c4dff;
@@ -194,12 +194,12 @@
 ========================================= */
 
 @media (max-width: 1100px) {
-  .formRow,
-  .formWithAISide .formRow {
+  .page.page-editar .formRow,
+.page.page-editar .formWithAISide .formRow {
     flex-direction: column;
   }
 
-  .editorColumn, .aiColumn {
+  .page.page-editar .editorColumn, .page.page-editar .aiColumn {
     width: 100% !important;
   }
 }

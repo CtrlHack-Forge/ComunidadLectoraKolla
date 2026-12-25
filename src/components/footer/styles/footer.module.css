@@ -20,7 +20,7 @@
 }
 
 .footerLink {
-  color: var(--kolla-primary);
+  color: var(--kolla-on-primary);
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 500;
@@ -28,7 +28,8 @@
 }
 
 .footerLink:hover {
-  color: var(--kolla-primary-soft);
+  color: var(--kolla-on-primary);
+  text-decoration: underline;
 }
 
 .footerDivider {
@@ -38,7 +39,7 @@
 
 .footerCopyright {
   text-align: center;
-  color: var(--kolla-primary);
+  color: var(--kolla-on-primary);
   font-size: 0.875rem;
 }
 

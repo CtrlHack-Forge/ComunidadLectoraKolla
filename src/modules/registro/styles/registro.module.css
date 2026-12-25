@@ -17,7 +17,7 @@
 
 /* ===== Layout base ===== */
 .container {
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--header-height));
   display: grid;
   place-items: center;
   background: radial-gradient(1200px 800px at 70% 20%, rgba(79,125,255,0.12), transparent),
