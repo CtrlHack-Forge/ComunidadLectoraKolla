@@ -154,7 +154,7 @@ useEffect(() => {
   }, [debouncedAuthor, author, genres, tags]);
 
   return (
-    <main className="container">
+    <main className="biblioteca-page">
       <section className="section">
         {/* Título */}
         <motion.div

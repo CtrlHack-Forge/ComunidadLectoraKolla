@@ -17,10 +17,11 @@ const CreateMenu: React.FC<Props> = ({ isAuthenticated, getHref }) => {
   return (
     <div
       className={styles.container}
+      data-hover-menu
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
     >
-      <button className={styles.menuButton}>
+      <button type="button" className={styles.menuButton} aria-expanded={isOpen} onClick={() => setIsOpen(true)}>
         Escribir
         <ChevronDown className={`${styles.chevronIcon} ${isOpen ? styles.chevronIconOpen : ''}`} />
       </button>

@@ -15,7 +15,7 @@ export default function Login() {
   const redirectParam = safeRedirect(params.get('redirect'));
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-[calc(100dvh-var(--header-height))]">
       <main className="flex-1">
         <LoginShell>
           <LoginCard>

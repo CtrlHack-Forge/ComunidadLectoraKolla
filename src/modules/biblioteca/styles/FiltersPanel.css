@@ -1,7 +1,7 @@
 /* FiltersPanel.css - Kolla Terracota Editorial */
 .filters-panel {
   position: sticky;
-  top: 1rem; /* 4 */
+  top: calc(var(--header-height) + 1rem);
   background-color: var(--kolla-surface);
   border: 1px solid var(--kolla-border);
   border-radius: 1rem; /* 2xl */
@@ -15,6 +15,18 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 0.5rem; /* 2 */
+}
+
+.filters-panel-button > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.filters-panel-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .filters-panel-content {

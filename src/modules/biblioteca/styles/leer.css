@@ -132,6 +132,8 @@
     justify-content: space-between;
     margin: 18px 0;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
   }
   
   .leer-select-group label {
@@ -141,6 +143,7 @@
   }
   
   .leer-select-group select {
+    max-width: 100%;
     padding: 8px 12px;
     border-radius: 10px;
     border: 1px solid var(--rd-border);
@@ -219,6 +222,19 @@
     flex-direction: column;
   }
   
+  /* Los paneles no son botones: no deben moverse al pasar el cursor */
+  .leer-aside.glass,
+  .leer-reader.glass {
+    cursor: auto;
+    font-weight: inherit;
+  }
+
+  .leer-aside.glass:hover,
+  .leer-reader.glass:hover {
+    background: var(--rd-glass);
+    transform: none;
+  }
+
   .leer-content {
     overflow-y: auto;
     flex: 1;

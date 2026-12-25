@@ -1,12 +1,10 @@
 import React from 'react';
-import Header from '../../../components/header/header';
 import Footer from '../../../components/footer/footer';
 import styles from '../styles/TerminosCondiciones.module.css';
 
 const TerminosCondiciones: React.FC = () => {
   return (
     <>
-      <Header />
       <div className={styles.terminosContainer}>
         <div className={styles.heroSection}>
           <h1 className={styles.mainTitle}>Términos y Condiciones</h1>

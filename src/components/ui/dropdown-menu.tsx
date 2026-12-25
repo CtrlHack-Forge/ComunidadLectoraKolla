@@ -1,6 +1,6 @@
 "use client"; // @NOTE: Add in case you are using Next.js
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 
 import { type Variants, motion } from "motion/react";
 
@@ -77,6 +77,7 @@ export function DropdownMenuTrigger({
         "duration-200 focus-visible:border-border focus-visible:outline-none active:scale-[0.97]",
         className,
       )}
+      aria-expanded={isOpen}
       onClick={() => setIsOpen((prev) => !prev)}
       {...props}
     >
@@ -123,7 +124,7 @@ export function DropdownMenuContent({
     <motion.ul
       className={cn(
         "z-[1] mx-auto flex w-full max-w-[200px] flex-col gap-1.5 rounded-xl px-1.5 py-2.5",
-        "border border-border bg-main-secondary",
+        "border border-border bg-popover text-popover-foreground",
         isOpen ? "pointer-events-auto" : "pointer-events-none",
         floating ? "absolute" : "relative",
         className,
@@ -179,9 +180,41 @@ const Context = createContext(
 export function DropdownMenuProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
 
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Cierra el menú al pulsar fuera, al pasar a otro menú o con Escape.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const closeIfOutside = (event: Event) => {
+      if (!rootRef.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    const closeOnOtherMenu = (event: Event) => {
+      const menu = (event.target as Element).closest?.("[data-hover-menu]");
+      if (menu && !rootRef.current?.contains(menu)) setIsOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+
+    document.addEventListener("pointerdown", closeIfOutside);
+    document.addEventListener("pointerover", closeOnOtherMenu);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeIfOutside);
+      document.removeEventListener("pointerover", closeOnOtherMenu);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isOpen]);
+
   const value = { isOpen, setIsOpen };
 
-  return <Context.Provider value={value}>{children}</Context.Provider>;
+  // El contenedor relativo es el punto de anclaje del contenido flotante.
+  return (
+    <Context.Provider value={value}>
+      <div ref={rootRef} className="relative">{children}</div>
+    </Context.Provider>
+  );
 }
 
 export function useDropdownMenu() {

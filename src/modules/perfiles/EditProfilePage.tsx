@@ -129,14 +129,14 @@ export default function EditProfilePage() {
 
   if (loading) {
     return (
-      <div className="centered-container">
+      <div className="perfil-page centered-container">
         <div className="pulse">Cargando perfil…</div>
       </div>
     );
   }
 
   return (
-    <div className="page-container">
+    <div className="perfil-page page-container">
       <motion.header initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.3 }}>
         <h1 className="title">Editar perfil</h1>
         <p className="subtitle">Actualiza tu información pública — minimal y con detalle.</p>

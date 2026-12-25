@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import supabase from "@/lib/supabaseClient";
 import AITextCorrector from "@/modules/escritura/components/AITextCorrector"; // ruta que indicaste
 import { AI_CORRECTOR_ENABLED } from "@/modules/escritura/config";
+import "../styles/capitulos.css";
 import "../styles/capitulos-create.css";
 
 export default function NewChapterFromModules({ storyId }: { storyId?: string }) {
@@ -81,7 +82,7 @@ export default function NewChapterFromModules({ storyId }: { storyId?: string })
   }
 
   return (
-    <main className="page">
+    <main className="page page-nuevo">
       <div className="formContainer">
         <h2>Nuevo capítulo</h2>
         

@@ -1,5 +1,4 @@
 import React from 'react';
-import Header from '../../../components/header/header';
 import Footer from '../../../components/footer/footer';
 import KollaLogo from '@/components/brand/KollaLogo';
 import styles from '../styles/Desarrolladores.module.css';
@@ -106,7 +105,6 @@ const Desarrolladores: React.FC = () => {
 
   return (
     <>
-      <Header />
       <div className={styles.desarrolladoresContainer}>
         <div className={styles.heroSection}>
           <KollaLogo variant="horizontal" height={48} className={styles.logo} />

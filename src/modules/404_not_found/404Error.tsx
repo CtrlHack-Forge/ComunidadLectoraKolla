@@ -15,7 +15,7 @@ const Error404: React.FC = () => {
     return () => clearTimeout(timer);
   }, []);
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#F8F3EE] to-white flex flex-col items-center justify-center py-12 px-4">
+    <div className="min-h-[calc(100dvh-var(--header-height))] bg-gradient-to-b from-[#F8F3EE] to-white flex flex-col items-center justify-center py-12 px-4">
       <div className="max-w-md mx-auto text-center space-y-6">
         <h1 className="text-6xl md:text-8xl font-bold text-[#934F47] animate-bounce">
           404

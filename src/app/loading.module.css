@@ -1,14 +1,11 @@
 .loadingContainer {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
+  inset: var(--header-height) 0 0;
   background: linear-gradient(135deg, var(--kolla-background) 0%, var(--kolla-surface-soft) 100%);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 9999;
+  z-index: 40;
 }
 
 .loadingContent {

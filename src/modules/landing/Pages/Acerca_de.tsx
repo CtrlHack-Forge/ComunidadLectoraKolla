@@ -1,5 +1,4 @@
 import React from 'react';
-import Header from '../../../components/header/header';
 import Footer from '../../../components/footer/footer';
 import KollaLogo from '@/components/brand/KollaLogo';
 import styles from '../styles/AcercaDe.module.css';
@@ -7,7 +6,6 @@ import styles from '../styles/AcercaDe.module.css';
 const AcercaDe: React.FC = () => {
   return (
     <>
-      <Header />
       <div className={styles.acercaDeContainer}>
         <div className={styles.heroSection}>
           <div className={styles.logoSection}>
