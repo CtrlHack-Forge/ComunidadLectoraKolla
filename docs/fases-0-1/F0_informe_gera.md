@@ -10,7 +10,7 @@
 | K0-01 | Línea base técnica: `lint`, `tsc`, `build` | **Hecha y probada** | §2 |
 | K0-09a | Probar el parche — lectura (T4–T8, T14, T17) | **En curso:** verificación de catálogo hecha; script de pruebas listo; **falta ejecutarlo** en entorno aislado (bloqueado por K0-08 / K3-02) | §3 · `supabase/tests/K0-09a_pruebas_lectura.sql` |
 | K0-07 | Revisar Auth en el Dashboard | **En curso:** parte sin Dashboard hecha; checklist lista | `F0_K0-07_revision_auth.md` |
-| K0-06 | Accesibilidad y rendimiento (axe + Lighthouse) | **Pendiente** (requiere instalar herramientas; ver §5) | — |
+| K0-06 | Accesibilidad y rendimiento (axe + Lighthouse) | **Hecha** (24-dic, línea base; ver §6) | Lighthouse 12 con `npx`, sin instalar nada en el proyecto |
 | N-02 | ¿`active` es público? | **Propuesta lista** para reunión | `F1_N-02_estado_active.md` |
 | K1-02 | MVP de Kolla 2.0 y backlog | **Propuesta lista** para reunión | `F1_K1-02_mvp_backlog.md` |
 | K1-04 | Reglas de publicación | **Propuesta lista** para reunión | `F1_K1-04_reglas_publicacion.md` |
@@ -74,5 +74,42 @@ Esto confirma que el parche **está aplicado**; **no** confirma que **funciona**
 | Ejecutar `K0-09a_pruebas_lectura.sql` | Entorno aislado: K0-08 (respaldo) o K3-02 (esquema base en el repo) | Gera (cuando Roger termine K0-08) |
 | Probar la reversión de N-01 | Mismo entorno aislado | Gera |
 | Parte Dashboard de K0-07 | Acceso al Dashboard con la cuenta dueña | Gera / dueño del proyecto |
-| K0-06 axe + Lighthouse | Instalar `@axe-core/cli` y `lighthouse` (dependencias de desarrollo nuevas, requieren acuerdo según D-11) | Gera |
 | Firmar N-02, K1-02, K1-04 | Reunión Roger + Gera | Ambos |
+
+## 6. K0-06 — Línea base de accesibilidad y rendimiento (2026-12-24)
+
+**Cómo se midió:** `npm run build` + `next start` en local (rama `feature/gera-tareas`, igual a `develov` más el arreglo N-11), con los datos públicos de la base real (solo lectura, sin sesión). Lighthouse 12 ejecutado con `npx` (no se agregó al proyecto); su categoría de accesibilidad usa las reglas de **axe-core**, así que cubre las dos herramientas. Perfil celular (red y CPU lentas simuladas) y computadora.
+
+### Puntajes (0–100)
+| Página | Rendimiento celular | Rendimiento PC | Accesibilidad | Buenas prácticas | SEO | Carga del contenido principal (LCP) celular / PC | Peso |
+|---|---|---|---|---|---|---|---|
+| Inicio `/` | **34** | 66 | 89 | 96 | 82 | 10,3 s / 2,0 s | 1,6 MB |
+| Login | 42 | 86 | 91 | 100 | 82 | 7,0 s / 1,4 s | 0,8 MB |
+| Registro | 36 | 58 | 91 | 100 | 80 | 6,8 s / 1,5 s | 0,9 MB |
+| Biblioteca | **33** | 52 | 91 | 100 | 82 | 10,0 s / 2,1 s | 1,5 MB |
+| Ficha de historia | 58 | 87 | 95 | 96 | 82 | 7,0 s / 1,5 s | 1,0 MB |
+| Lector | 40 | 93 | 89 | 100 | 80 | 7,1 s / 1,3 s | 0,8 MB |
+
+Sin saltos de diseño importantes (CLS ≤ 0,043 en todas). Los números de rendimiento de una medición local varían ±10 puntos entre corridas: sirven para comparar antes/después (K6-04), no como valor absoluto.
+
+### Qué baja el rendimiento
+- **JavaScript que no se usa** en cada página (ahorro estimado 1,5–2,4 s en celular) y **CSS que bloquea el dibujo** (0,7–1,7 s). En el inicio, el hilo principal trabaja ~32 s en celular simulado (animaciones de la landing). → K3-13 (animaciones) y K6-04.
+- En el inicio, el elemento que tarda más en verse es el texto del título con animación de entrada (`fade-in-up`).
+
+### Accesibilidad (reglas de axe que fallan, celular)
+| Problema | Páginas | Tarea sugerida |
+|---|---|---|
+| **Ninguna página tiene `<title>`** (la pestaña no dice nada; también falla en SEO junto con la descripción) | Todas | Rápido: `metadata` en `src/app/layout.tsx` → K3-16 / K4-02 |
+| Contraste de color insuficiente (15 elementos) | Inicio, Registro, Biblioteca | K2-03 / K4-02 |
+| Botones o enlaces táctiles muy chicos o muy juntos | Inicio, Login | K4-02 |
+| Títulos (`h1`, `h2`…) fuera de orden | Biblioteca, Lector | K3-15 / K4-02 |
+| Lista desplegable sin etiqueta | Lector | K3-15 |
+| Texto alternativo de imagen repetido | Ficha | K4-02 |
+
+### Errores encontrados de paso
+- **Imágenes rotas en el inicio:** `/ilustracion.png`, `/avatar1.jpg`, `/avatar2.jpg` no existen en `public/` (también dan 404 en producción, comprobado). Además, en local fallan las portadas de ejemplo con caracteres raros en el nombre (`☆`, `,`, `(`) en `modules/landing/assets/`; en producción no se comprobó.
+- **Enlace roto:** el botón del inicio lleva a `/explore`, que no existe (404 también en producción). → K3-07.
+- **Error 406 en la ficha:** la consulta del nombre del autor a `profiles` devuelve 406 sin sesión (la base no deja leer perfiles ajenos). Es la causa del "Por: —" y probablemente de los 406 de la consola. → N-06 y N-07.
+
+Resultados completos (JSON de Lighthouse) guardados fuera del repo; se pueden volver a generar con el mismo procedimiento.
+

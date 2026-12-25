@@ -78,7 +78,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K0-04 | Revisar la configuración de Cloudinary (restricciones del preset) | 🟠 | Acceso al panel | Baja | Pendiente | Roger |
 | K0-01 | Línea base técnica: `lint`, `tsc`, `build` | 🟠 | — | Baja | Hecha y probada (17-dic: `tsc` 0 errores, `lint` 0 errores/14 avisos, `build` OK) | Gera |
 | K0-05 | Revisión visual de la landing y flujos (claro/oscuro, móvil) | 🟠 | K0-01 | Baja | Pendiente | Roger |
-| K0-06 | Medir accesibilidad y rendimiento (axe + Lighthouse) | 🟢 | K0-01 | Baja | Pendiente | Gera |
+| K0-06 | Medir accesibilidad y rendimiento (axe + Lighthouse) | 🟢 | K0-01 | Baja | Hecha y probada (24-dic: línea base de 6 páginas; ver `docs/fases-0-1/F0_informe_gera.md` §6) | Gera |
 | K0-02 | Reactivar Supabase y respaldo parcial | — | — | — | Hecha y probada (con limitaciones) | Roger |
 | K0-03 | Documentar esquema, permisos y avisos de Supabase | — | — | — | Hecha y probada (con limitaciones) | Gera |
 
@@ -106,13 +106,13 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 
 | ID | Tarea | Prioridad | Dependencias | Dificultad | Estado | Responsable |
 |---|---|---|---|---|---|---|
-| K2-05 | Estrategia de migraciones y entornos (local / preview / producción) | 🔴 | K0-02 | Media | Pendiente | Gera |
+| K2-05 | Estrategia de migraciones y entornos (local / preview / producción) | 🔴 | K0-02 | Media | Hecha sin probar (24-dic: propuesta en `docs/fase-2/K2-05_migraciones_y_entornos.md`; falta revisarla con Roger) | Gera |
 | K2-06a | Definir cómo serán el CI y las pruebas — **Parte A — diseñar el CI** (qué se revisa en cada PR) | 🔴 | — | Baja | Pendiente | Roger |
-| K2-06b | Definir cómo serán el CI y las pruebas — **Parte B — diseñar la estrategia de pruebas** (base de datos y permisos, unitarias, e2e) | 🔴 | — | Baja | Pendiente | Gera |
+| K2-06b | Definir cómo serán el CI y las pruebas — **Parte B — diseñar la estrategia de pruebas** (base de datos y permisos, unitarias, e2e) | 🔴 | — | Baja | Hecha sin probar (24-dic: propuesta en `docs/fase-2/K2-06b_estrategia_de_pruebas.md`; falta revisarla con Roger y aprobar D-11) | Gera |
 | K2-02 | Modelo de datos detallado y tabla de permisos (quién puede qué) | 🟠 | K1-01, K1-04 | Alta | Pendiente | Roger |
 | K2-03 | Sistema de diseño (colores, componentes, animaciones) | 🟠 | K0-05 | Media | Pendiente | Roger |
 | K2-04 | Mapa de navegación y selector de espacio escritor/lector | 🟢 | K1-01 | Media | Pendiente | Gera |
-| K2-01 | Guía de arquitectura (carpetas y dominios) | 🟢 | K1-02 | Baja | Pendiente | Gera |
+| K2-01 | Guía de arquitectura (carpetas y dominios) | 🟢 | K1-02 | Baja | Hecha sin probar (24-dic: propuesta en `docs/fase-2/K2-01_guia_de_arquitectura.md`; falta revisarla con Roger) | Gera |
 
 ### Fase 3 — Estabilización (dejar sano lo que ya existe)
 - **Qué queremos:** que lo actual sea seguro y no se rompa. **Es la fase que decide cuándo publicamos.**
@@ -126,17 +126,18 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 |---|---|---|---|---|---|---|
 | N-03 | **NUEVA** — **Proteger el contenido de los capítulos contra código malicioso** | 🔴 | — | Baja | En curso (cambio implementado en `20c087a`; TypeScript sin errores; falta probar en el navegador con contenido normal y de prueba) | Gera |
 | N-04 | **NUEVA** — Revisar si ya hay código sospechoso guardado en capítulos, descripciones o biografías, y limpiarlo | 🔴 | K0-08 | Baja | Pendiente | Roger |
-| K3-15 | **Lector:** pedir solo capítulos publicados, respetar los saltos de línea (párrafos) y unir el tema con el de toda la app | 🔴 | N-03 | Media | Pendiente | Gera |
+| K3-15 | **Lector:** pedir solo capítulos publicados, respetar los saltos de línea (párrafos) y unir el tema con el de toda la app | 🔴 | N-03 | Media | Hecha sin probar (24-dic: pide solo `is_published = true`, usa el tema global en lugar de `lectorTheme`, los saltos de línea ya venían de N-03; accesibilidad del lector 89 → 95. Falta probar con sesión que el borrador de un autor no aparezca) | Gera |
 | K3-09 | **Un solo cliente de Supabase + `middleware`** que proteja `/escritura`, `/perfil` y redirija a login sin sesión | 🔴 | K3-04 (recomendado) | Alta | Pendiente | Roger |
-| K3-06 | Borrar `/test-signup` y archivos muertos (stub colaborativo, datos de ejemplo, `obra/[id]` duplicada) | 🔴 | — | Baja | Pendiente | Gera |
+| K3-06 | Borrar `/test-signup` y archivos muertos (stub colaborativo, datos de ejemplo, `obra/[id]` duplicada) | 🔴 | — | Baja | Hecha y probada (24-dic: `/test-signup` da 404, `obra/[id]` redirige a `ver-info`, build y `tsc` OK. La cuenta `a@a.com` no existe en Auth, no hay nada que borrar en la base) | Gera |
 | K3-07 | Arreglar enlaces rotos: `/dashboard`, `/community/embajadores`, llamada a `toggle` | 🔴 | K1-01 | Baja | Pendiente | Roger |
-| K3-08 | Ocultar el corrector con IA hasta que exista de verdad | 🔴 | — | Baja | Pendiente | Gera |
+| K3-08 | Ocultar el corrector con IA hasta que exista de verdad | 🔴 | — | Baja | Hecha sin probar (24-dic: interruptor `AI_CORRECTOR_ENABLED = false` en `modules/escritura/config.ts` oculta el botón y el panel al crear y editar capítulos; build OK; falta verlo con sesión iniciada) | Gera |
 | K3-14 | Proteger la subida de portadas (límites, sin mensajes de depuración) | 🟠 | K1-03 | Media | Pendiente | Roger |
 | K3-11 | Quitar Firebase y el ID de Supabase escrito a mano | 🟠 | K3-09 | Baja | Pendiente | Roger |
 | N-05 | **NUEVA** — Añadir cabeceras de seguridad al sitio (CSP, etc.) | 🟠 | N-03 | Media | Pendiente | Gera |
 | N-06a | **NUEVA** — Mostrar el **nombre del autor** en la ficha (hoy sale "Por: —") — **Parte A (base de datos):** exponer de forma segura solo nombre y avatar del autor | 🟠 | K3-03 | Media | Pendiente | Roger |
 | N-06b | **NUEVA** — Mostrar el **nombre del autor** en la ficha (hoy sale "Por: —") — **Parte B (pantalla):** mostrar el nombre del autor en la ficha | 🟠 | K3-03 | Media | Pendiente | Gera |
 | N-07 | **NUEVA** — Investigar los errores 406 de la consola | 🟠 | — | Baja | Pendiente | Roger |
+| N-11 | **NUEVA** — **Login: aceptar solo destinos internos** en `?redirect=` (hoy `/login?redirect=//otro-sitio.com` manda a la persona fuera de Kolla tras entrar, con correo o con Google) | 🔴 | — | Baja | Hecha sin probar (24-dic: `src/lib/safeRedirect.ts`, 16 casos comprobados fuera del navegador; falta probar el login real) | Gera |
 
 **Base de datos**
 
@@ -160,7 +161,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K3-05b | Pruebas automáticas de humo: registrarse → crear historia → capítulo → publicar → leer; enlaces sin 404 — **Parte B — flujo del lector:** leer, progreso y enlaces sin 404 | 🔴 | K3-04 | Alta | Pendiente | Gera |
 | K3-12 | Ordenar la configuración (`next.config`, estilos duplicados, `luxe.json`, imágenes) | 🟠 | K3-05 | Baja | Pendiente | Gera |
 | K3-13 | Declarar o quitar `framer-motion` y unificar animaciones | 🟠 | K3-05 | Media | Pendiente | Gera |
-| K3-16 | README actualizado y documentos de diseño en `docs/` | 🟠 | K3-06 | Baja | Pendiente | Gera |
+| K3-16 | README actualizado y documentos de diseño en `docs/` | 🟠 | K3-06 | Baja | Hecha (24-dic: README nuevo con stack real, reglas, rutas y documentos; 5 documentos de diseño y la hoja del sistema visual movidos a `docs/diseno/` sin cambiar su contenido) | Gera |
 | N-09 | **NUEVA** — Revisar dependencias con `npm audit` | 🟠 | — | Baja | Pendiente | Roger |
 | N-10 | **NUEVA** — **Añadir un selector de tema en el encabezado con 3 opciones: Sistema / Claro / Oscuro**, que recuerde la elección del usuario (hoy guarda el tema de la primera visita y después ignora los cambios del navegador, por eso se queda en oscuro) y que el lector use el mismo tema | 🟠 | K3-15 (el lector comparte código) | Baja | Pendiente | Gera |
 
@@ -296,6 +297,7 @@ Registro y login (correo y Google) · biblioteca con filtros · ficha de histori
 - [ ] **K3-06** `/test-signup` y archivos muertos fuera.
 - [ ] **K3-07** Sin enlaces rotos (404) en menú ni registro.
 - [ ] **K3-08** Corrector IA oculto.
+- [ ] **N-11** Login sin redirecciones a otros sitios.
 - [ ] **N-08 / K0-07** Auth revisado (contraseñas filtradas, direcciones permitidas, confirmación de correo).
 - [ ] **K3-04 / K3-05** CI en verde y la prueba "registrarse → crear → publicar → leer" pasa.
 - [ ] **N-02 / K1-01** Decididos (mínimo: a dónde va el usuario tras registrarse; si `active` es público).
