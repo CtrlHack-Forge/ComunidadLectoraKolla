@@ -389,6 +389,32 @@
   margin: 0.25rem 0.5rem;
 }
 
+.themeTrigger {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  justify-content: center;
+  border: none;
+  color: var(--header-text);
+}
+
+.themeTrigger:hover {
+  color: var(--header-hover);
+  background: var(--header-bg-hover);
+}
+
+.themeContent {
+  right: 0;
+  top: 100%;
+  margin: 0.5rem 0 0;
+  width: 10rem;
+  box-shadow: 0 10px 30px rgba(41, 40, 42, 0.08);
+}
+
+.themeCheck {
+  margin-left: auto;
+}
+
 .profileTrigger {
   width: 2rem;
   height: 2rem;

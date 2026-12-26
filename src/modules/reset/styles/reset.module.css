@@ -395,10 +395,4 @@
   color: var(--kolla-text);
 }
 
-.themeToggle {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 10;
-  animation: fadeInUp 0.8s ease-out 0.6s both;
-}
+

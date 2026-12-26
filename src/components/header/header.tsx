@@ -13,16 +13,18 @@ import {
   DropdownMenuProvider,
   useDropdownMenu,
 } from '../ui/dropdown-menu';
-import { Menu, Search, LogOut, User, ChevronDown } from 'lucide-react';
+import { Check, Menu, Search, LogOut, User, ChevronDown } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 //import GenreMenu from './components/GenreMenu';
 import CommunityMenu from './components/CommunityMenu';
 import CreateMenu from './components/CreateMenu';
+import ThemeMenu, { themeOptions } from './components/ThemeMenu';
 import { genres, community, createOptions } from './data';
 import styles from './styles/header.module.css';
 
 // 👇 Asegúrate de tener este hook en tu AuthContext de Firebase
 import { useAuth } from '@/context/AuthContext';
+import { useTheme } from '@/lib/theme-provider';
 
 interface MenuItem {
   title: string;
@@ -39,6 +41,7 @@ type MobileMenuProps = {
 const MobileMenuContent: React.FC<MobileMenuProps> = ({ isAuthenticated, getHref, onLogout }) => {
   const { isOpen, setIsOpen } = useDropdownMenu();
   const [openSection, setOpenSection] = useState<string | null>(null);
+  const { preference, setPreference } = useTheme();
 
   const sections: { title: string; items: MenuItem[] }[] = [
     { title: 'Explora', items: genres },
@@ -75,6 +78,26 @@ const MobileMenuContent: React.FC<MobileMenuProps> = ({ isAuthenticated, getHref
           </React.Fragment>
         );
       })}
+
+      <DropdownMenuItem
+        onClick={() => setOpenSection(openSection === 'Tema' ? null : 'Tema')}
+        aria-expanded={openSection === 'Tema'}
+        className={styles.dropdownItem}
+      >
+        <span>Tema</span>
+        <ChevronDown className={`${styles.chevronIcon} ${openSection === 'Tema' ? styles.chevronIconOpen : ''}`} />
+      </DropdownMenuItem>
+      {openSection === 'Tema' && themeOptions.map(({ value, title }) => (
+        <DropdownMenuItem
+          key={value}
+          onClick={() => setPreference(value)}
+          aria-pressed={preference === value}
+          className={`${styles.dropdownItem} ${styles.dropdownItemIndented}`}
+        >
+          <span>{title}</span>
+          {preference === value && <Check className={styles.chevronIcon} />}
+        </DropdownMenuItem>
+      ))}
 
       <li className={styles.dropdownDivider} aria-hidden="true" />
       {accountLinks.map((item) => (
@@ -152,6 +175,7 @@ const Header: React.FC = () => {
         <div className={styles.actionsContainer}>
           {/* 👇 Pasamos si está autenticado y la función getHref */}
           <CreateMenu isAuthenticated={!!user} getHref={getHref} />
+          <ThemeMenu />
 
           {loading ? null : user ? (
             <DropdownMenuProvider>
