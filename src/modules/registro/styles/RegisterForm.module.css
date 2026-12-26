@@ -104,9 +104,16 @@
   padding-left: 2px;
 }
 
+.hint {
+  color: var(--kolla-text-secondary);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: start;
   gap: 12px;
 }
 
