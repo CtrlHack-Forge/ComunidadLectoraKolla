@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { getImageProps } from 'next/image';
-import { useTheme } from '../../../lib/theme-provider';
+import RevealSection from './RevealSection';
 import '@/modules/landing/styles/BookGallerySection.css'; // Import custom styles
 
 import LIBRO3 from '../assets/violin-del-diablo.jpeg';
@@ -25,7 +25,6 @@ const covers = [LIBRO1, LIBRO2, LIBRO3, LIBRO4, LIBRO5, LIBRO6, /* LIBRO7, */ LI
 const bookImages = [...covers, ...covers];
 
 const BookGallerySection: React.FC = () => {
-  const { theme } = useTheme();
   const holderRef = useRef<HTMLDivElement>(null);
   const [nearby, setNearby] = useState(false);
 
@@ -45,25 +44,24 @@ const BookGallerySection: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  const overlayBlurColor = theme === 'dark' ? '#1a1a1a' : '#F8F3EE';
-
   return (
-    <section className="book-gallery-section">
+    <RevealSection className="book-gallery-section">
       <div className="book-gallery-container">
-        <h2 className="book-gallery-title">Galería de Libros</h2>
+        <h2 className="landing-heading book-gallery-title reveal-item">Galería de Libros</h2>
         <div ref={holderRef} style={{ height: '500px' }}>
           {nearby && (
             <DomeGallery
               images={bookImages}
-              grayscale={false}
-              imageBorderRadius="20px"
-              openedImageBorderRadius="30px"
-              overlayBlurColor={overlayBlurColor}
+              imageFilter="var(--cover-tint)"
+              openedImageFilter="none"
+              imageBorderRadius="12px"
+              openedImageBorderRadius="16px"
+              overlayBlurColor="var(--kolla-background)"
             />
           )}
         </div>
       </div>
-    </section>
+    </RevealSection>
   );
 };
 

@@ -98,7 +98,9 @@ export default function DomeGallery({
   openedImageHeight = '350px',
   imageBorderRadius = '30px',
   openedImageBorderRadius = '30px',
-  grayscale = true
+  grayscale = true,
+  imageFilter = grayscale ? 'grayscale(1)' : 'none',
+  openedImageFilter = imageFilter
 }) {
   const rootRef = useRef(null);
   const mainRef = useRef(null);
@@ -182,7 +184,6 @@ export default function DomeGallery({
       root.style.setProperty('--overlay-blur-color', overlayBlurColor);
       root.style.setProperty('--tile-radius', imageBorderRadius);
       root.style.setProperty('--enlarge-radius', openedImageBorderRadius);
-      root.style.setProperty('--image-filter', grayscale ? 'grayscale(1)' : 'none');
       applyTransform(rotationRef.current.x, rotationRef.current.y);
 
       const enlargedOverlay = viewerRef.current?.querySelector('.enlarge');
@@ -220,7 +221,6 @@ export default function DomeGallery({
     maxRadius,
     padFactor,
     overlayBlurColor,
-    grayscale,
     imageBorderRadius,
     openedImageBorderRadius,
     openedImageWidth,
@@ -564,7 +564,8 @@ export default function DomeGallery({
         ['--overlay-blur-color']: overlayBlurColor,
         ['--tile-radius']: imageBorderRadius,
         ['--enlarge-radius']: openedImageBorderRadius,
-        ['--image-filter']: grayscale ? 'grayscale(1)' : 'none'
+        ['--image-filter']: imageFilter,
+        ['--opened-image-filter']: openedImageFilter
       }}
     >
       <main ref={mainRef} className="sphere-main">

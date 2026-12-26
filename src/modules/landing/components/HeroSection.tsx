@@ -18,10 +18,10 @@ const HeroSection: React.FC = () => {
             <span className="block">Ven por la historia.</span>
             <span className="block highlight fade-in-up delay-1">Quédate por la conexión.</span>
           </h1>
-          <p className="landing-description slide-in-left delay-2">
+          <p className="landing-description fade-in-up delay-2">
             Historias mejores que el streaming. Chat de grupos para conectar con lectores y autores bolivianos.
           </p>
-          <div className="landing-buttons bounce-in delay-3">
+          <div className="landing-buttons fade-in-up delay-3">
             <Link
               href="/register"
               className="landing-button-primary pulse-glow"
@@ -31,7 +31,7 @@ const HeroSection: React.FC = () => {
             </Link>
             <Link
               href="/explore"
-              className="landing-button-secondary pulse-glow"
+              className="landing-button-secondary"
             >
               Explora historias
             </Link>
@@ -39,8 +39,8 @@ const HeroSection: React.FC = () => {
         </div>
         {/* Illustrations with actual images */}
         <div className="landing-illustrations">
-          <div className="landing-illustration bounce-in delay-1">
-            <div className="landing-illustration-circle pulse-glow">
+          <div className="landing-illustration fade-in-up delay-4">
+            <div className="landing-illustration-circle">
               <Image
                 src={libro}
                 alt="Libro de educación"
@@ -50,8 +50,8 @@ const HeroSection: React.FC = () => {
               />
             </div>
           </div>
-          <div className="landing-illustration bounce-in delay-2">
-            <div className="landing-illustration-circle pulse-glow">
+          <div className="landing-illustration fade-in-up delay-5">
+            <div className="landing-illustration-circle">
               <Image
                 src={chat}
                 alt="Globos de texto"
@@ -61,8 +61,8 @@ const HeroSection: React.FC = () => {
               />
             </div>
           </div>
-          <div className="landing-illustration bounce-in delay-3">
-            <div className="landing-illustration-circle pulse-glow">
+          <div className="landing-illustration fade-in-up delay-6">
+            <div className="landing-illustration-circle">
               <Image
                 src={grupo}
                 alt="Grupo"

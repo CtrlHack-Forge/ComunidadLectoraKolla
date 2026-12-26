@@ -4,13 +4,16 @@ import HeroSection from './components/HeroSection';
 import BookGallerySection from './components/BookGallerySection';
 import BookShelvesSection from './components/BookShelvesSection';
 import ComentSection from './components/comentSection';
+import CoverTint from './components/CoverTint';
+import './styles/landing.css';
 
 
 
 const Landing: React.FC = () => {
   return (
     <div className="flex flex-col min-h-[calc(100dvh-var(--header-height))]">
-      <main className="flex-1">
+      <CoverTint />
+      <main className="landing flex-1">
         <HeroSection />
         <BookGallerySection />
         <BookShelvesSection />

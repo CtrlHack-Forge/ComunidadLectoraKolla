@@ -243,8 +243,8 @@ useEffect(() => {
                   layout
                   className="books-grid"
                 >
-                  {filtered.map((b) => (
-                    <BookCard key={b.id} book={b} />
+                  {filtered.map((b, i) => (
+                    <BookCard key={b.id} book={b} turn={i} />
                   ))}
                 </motion.div>
               )}

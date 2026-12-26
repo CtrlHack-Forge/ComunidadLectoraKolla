@@ -19,11 +19,17 @@ export type Book = {
 
 interface BookCardProps {
   book: Book;
+  /** Lugar en la lista: las tarjetas aparecen una tras otra. */
+  turn?: number;
 }
 
-const BookCard: React.FC<BookCardProps> = ({ book }) => {
+const BookCard: React.FC<BookCardProps> = ({ book, turn = 0 }) => {
   return (
-    <motion.article className="book-card" aria-labelledby={`book-title-${book.id}`}>
+    <motion.article
+      className="book-card"
+      aria-labelledby={`book-title-${book.id}`}
+      style={{ animationDelay: `${Math.min(turn, 8) * 60}ms` }}
+    >
       <div className="book-card-grid">
         <div className="book-cover">
           <div className="book-cover-inner" style={{ position: "relative" }}>

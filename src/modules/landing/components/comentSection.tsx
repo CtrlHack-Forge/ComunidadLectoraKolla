@@ -1,60 +1,54 @@
 import React from "react";
 import Image from "next/image";
-import "../styles/comentsection.css"; // o usa Tailwind si prefieres
+import RevealSection from "./RevealSection";
+import "../styles/comentsection.css";
+
+import cover from "../assets/la-peste.jpeg";
+
+const comments = [
+  {
+    user: "auqu33n",
+    text: "todos estamos perdiendo la cabeza colectivamente por este capítulo ¿verdad?",
+    likes: 105,
+  },
+  { user: "slowburn_stan", text: "QUE ALGUIEN ME PASE LAS PALOMITAS 🍿", likes: 98 },
+];
+
+const turn = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 const LandingSection: React.FC = () => {
   return (
-    <section className="coment-section">
-      <div className="image-area">
-        {/* Ilustración principal */}
+    <RevealSection className="coment-section">
+      <div className="coment-scene">
         <Image
-          src="/ilustracion.png"
-          alt="Ilustración"
-          className="illustration"
-          width={600}
-          height={400}
+          src={cover}
+          alt="Portada de La peste"
+          width={220}
+          height={330}
+          className="landing-cover coment-cover reveal-item"
         />
-
-        {/* Comentario 1 */}
-        <div className="comment comment-1">
-          <Image
-            src="/avatar1.jpg"
-            alt="Avatar user"
-            className="avatar"
-            width={40}
-            height={40}
-          />
-          <p>
-            <strong>auqu33n</strong> todos estamos perdiendo la cabeza
-            colectivamente por este capítulo ¿verdad?
-          </p>
-          <div className="likes">105 ♥</div>
-        </div>
-
-        {/* Comentario 2 */}
-        <div className="comment comment-2">
-          <Image
-            src="/avatar2.jpg"
-            alt="Avatar user"
-            className="avatar"
-            width={40}
-            height={40}
-          />
-          <p>
-            <strong>slowburn_stan</strong> QUE ALGUIEN ME PASE LAS PALOMITAS 🍿
-          </p>
-          <div className="likes">98 ♥</div>
-        </div>
+        {comments.map((c, i) => (
+          <div key={c.user} className={`coment-card coment-card-${i + 1} reveal-item`} style={turn(i + 2)}>
+            <span className="coment-avatar" aria-hidden="true">
+              {c.user[0].toUpperCase()}
+            </span>
+            <p>
+              <strong>{c.user}</strong> {c.text}
+            </p>
+            <span className="coment-likes">{c.likes} ♥</span>
+          </div>
+        ))}
       </div>
 
-      <div className="text-area">
-        <h1>Tu club de lectura, pero más grande (mucho más grande)</h1>
-        <p>
-          Lee, reacciona y conecta con millones de fans que viven por las mismas
-          historias que tú.
+      <div className="coment-text">
+        <h2 className="landing-heading reveal-item">
+          Tu club de lectura, <span className="highlight">pero más grande</span> (mucho más grande)
+        </h2>
+        <p className="landing-lead reveal-item" style={turn(1)}>
+          Lee, reacciona y conecta con millones de fans que viven por las mismas historias que tú.
         </p>
       </div>
-    </section>
+    </RevealSection>
   );
 };
 

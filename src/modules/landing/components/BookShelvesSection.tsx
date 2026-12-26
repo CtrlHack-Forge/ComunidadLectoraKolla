@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import RevealSection from './RevealSection';
 import '@/modules/landing/styles/BookShelvesSection.css';
 
 import LIBRO1 from '../assets/LIBRO1.jpeg';
@@ -26,47 +27,37 @@ const BookShelvesSection: React.FC = () => {
     { src: LIBRO8.src, alt: 'Libro 8' },
   ];
 
+  const shelf = (books: typeof leftBooks, firstTurn: number) => (
+    <div className="shelf">
+      {books.map((book, index) => (
+        <div
+          key={book.alt}
+          className="shelf-board reveal-item"
+          style={{ '--i': firstTurn + index } as React.CSSProperties}
+        >
+          <Image src={book.src} alt={book.alt} width={80} height={120} className="landing-cover shelf-book" />
+        </div>
+      ))}
+    </div>
+  );
+
   return (
-    <section className="book-shelves-section">
+    <RevealSection className="book-shelves-section">
       <div className="shelves-container">
-        <div className="shelf left-shelf">
-          {leftBooks.map((book, index) => (
-            <div key={index} className="book-container" style={{ animationDelay: `${index * 0.5}s` }}>
-              <Image
-                src={book.src}
-                alt={book.alt}
-                width={80}
-                height={120}
-                className="book-image"
-              />
-            </div>
-          ))}
+        {shelf(leftBooks, 2)}
+        <div className="shelf-text">
+          <h2 className="landing-heading reveal-item">
+            <span>Todos los géneros.</span>
+            <span className="highlight">Todos los tropos.</span>
+            <span>Todos tuyos.</span>
+          </h2>
+          <p className="landing-lead reveal-item" style={{ '--i': 1 } as React.CSSProperties}>
+            Encuentra tu próxima lectura favorita, sea cual sea tu estado de ánimo o vibra (no te juzgamos).
+          </p>
         </div>
-        <div className="shelf-divider">
-            <div>
-                <h1 className="fade-in-up">
-                    <span>Todos los géneros.</span>
-                    <span className="highlight fade-in-up delay-1">Todos los tropos.</span>
-                    <span className="fade-in-up delay-2">Todos tuyos.</span>
-                </h1>
-                <p className="slide-in-left delay-2">Encuentra tu próxima lectura favorita, sea cual sea tu estado de ánimo o vibra (no te juzgamos).</p>
-            </div>
-        </div>
-        <div className="shelf right-shelf">
-          {rightBooks.map((book, index) => (
-            <div key={index} className="book-container" style={{ animationDelay: `${index * 0.5}s` }}>
-              <Image
-                src={book.src}
-                alt={book.alt}
-                width={80}
-                height={120}
-                className="book-image"
-              />
-            </div>
-          ))}
-        </div>
+        {shelf(rightBooks, 2)}
       </div>
-    </section>
+    </RevealSection>
   );
 };
 
