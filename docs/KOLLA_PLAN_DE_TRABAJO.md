@@ -218,7 +218,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K6-02b | Prototipo de texto a voz por capítulo — **Parte B (pantalla):** reproductor con controles | 🟢 | K6-01 | Alta | Pendiente | Gera |
 | K6-03a | Voces por personaje, pronunciaciones y sincronización — **Parte A (servidor):** voces por personaje y pronunciaciones | 🟢 | K6-02, K4-07 | Alta | Pendiente | Roger |
 | K6-03b | Voces por personaje, pronunciaciones y sincronización — **Parte B (pantalla):** configuración y resaltado sincronizado | 🟢 | K6-02, K4-07 | Alta | Pendiente | Gera |
-| K6-04 | Optimización general (peso, velocidad, costos) | 🟢 | K0-06 | Media | Pendiente | Gera |
+| K6-04 | Optimización general (peso, velocidad, costos) | 🟢 | K0-06 | Media | En curso (26-dic, primera parte: inicio sin espera de sesión, letras servidas por el sitio, menús sin librería de animación, galería bajo demanda; resultados en `docs/fases-0-1/F0_informe_gera.md` §7. Falta: biblioteca y perfil (animaciones, K3-13) y volver a medir publicado. **Avisar a Roger: toca `header/*`**) | Gera |
 
 ---
 

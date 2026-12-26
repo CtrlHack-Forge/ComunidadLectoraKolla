@@ -6,8 +6,8 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   // Next.js escribe scripts dentro de la página, por eso hace falta 'unsafe-inline'.
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   // Los avatares y portadas pueden venir de Google, Cloudinary u otros sitios.
   "img-src 'self' data: blob: https:",
   `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.cloudinary.com${isDev ? ' ws:' : ''}`,

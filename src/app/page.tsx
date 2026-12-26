@@ -10,18 +10,21 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && user) {
-      router.push("/biblioteca");
-    }
+    if (loading) return;
+    if (user) router.push("/biblioteca");
+    // La marca la pone src/lib/theme-script.ts cuando parece haber una sesión.
+    else document.documentElement.removeAttribute("data-session-hint");
   }, [user, loading, router]);
-
-  if (loading) {
-    return <div>Loading...</div>; // Or a proper loading component
-  }
 
   if (user) {
     return null; // User is logged in, redirect will happen, no need to render landing
   }
 
-  return <Landing />;
+  // Se muestra sin esperar la sesión; con sesión guardada, globals.css la oculta
+  // para que no aparezca un instante antes de ir a la biblioteca.
+  return (
+    <div data-landing>
+      <Landing />
+    </div>
+  );
 }

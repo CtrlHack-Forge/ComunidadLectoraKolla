@@ -1,43 +1,49 @@
 'use client';
 
-import React from 'react';
-import DomeGallery from '../../../components/DomeGallery.jsx';
+import React, { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { getImageProps } from 'next/image';
 import { useTheme } from '../../../lib/theme-provider';
 import '@/modules/landing/styles/BookGallerySection.css'; // Import custom styles
 
-import LIBRO3 from '../assets/El violín del diablo.jpeg';
+import LIBRO3 from '../assets/violin-del-diablo.jpeg';
 import LIBRO1 from '../assets/LIBRO1.jpeg';
 import LIBRO2 from '../assets/LIBRO2.jpg';
-import LIBRO4 from '../assets/LOS ORÍGENES DEL TOTALITARISMO ☆ Hannah Arendt_ Inglaterra_Alemania,  1951.jpeg';
-import LIBRO5 from '../assets/La peste _ Albert Camus.jpeg';
-import LIBRO6 from '../assets/_Racismo y poder en Bolivia_, de Fernando Molina(2021).jpeg';
+import LIBRO4 from '../assets/origenes-del-totalitarismo.jpeg';
+import LIBRO5 from '../assets/la-peste.jpeg';
+import LIBRO6 from '../assets/racismo-y-poder-en-bolivia.jpeg';
 /*import LIBRO7 from '../assets/_Perú, 1890-1977_ es la reedición del clásico libro de Rosemary Thorp y Geoffrey Bertram, uno de los primeros estudios de largo aliento de la economía nacional del siglo XX_.jpeg';*/
-import LIBRO8 from '../assets/descargar (1).jpeg';
+import LIBRO8 from '../assets/libro8.jpeg';
 
+const DomeGallery = dynamic(() => import('../../../components/DomeGallery.jsx'), { ssr: false });
 
+// La galería dibuja 175 imágenes: se usan copias livianas, no el archivo original.
+const covers = [LIBRO1, LIBRO2, LIBRO3, LIBRO4, LIBRO5, LIBRO6, /* LIBRO7, */ LIBRO8].map((src, i) => {
+  const { props } = getImageProps({ src, alt: `Libro ${i + 1}`, width: 192 }); // el doble en pantallas nítidas: 384
+  return { src: props.src, alt: props.alt };
+});
+const bookImages = [...covers, ...covers];
 
 const BookGallerySection: React.FC = () => {
   const { theme } = useTheme();
-  const bookImages = [
+  const holderRef = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
 
-    { src: LIBRO1.src, alt: 'Libro 1' },
-    { src: LIBRO2.src, alt: 'Libro 2' },
-    { src: LIBRO3.src, alt: 'Libro 3' },
-    { src: LIBRO4.src, alt: 'Libro 4' },
-    { src: LIBRO5.src, alt: 'Libro 5' },
-    { src: LIBRO6.src, alt: 'Libro 6' },
-    /*{ src: LIBRO7.src, alt: 'Libro 7' },*/
-    { src: LIBRO8.src, alt: 'Libro 8' },
-
-    { src: LIBRO1.src, alt: 'Libro 1' },
-    { src: LIBRO2.src, alt: 'Libro 2' },
-    { src: LIBRO3.src, alt: 'Libro 3' },
-    { src: LIBRO4.src, alt: 'Libro 4' },
-    { src: LIBRO5.src, alt: 'Libro 5' },
-    { src: LIBRO6.src, alt: 'Libro 6' },
-    /*{ src: LIBRO7.src, alt: 'Libro 7' },*/
-    { src: LIBRO8.src, alt: 'Libro 8' },
-  ];
+  // Se carga recién al llegar: está justo debajo de la primera pantalla.
+  useEffect(() => {
+    const holder = holderRef.current;
+    if (!holder) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNearby(true);
+        observer.disconnect();
+      },
+      { rootMargin: '50px' }
+    );
+    observer.observe(holder);
+    return () => observer.disconnect();
+  }, []);
 
   const overlayBlurColor = theme === 'dark' ? '#1a1a1a' : '#F8F3EE';
 
@@ -45,14 +51,16 @@ const BookGallerySection: React.FC = () => {
     <section className="book-gallery-section">
       <div className="book-gallery-container">
         <h2 className="book-gallery-title">Galería de Libros</h2>
-        <div style={{ height: '500px' }}>
-          <DomeGallery
-            images={bookImages}
-            grayscale={false}
-            imageBorderRadius="20px"
-            openedImageBorderRadius="30px"
-            overlayBlurColor={overlayBlurColor}
-          />
+        <div ref={holderRef} style={{ height: '500px' }}>
+          {nearby && (
+            <DomeGallery
+              images={bookImages}
+              grayscale={false}
+              imageBorderRadius="20px"
+              openedImageBorderRadius="30px"
+              overlayBlurColor={overlayBlurColor}
+            />
+          )}
         </div>
       </div>
     </section>

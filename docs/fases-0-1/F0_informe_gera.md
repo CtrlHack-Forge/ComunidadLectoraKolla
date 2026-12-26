@@ -113,3 +113,16 @@ Sin saltos de diseño importantes (CLS ≤ 0,043 en todas). Los números de rend
 
 Resultados completos (JSON de Lighthouse) guardados fuera del repo; se pueden volver a generar con el mismo procedimiento.
 
+## 7. K6-04 — Primera mejora de velocidad (2026-12-26)
+
+**Cómo se midió:** Lighthouse 12, celular simulado, compilación local, mismo equipo y mismo día. Antes: 1 corrida por página. Después: mediana de 3 (la primera, antes del último ajuste de la galería y del menú). El equipo estaba cargado y los tiempos varían bastante entre corridas; el peso del código es exacto.
+
+| Página | Código que descarga (comprimido) | Aparece lo primero | Contenido principal (LCP) | Rendimiento | Trabajo del procesador |
+|---|---|---|---|---|---|
+| Inicio | 290 → 220 kB | 2,9 → 2,1 s | 12,2 → 8,3 s | 30 → 39 | 41 → 10 s |
+| Biblioteca | 276 → 261 kB | 3,1 → 2,0 s | 10,9 → 10,1 s | 29 → 36 | 12 → 11 s |
+| Login | 275 → 217 kB | 2,9 → 1,7 s | 9,0 → 7,6 s | 36 → 40 | 8 → 10 s |
+
+**Qué se cambió:** el inicio se dibuja sin esperar a saber si hay sesión; las letras las sirve el propio sitio (ya no se piden a Google, y se quitaron de la lista de `next.config.js`); los menús del encabezado se animan con CSS; la galería del inicio se carga al llegar a ella y con portadas livianas; las secciones de abajo no se dibujan hasta acercarse. Se renombraron 5 portadas con caracteres raros que daban 404 en local.
+
+**Qué falta:** en la biblioteca, el contenido principal son las portadas, que esperan a la consulta de la base; ahí y en perfil y mis historias sigue la librería de animaciones (K3-13). Los errores 400 sueltos de la consola vienen de las imágenes del inicio que no existen (`/ilustracion.png`, `/avatar1.jpg`, `/avatar2.jpg`).

@@ -1,0 +1,43 @@
+/* Apertura del menú: antes la hacía una librería que cargaban todas las páginas. */
+.content {
+  clip-path: inset(10% 50% 90% 50% round 12px);
+  transition: clip-path 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.content[data-open="true"] {
+  clip-path: inset(0% 0% 0% 0% round 12px);
+  transition-duration: 0.5s;
+}
+
+.content[data-open="true"] > .item {
+  animation: itemIn 0.25s ease-out backwards;
+  animation-delay: 0.3s;
+}
+
+.content[data-open="true"] > .item:nth-child(1) { animation-delay: 0.1s; }
+.content[data-open="true"] > .item:nth-child(2) { animation-delay: 0.17s; }
+.content[data-open="true"] > .item:nth-child(3) { animation-delay: 0.24s; }
+
+/* Las opciones de una sección que se despliega salen enseguida. */
+.content[data-open="true"] > .item:has(> [aria-expanded="true"]) ~ .item {
+  animation-delay: 0s;
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+    filter: blur(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .content[data-open="true"] {
+    transition: none;
+  }
+
+  .content[data-open="true"] > .item {
+    animation: none;
+  }
+}

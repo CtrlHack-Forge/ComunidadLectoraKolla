@@ -157,15 +157,10 @@ useEffect(() => {
     <main className="biblioteca-page">
       <section className="section">
         {/* Título */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="title"
-        >
+        <div className="title animate-in fade-in slide-in-from-bottom-2.5 duration-500">
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Historias{displayGenre ? ` de ${displayGenre}` : ''}</h1>
           <p className="subtitle">Busca, filtra por género, etiqueta o autor.</p>
-        </motion.div>
+        </div>
 
         {/* Top bar: buscador + chips */}
         <TopBar

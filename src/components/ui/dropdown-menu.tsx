@@ -2,40 +2,11 @@
 
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 
-import { type Variants, motion } from "motion/react";
-
 import { cn } from "@/utils/cn";
 
 import { Slot } from "@radix-ui/react-slot";
 
-const content: Variants = {
-  hidden: {
-    clipPath: "inset(10% 50% 90% 50% round 12px)",
-  },
-  show: {
-    clipPath: "inset(0% 0% 0% 0% round 12px)",
-    transition: {
-      type: "spring",
-      bounce: 0,
-      duration: 0.5,
-      delayChildren: 0.15,
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const item: Variants = {
-  hidden: {
-    opacity: 0,
-    scale: 0.3,
-    filter: "blur(20px)",
-  },
-  show: {
-    opacity: 1,
-    scale: 1,
-    filter: "blur(0px)",
-  },
-};
+import styles from "./dropdown-menu.module.css";
 
 type DropdownMenuProps = React.ComponentProps<"nav">;
 
@@ -110,7 +81,7 @@ export function DropdownMenuTrigger({
 
 type DropdownMenuContentProps = {
   floating?: boolean;
-} & React.ComponentProps<typeof motion.ul>;
+} & React.ComponentProps<"ul">;
 
 export function DropdownMenuContent({
   children,
@@ -121,23 +92,20 @@ export function DropdownMenuContent({
   const { isOpen } = useDropdownMenu();
 
   return (
-    <motion.ul
+    <ul
+      data-open={isOpen}
       className={cn(
+        styles.content,
         "z-[1] mx-auto flex w-full max-w-[200px] flex-col gap-1.5 rounded-xl px-1.5 py-2.5",
         "border border-border bg-popover text-popover-foreground",
         isOpen ? "pointer-events-auto" : "pointer-events-none",
         floating ? "absolute" : "relative",
         className,
       )}
-      variants={content}
-      initial="hidden"
-      animate={isOpen ? "show" : "hidden"}
-      exit="hidden"
-      transition={{ duration: 0.2 }}
       {...props}
     >
       {children}
-    </motion.ul>
+    </ul>
   );
 }
 
@@ -154,7 +122,7 @@ export function DropdownMenuItem({
   const Comp = asChild ? Slot : "button";
 
   return (
-    <motion.li variants={item} transition={{ duration: 0.2 }}>
+    <li className={styles.item}>
       <Comp
         className={cn(
           "flex w-full items-center gap-2 rounded-lg border border-transparent py-1 text-primary-muted transition-colors",
@@ -166,7 +134,7 @@ export function DropdownMenuItem({
       >
         {children}
       </Comp>
-    </motion.li>
+    </li>
   );
 }
 
