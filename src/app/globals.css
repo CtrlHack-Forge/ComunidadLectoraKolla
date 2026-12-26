@@ -51,8 +51,8 @@
   --header-height: 4rem;
 
   /* Typography */
-  --font-playfair: 'Playfair Display', serif;
-  --font-dm-sans: 'DM Sans', sans-serif;
+  --font-playfair: var(--font-playfair-local), serif;
+  --font-dm-sans: var(--font-dm-sans-local), sans-serif;
 
   /* Kolla v2 - Terracota Editorial (claro) */
   --kolla-primary: #A85F55;
@@ -165,4 +165,9 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-playfair);
   }
+}
+
+/* Con sesión guardada, el inicio solo redirige a la biblioteca. */
+[data-session-hint] [data-landing] {
+  visibility: hidden;
 }

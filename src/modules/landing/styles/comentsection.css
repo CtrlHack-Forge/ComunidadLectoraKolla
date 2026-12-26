@@ -5,6 +5,8 @@
 
 
   .coment-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
     display: flex;
     align-items: center;
     justify-content: space-between;

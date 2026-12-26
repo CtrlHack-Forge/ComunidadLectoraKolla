@@ -5,7 +5,6 @@ import KollaLogo from '@/components/brand/KollaLogo';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
-import { NavigationMenu, NavigationMenuList } from '../ui/navigation-menu';
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -163,12 +162,10 @@ const Header: React.FC = () => {
 
         {/* Desktop Navigation */}
         <nav className={styles.desktopNav}>
-          <NavigationMenu>
-            <NavigationMenuList className={styles.navList}>
-              {/*<GenreMenu />*/}
-              <CommunityMenu />
-            </NavigationMenuList>
-          </NavigationMenu>
+          <ul className={styles.navList}>
+            {/*<GenreMenu />*/}
+            <CommunityMenu />
+          </ul>
         </nav>
 
         {/* Right Actions - Desktop */}

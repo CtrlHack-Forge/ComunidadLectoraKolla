@@ -4,12 +4,12 @@ import '@/modules/landing/styles/BookShelvesSection.css';
 
 import LIBRO1 from '../assets/LIBRO1.jpeg';
 import LIBRO2 from '../assets/LIBRO2.jpg';
-import LIBRO3 from '../assets/El violín del diablo.jpeg';
-import LIBRO4 from '../assets/LOS ORÍGENES DEL TOTALITARISMO ☆ Hannah Arendt_ Inglaterra_Alemania,  1951.jpeg';
-import LIBRO5 from '../assets/La peste _ Albert Camus.jpeg';
-import LIBRO6 from '../assets/_Racismo y poder en Bolivia_, de Fernando Molina(2021).jpeg';
+import LIBRO3 from '../assets/violin-del-diablo.jpeg';
+import LIBRO4 from '../assets/origenes-del-totalitarismo.jpeg';
+import LIBRO5 from '../assets/la-peste.jpeg';
+import LIBRO6 from '../assets/racismo-y-poder-en-bolivia.jpeg';
 /*import LIBRO7 from '../assets/_Perú, 1890-1977_ es la reedición del clásico libro de Rosemary Thorp y Geoffrey Bertram, uno de los primeros estudios de largo aliento de la economía nacional del siglo XX_.jpeg';*/
-import LIBRO8 from '../assets/descargar (1).jpeg';
+import LIBRO8 from '../assets/libro8.jpeg';
 
 const BookShelvesSection: React.FC = () => {
   const leftBooks = [

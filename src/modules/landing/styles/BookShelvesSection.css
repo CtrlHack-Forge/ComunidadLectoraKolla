@@ -8,6 +8,8 @@
 
 .book-shelves-section {
   overflow-x: clip;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
   padding: 4rem 1rem;
   background-color: var(--book-shelves-bg);
   display: flex;
