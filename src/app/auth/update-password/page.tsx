@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import supabase from "@/lib/supabaseClient";
+import { PASSWORD_HINT, PASSWORD_MIN_LENGTH, getPasswordError } from "@/lib/passwordRules";
 import styles from "@/modules/reset/styles/reset.module.css"; // ajusta ruta si hace falta
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -133,8 +134,9 @@ export default function UpdatePasswordPage(): React.JSX.Element {
   const onSubmit = useCallback(
     async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
-      if (!password || password.length < 6) {
-        setError("La contraseña debe tener al menos 6 caracteres.");
+      const passwordError = getPasswordError(password);
+      if (passwordError) {
+        setError(`La contraseña no cumple los requisitos. ${passwordError}`);
         setStatus("error");
         return;
       }
@@ -181,63 +183,69 @@ export default function UpdatePasswordPage(): React.JSX.Element {
 
   if (status === "success") {
     return (
-      <div className={styles.success}>
-        <h2>Contraseña actualizada</h2>
-        <p>Tu contraseña fue cambiada correctamente. Redirigiendo al inicio de sesión…</p>
+      <div className={styles.container}>
+        <div className={styles.success}>
+          <h2>Contraseña actualizada</h2>
+          <p>Tu contraseña fue cambiada correctamente. Redirigiendo al inicio de sesión…</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className={styles.card}>
-      <h1 className={styles.title}>Actualizar contraseña</h1>
+    <div className={styles.container}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>Actualizar contraseña</h1>
 
-      {error && (
-        <div className={styles.error} role="alert">
-          {error}
+        {error && (
+          <div className={styles.error} role="alert">
+            {error}
+          </div>
+        )}
+
+        <form className={styles.form} onSubmit={onSubmit} noValidate>
+          <div className={styles.field}>
+            <label htmlFor="password" className={styles.label}>
+              Nueva contraseña
+            </label>
+            <input
+              id="password"
+              className={styles.input}
+              type="password"
+              value={password}
+              onChange={(evt) => setPassword(evt.target.value)}
+              placeholder="Nueva contraseña"
+              minLength={PASSWORD_MIN_LENGTH}
+              aria-describedby="password-help"
+              required
+              aria-invalid={status === "error"}
+            />
+            <small id="password-help" className={styles.hint}>{PASSWORD_HINT}</small>
+          </div>
+
+          <button className={styles.btn} type="submit" disabled={status === "loading"}>
+            {status === "loading" ? "Guardando…" : "Cambiar contraseña"}
+          </button>
+        </form>
+
+        {debugInfo && (
+          <details style={{ marginTop: 12 }}>
+            <summary>Detalles técnicos (debug)</summary>
+            <pre style={{ whiteSpace: "pre-wrap", fontSize: 12 }}>{debugInfo}</pre>
+          </details>
+        )}
+
+        <div className={styles.links}>
+          <button
+            type="button"
+            className={styles.link}
+            onClick={() => {
+              void router.push("/login");
+            }}
+          >
+            Volver al inicio de sesión
+          </button>
         </div>
-      )}
-
-      <form className={styles.form} onSubmit={onSubmit} noValidate>
-        <div className={styles.field}>
-          <label htmlFor="password" className={styles.label}>
-            Nueva contraseña
-          </label>
-          <input
-            id="password"
-            className={styles.input}
-            type="password"
-            value={password}
-            onChange={(evt) => setPassword(evt.target.value)}
-            placeholder="Nueva contraseña (mín. 6 caracteres)"
-            minLength={6}
-            required
-            aria-invalid={status === "error"}
-          />
-        </div>
-
-        <button className={styles.btn} type="submit" disabled={status === "loading"}>
-          {status === "loading" ? "Guardando…" : "Cambiar contraseña"}
-        </button>
-      </form>
-
-      {debugInfo && (
-        <details style={{ marginTop: 12 }}>
-          <summary>Detalles técnicos (debug)</summary>
-          <pre style={{ whiteSpace: "pre-wrap", fontSize: 12 }}>{debugInfo}</pre>
-        </details>
-      )}
-
-      <div className={styles.links}>
-        <button
-          type="button"
-          className={styles.link}
-          onClick={() => {
-            void router.push("/login");
-          }}
-        >
-          Volver al inicio de sesión
-        </button>
       </div>
     </div>
   );

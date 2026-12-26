@@ -47,7 +47,7 @@
 | 14 | El parche del 12-dic **no está guardado en el repo** (solo existe en Supabase) y **nunca se probó** (no sabemos si lo que debía quedar cerrado realmente lo está). | Supabase |
 | 15 | No sabemos si existe un **respaldo completo** de la base (plan gratuito, sin copias automáticas). | Supabase |
 | 16 | Sigue pendiente ordenar las reglas de acceso (hay ~17 reglas en capítulos, muchas repetidas) y quitar permisos de más. | Supabase |
-| 17 | Hay que activar la protección contra contraseñas filtradas y revisar la configuración de login (Auth) en el Dashboard. | Supabase Dashboard |
+| 17 | Hay que revisar la configuración de login (Auth) en el Dashboard. | Supabase Dashboard |
 | 18 | **Modo claro: la paleta existe y se ve bien, pero el usuario no puede activarla.** No hay botón de tema en el encabezado (solo existe en `/reset`). **El sitio guarda automáticamente el tema de la primera visita (el del navegador) como si el usuario lo hubiera elegido, y desde entonces ignora los cambios del navegador**: si la primera vez estaba en oscuro, se queda en oscuro y no hay forma de cambiarlo (probado en la versión de producción). El lector tiene su propio botón "Tema" que solo cambia el lector y no el resto del sitio. | Encabezado / lector |
 
 ### Qué falta desarrollar (Kolla 2.0)
@@ -147,7 +147,7 @@ Todo lo que necesita sesión o escribir datos reales: iniciar sesión, registrar
 | K3-02 | Guardar el esquema completo en el repo (`supabase/migrations`) para poder recrear la base | 🔴 | K2-05, N-01 | Media | Pendiente | Gera |
 | K3-03a | Ordenar y probar las reglas de acceso (de ~17 en capítulos a ~5), ocultar capítulos de historias borradas, limitar permisos de más, vista segura — **Parte A — reglas de lectura** (capítulos, historias, etiquetas) y ocultar capítulos de historias borradas | 🟠 | K0-09, N-02 | Alta | Pendiente | Gera |
 | K3-03b | Ordenar y probar las reglas de acceso (de ~17 en capítulos a ~5), ocultar capítulos de historias borradas, limitar permisos de más, vista segura — **Parte B — reglas de escritura**, quitar permisos de más y dejar la vista segura | 🟠 | K0-09, N-02 | Alta | Pendiente | Roger |
-| N-08 | **NUEVA** — Activar protección contra contraseñas filtradas y revisar redirecciones de login en el Dashboard | 🔴 | K0-07 | Baja | Bloqueada (23-dic: contraseñas filtradas solo en plan Pro; redirecciones ya revisadas en K0-07) | Gera |
+| N-08 | **NUEVA** — Requisitos de contraseña y revisión de redirecciones de login (sin protección contra contraseñas filtradas) | 🔴 | K0-07 | Baja | Hecha (26-dic: Kolla pide 8 caracteres con mayúscula, minúscula y número en registro y cambio de contraseña, probado sin crear cuentas; redirecciones ya revisadas en K0-07; se descarta la protección contra contraseñas filtradas, es del plan Pro y no se va a pagar) | Gera |
 | K3-10a | Cuenta única: sacar el rol de los datos que edita el usuario y ordenar los roles — **Parte A (base de datos):** ordenar roles y sacar el rol de los datos editables | 🟢 | K1-01, K3-03, K3-09 | Alta | Pendiente | Gera |
 | K3-10b | Cuenta única: sacar el rol de los datos que edita el usuario y ordenar los roles — **Parte B (pantallas):** registro sin elegir rol y redirección tras el login | 🟢 | K1-01, K3-03, K3-09 | Alta | Pendiente | Roger |
 
@@ -275,7 +275,7 @@ El **diseño** (K0-05, K2-03, K4-02) puede ser un tercer carril intermedio que c
 |---|---|
 | K0-08 respaldo (para tocar la base) | N-03 XSS (se puede programar lo demás, pero no publicar sin esto) |
 | K3-04 CI (recomendado antes de refactorizar login) | K3-09 middleware, K3-06, K3-07, K3-08 |
-| K1-01 y N-02 (decisiones) | K0-09 probar el parche, N-08 contraseñas filtradas |
+| K1-01 y N-02 (decisiones) | K0-09 probar el parche |
 | K3-09 antes de K3-10 | K3-05 pruebas de humo |
 
 ---
@@ -299,7 +299,7 @@ Registro y login (correo y Google) · biblioteca con filtros · ficha de histori
 - [ ] **K3-07** Sin enlaces rotos (404) en menú ni registro.
 - [ ] **K3-08** Corrector IA oculto.
 - [ ] **N-11** Login sin redirecciones a otros sitios.
-- [ ] **N-08 / K0-07** Auth revisado (contraseñas filtradas, direcciones permitidas, confirmación de correo).
+- [ ] **N-08 / K0-07** Auth revisado (direcciones permitidas, confirmación de correo). *Los requisitos de contraseña ya están; contraseñas filtradas se descartó.*.
 - [ ] **K3-04 / K3-05** CI en verde y la prueba "registrarse → crear → publicar → leer" pasa.
 - [ ] **N-02 / K1-01** Decididos (mínimo: a dónde va el usuario tras registrarse; si `active` es público).
 - [ ] **K3-01** Punto de recuperación creado.
