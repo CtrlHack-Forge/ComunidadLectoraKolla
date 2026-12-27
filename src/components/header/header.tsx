@@ -3,8 +3,8 @@
 import React, { useState } from 'react';
 import KollaLogo from '@/components/brand/KollaLogo';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Button } from '../ui/button';
-import { Input } from '../ui/input';
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -12,18 +12,19 @@ import {
   DropdownMenuProvider,
   useDropdownMenu,
 } from '../ui/dropdown-menu';
-import { Check, Menu, Search, LogOut, User, ChevronDown } from 'lucide-react';
+import { Check, Menu, LogOut, User, ChevronDown } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-//import GenreMenu from './components/GenreMenu';
 import CommunityMenu from './components/CommunityMenu';
 import CreateMenu from './components/CreateMenu';
+import HeaderSearch from './components/HeaderSearch';
 import ThemeMenu, { themeOptions } from './components/ThemeMenu';
-import { genres, community, createOptions } from './data';
+import { genres, community, createOptions, visitorLinks } from './data';
 import styles from './styles/header.module.css';
 
-// 👇 Asegúrate de tener este hook en tu AuthContext de Firebase
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/lib/theme-provider';
+
+type AuthUser = NonNullable<ReturnType<typeof useAuth>['user']>;
 
 interface MenuItem {
   title: string;
@@ -32,21 +33,24 @@ interface MenuItem {
 
 type MobileMenuProps = {
   isAuthenticated: boolean;
-  getHref: (href: string) => string;
   onLogout: () => void;
 };
 
 // Vive fuera de Header para que abrir una sección no vuelva a montar el menú.
-const MobileMenuContent: React.FC<MobileMenuProps> = ({ isAuthenticated, getHref, onLogout }) => {
+const MobileMenuContent: React.FC<MobileMenuProps> = ({ isAuthenticated, onLogout }) => {
   const { isOpen, setIsOpen } = useDropdownMenu();
   const [openSection, setOpenSection] = useState<string | null>(null);
   const { preference, setPreference } = useTheme();
 
-  const sections: { title: string; items: MenuItem[] }[] = [
-    { title: 'Explora', items: genres },
-    { title: 'Comunidad', items: community },
-    { title: 'Escribir', items: createOptions.map((item) => ({ ...item, href: getHref(item.href) })) },
-  ];
+  const links: MenuItem[] = isAuthenticated ? [{ title: 'Historias', href: '/biblioteca' }] : visitorLinks;
+
+  const sections: { title: string; items: MenuItem[] }[] = isAuthenticated
+    ? [
+        { title: 'Explora', items: genres },
+        { title: 'Comunidad', items: community },
+        { title: 'Escribir', items: createOptions },
+      ]
+    : [];
 
   const accountLinks: MenuItem[] = isAuthenticated
     ? [{ title: 'Perfil', href: '/perfil' }]
@@ -57,6 +61,11 @@ const MobileMenuContent: React.FC<MobileMenuProps> = ({ isAuthenticated, getHref
 
   return (
     <DropdownMenuContent floating className={styles.dropdownContent} inert={!isOpen}>
+      {links.map((item) => (
+        <DropdownMenuItem key={item.title} asChild className={styles.dropdownItem}>
+          <Link href={item.href} onClick={() => setIsOpen(false)}>{item.title}</Link>
+        </DropdownMenuItem>
+      ))}
       {sections.map(({ title, items }) => {
         const expanded = openSection === title;
         return (
@@ -129,12 +138,76 @@ const ProfileMenuContent: React.FC<{ onLogout: () => void }> = ({ onLogout }) =>
   );
 };
 
-const Header: React.FC = () => {
-  const { user, loading, logout } = useAuth(); // <- estado de Firebase
+const NavLink: React.FC<MenuItem> = ({ title, href }) => {
+  const pathname = usePathname();
+  return (
+    <li>
+      <Link href={href} className={styles.navLink} aria-current={pathname === href ? 'page' : undefined}>
+        {title}
+      </Link>
+    </li>
+  );
+};
 
-  // Si no hay sesión, manda a /login?redirect=<destino>
-  const getHref = (href: string) =>
-    user ? href : `/login?redirect=${encodeURIComponent(href)}`;
+/** Encabezado para visitantes: conocer Kolla, mirar historias y entrar. */
+const VisitorHeader: React.FC<{ pending: boolean }> = ({ pending }) => (
+  // Mientras se confirma la sesión, no se muestra a quien parece tenerla (ver theme-script.ts).
+  <div className={`${styles.content} ${pending ? styles.pending : ''}`}>
+    <nav className={styles.desktopNav} aria-label="Principal">
+      <ul className={styles.navList}>
+        {visitorLinks.map((link) => <NavLink key={link.href} {...link} />)}
+      </ul>
+    </nav>
+
+    <div className={styles.visitorActions}>
+      <div className={styles.onlyDesktop}>
+        <ThemeMenu />
+      </div>
+      <Button variant="outline" asChild className={`${styles.button} ${styles.buttonText} ${styles.loginButton}`}>
+        <Link href="/login">Iniciar sesión</Link>
+      </Button>
+      <Button asChild className={`${styles.buttonPrimary} ${styles.buttonText}`}>
+        <Link href="/register">Regístrate</Link>
+      </Button>
+    </div>
+  </div>
+);
+
+/** Encabezado completo: buscar, comunidad, escribir y la cuenta. */
+const MemberHeader: React.FC<{ user: AuthUser; onLogout: () => void }> = ({ user, onLogout }) => {
+  const name = user.user_metadata?.full_name as string | undefined;
+  return (
+    <div className={styles.content}>
+      <HeaderSearch />
+
+      <nav className={styles.desktopNav} aria-label="Principal">
+        <ul className={styles.navList}>
+          <NavLink title="Historias" href="/biblioteca" />
+          <CommunityMenu />
+          <li><CreateMenu /></li>
+        </ul>
+      </nav>
+
+      <div className={styles.actionsContainer}>
+        <ThemeMenu />
+        <DropdownMenuProvider>
+          <DropdownMenuTrigger asChild className={styles.profileTrigger}>
+            <button type="button" aria-label="Abrir menú de perfil">
+              <Avatar className="h-8 w-8">
+                <AvatarImage src={(user.user_metadata?.avatar_url as string | undefined) || ''} alt={name || 'Usuario'} />
+                <AvatarFallback>{name?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
+              </Avatar>
+            </button>
+          </DropdownMenuTrigger>
+          <ProfileMenuContent onLogout={onLogout} />
+        </DropdownMenuProvider>
+      </div>
+    </div>
+  );
+};
+
+const Header: React.FC = () => {
+  const { user, loading, logout } = useAuth();
 
   const handleLogout = async () => {
     await logout();
@@ -144,61 +217,16 @@ const Header: React.FC = () => {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        {/* Logo - Left */}
-        <div className={styles.logoContainer}>
+        <div className={styles.logoContainer} data-visitor={!user || undefined}>
           <Link href="/">
             <span className={styles.logoCompleto}><KollaLogo variant="horizontal" height={32} /></span>
             <span className={styles.minilogo}><KollaLogo variant="isotipo" height={32} /></span>
           </Link>
         </div>
 
-        {/* Search - Only Mobile */}
-        <div className={styles.mobileSearchContainer}>
-          <div className={styles.mobileSearchWrapper}>
-            <Search className={styles.searchIcon} />
-            <Input type="search" placeholder="Buscar..." className={styles.searchInput} />
-          </div>
-        </div>
+        {user ? <MemberHeader user={user} onLogout={handleLogout} /> : <VisitorHeader pending={loading} />}
 
-        {/* Desktop Navigation */}
-        <nav className={styles.desktopNav}>
-          <ul className={styles.navList}>
-            {/*<GenreMenu />*/}
-            <CommunityMenu />
-          </ul>
-        </nav>
-
-        {/* Right Actions - Desktop */}
-        <div className={styles.actionsContainer}>
-          {/* 👇 Pasamos si está autenticado y la función getHref */}
-          <CreateMenu isAuthenticated={!!user} getHref={getHref} />
-          <ThemeMenu />
-
-          {loading ? null : user ? (
-            <DropdownMenuProvider>
-              <DropdownMenuTrigger asChild className={styles.profileTrigger}>
-                <button type="button" aria-label="Abrir menú de perfil">
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src={(user.user_metadata?.avatar_url as string | undefined) || ''} alt={(user.user_metadata?.full_name as string | undefined) || 'Usuario'} />
-                    <AvatarFallback>{(user.user_metadata?.full_name as string | undefined)?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
-                  </Avatar>
-                </button>
-              </DropdownMenuTrigger>
-              <ProfileMenuContent onLogout={handleLogout} />
-            </DropdownMenuProvider>
-          ) : (
-            <>
-              <Button variant="outline" asChild className={`${styles.button} ${styles.buttonText}`}>
-                <Link href="/login">Iniciar sesión</Link>
-              </Button>
-              <Button variant="outline" asChild className={`${styles.button} ${styles.buttonText}`}>
-                <Link href="/register">Regístrate</Link>
-              </Button>
-            </>
-          )}
-        </div>
-
-        {/* Mobile Menu Button */}
+        {/* Celular y tableta */}
         <div className={styles.mobileMenu}>
           <DropdownMenuProvider>
             <DropdownMenuTrigger asChild className={styles.menuTrigger}>
@@ -207,21 +235,9 @@ const Header: React.FC = () => {
               </button>
             </DropdownMenuTrigger>
 
-            <MobileMenuContent isAuthenticated={!!user} getHref={getHref} onLogout={handleLogout} />
+            <MobileMenuContent isAuthenticated={!!user} onLogout={handleLogout} />
           </DropdownMenuProvider>
         </div>
-
-        {/* Login/Register Buttons for Mobile */}
-        {!loading && !user && (
-          <div className={styles.mobileAuthButtons}>
-            <Button variant="outline" asChild className={`${styles.button} ${styles.buttonText}`}>
-              <Link href="/login">Iniciar sesión</Link>
-            </Button>
-            <Button variant="outline" asChild className={`${styles.button} ${styles.buttonText}`}>
-              <Link href="/register">Regístrate</Link>
-            </Button>
-          </div>
-        )}
       </div>
     </header>
   );

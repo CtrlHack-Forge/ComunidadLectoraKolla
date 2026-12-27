@@ -8,20 +8,12 @@ interface PageProps {
 
 export default async function Page({ searchParams }: PageProps) {
   const params = await searchParams
-  let genre: string | null = null
-
-  if (params && params.genre) {
-    if (Array.isArray(params.genre)) {
-      genre = params.genre[0]
-    } else {
-      genre = params.genre
-    }
-  }
+  const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) || null
 
   return (
     <div className="flex flex-col min-h-[calc(100dvh-var(--header-height))]">
       <main className="flex-1">
-        <Biblioteca genre={genre} />
+        <Biblioteca genre={first(params.genre)} search={first(params.q)} />
       </main>
       <Footer />
     </div>

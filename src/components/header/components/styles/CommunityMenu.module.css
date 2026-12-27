@@ -17,11 +17,11 @@
   align-items: center;
   justify-content: center;
   height: 2.25rem;
-  padding: 0.5rem 1rem;
-  border-radius: 10px;
-  color: var(--kolla-primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--header-text);
   background: transparent;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 500;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .menuTrigger:hover {
-  color: var(--kolla-primary-soft);
+  color: var(--kolla-primary);
 }
 
 .menuTrigger[data-state="open"] {

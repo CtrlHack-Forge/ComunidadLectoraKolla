@@ -14,6 +14,8 @@ import "./styles/biblioteca.css";
 
 interface BibliotecaProps {
   genre?: string | null;
+  /** Búsqueda que llega desde el encabezado (?q=). */
+  search?: string | null;
 }
 
 const GENRE_NAMES: Record<string, string> = {
@@ -38,7 +40,7 @@ function formatGenre(slug?: string | null) {
     .join(' ')
 }
 
-export default function BibliotecaPage({ genre }: BibliotecaProps) {
+export default function BibliotecaPage({ genre, search }: BibliotecaProps) {
   const displayGenre = formatGenre(genre);
 
   // Estado de libros desde BD
@@ -46,7 +48,7 @@ export default function BibliotecaPage({ genre }: BibliotecaProps) {
   const [booksLoading, setBooksLoading] = useState(true);
 
   // Estado de filtros
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(search ?? "");
   const [author, setAuthor] = useState("");
   const [genres, setGenres] = useState<Set<string>>(new Set());
   const [tags, setTags] = useState<Set<string>>(new Set());
@@ -58,6 +60,8 @@ export default function BibliotecaPage({ genre }: BibliotecaProps) {
 
   const debouncedQuery = useDebounced(query, 250);
   const debouncedAuthor = useDebounced(author, 250);
+
+ useEffect(() => setQuery(search ?? ""), [search]);
 
  // Fetch libros desde BD (solo publicados)
 useEffect(() => {
