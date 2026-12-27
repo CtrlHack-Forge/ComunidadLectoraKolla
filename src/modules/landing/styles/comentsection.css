@@ -18,9 +18,16 @@
   padding: 1.5rem 0;
 }
 
-.coment-cover {
-  width: 220px;
-  height: 330px;
+.coment-book {
+  --bw: 210px;
+  --bh: 315px;
+  --bd: 36px;
+  --cover-radius: 0;
+  --open-scale: 0.85;
+}
+
+.coment-book .landing-cover {
+  box-shadow: none;
 }
 
 .coment-card {
@@ -38,6 +45,7 @@
   line-height: 1.4;
   text-align: left;
   box-shadow: var(--kolla-shadow-raised);
+  translate: calc(var(--px, 0) * var(--depth)) calc(var(--py, 0) * var(--depth));
 }
 
 .coment-card p {
@@ -50,13 +58,21 @@
 }
 
 .coment-card-1 {
+  --depth: -26px;
   top: 38%;
   left: 0;
 }
 
 .coment-card-2 {
+  --depth: 18px;
   right: 0;
-  bottom: 3%;
+  bottom: 7rem;
+}
+
+/* Con el libro abierto, los comentarios dejan ver la página. */
+.coment-scene:has([data-open]) .coment-card {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .coment-avatar {
@@ -72,10 +88,55 @@
 }
 
 .coment-likes {
+  position: relative;
   flex: none;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   color: var(--kolla-primary);
   font-size: 0.8125rem;
   font-weight: 600;
+}
+
+.coment-heart {
+  display: inline-block;
+  transition: transform 0.2s ease-out;
+}
+
+.coment-likes:hover .coment-heart,
+.coment-likes[aria-pressed="true"] .coment-heart {
+  transform: scale(1.3);
+}
+
+.coment-likes:focus-visible {
+  outline: 2px solid var(--kolla-primary);
+  outline-offset: 2px;
+}
+
+.coment-burst {
+  position: absolute;
+  top: 0.375rem;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coment-burst {
+    animation: heartBurst 0.9s ease-out calc(var(--n) * 40ms);
+  }
+}
+
+@keyframes heartBurst {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc((var(--n) - 2.5) * 16px), -56px) scale(1.2);
+  }
 }
 
 .coment-text .landing-lead {
@@ -98,19 +159,24 @@
     margin-inline: auto;
   }
 
-  .coment-scene {
-    padding-bottom: 4rem;
+  .coment-book {
+    --open-scale: 0.72;
+  }
+
+  .coment-scene .book-stage {
+    gap: 4rem;
   }
 
   .coment-card {
-    width: 230px;
+    width: 280px;
   }
 
   .coment-card-1 {
-    top: 105px;
+    top: 125px;
   }
 
   .coment-card-2 {
-    bottom: 0;
+    top: 290px;
+    bottom: auto;
   }
 }

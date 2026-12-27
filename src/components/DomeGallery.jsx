@@ -100,7 +100,8 @@ export default function DomeGallery({
   openedImageBorderRadius = '30px',
   grayscale = true,
   imageFilter = grayscale ? 'grayscale(1)' : 'none',
-  openedImageFilter = imageFilter
+  openedImageFilter = imageFilter,
+  idleSpeed = 0 // grados por segundo que gira sola cuando nadie la usa; 0 = quieta
 }) {
   const rootRef = useRef(null);
   const mainRef = useRef(null);
@@ -270,6 +271,46 @@ export default function DomeGallery({
     },
     [dragDampening, maxVerticalRotationDeg, stopInertia]
   );
+
+  // Giro en reposo: se detiene al señalarla, arrastrarla o abrir un libro, y fuera de pantalla.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !idleSpeed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    let last = 0;
+    let hovered = false;
+    const step = now => {
+      const dt = Math.min(now - last, 50) / 1000;
+      last = now;
+      if (!hovered && !draggingRef.current && !inertiaRAF.current && !focusedElRef.current && !openingRef.current) {
+        const { x, y } = rotationRef.current;
+        rotationRef.current = { x, y: wrapAngleSigned(y + idleSpeed * dt) };
+        applyTransform(x, rotationRef.current.y);
+      }
+      raf = requestAnimationFrame(step);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (!entry.isIntersecting) return;
+      last = performance.now();
+      raf = requestAnimationFrame(step);
+    });
+    const enter = e => {
+      if (e.pointerType === 'mouse') hovered = true;
+    };
+    const leave = () => {
+      hovered = false;
+    };
+    observer.observe(root);
+    root.addEventListener('pointerenter', enter);
+    root.addEventListener('pointerleave', leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      root.removeEventListener('pointerenter', enter);
+      root.removeEventListener('pointerleave', leave);
+    };
+  }, [idleSpeed]);
 
   useGesture(
     {

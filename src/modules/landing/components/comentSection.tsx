@@ -3,7 +3,11 @@ import Image from "next/image";
 import RevealSection from "./RevealSection";
 import "../styles/comentsection.css";
 
-import cover from "../assets/la-peste.jpeg";
+import InteractiveBook from "./InteractiveBook";
+import LikeButton from "./LikeButton";
+import { books } from "../data/books";
+
+const book = books[4];
 
 const comments = [
   {
@@ -18,15 +22,22 @@ const turn = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 const LandingSection: React.FC = () => {
   return (
-    <RevealSection className="coment-section">
+    <RevealSection className="coment-section scene-3d">
       <div className="coment-scene">
-        <Image
-          src={cover}
-          alt="Portada de La peste"
-          width={220}
-          height={330}
-          className="landing-cover coment-cover reveal-item"
-        />
+        <div className="coment-book reveal-item">
+          <InteractiveBook
+            className="book-stage--scroll"
+            title={book.title}
+            spine={book.spine}
+            cover={<Image src={book.cover} alt="" width={256} className="landing-cover" />}
+            page={
+              <>
+                <strong>{book.title}</strong>
+                <span>¿En qué capítulo vas?</span>
+              </>
+            }
+          />
+        </div>
         {comments.map((c, i) => (
           <div key={c.user} className={`coment-card coment-card-${i + 1} reveal-item`} style={turn(i + 2)}>
             <span className="coment-avatar" aria-hidden="true">
@@ -35,7 +46,7 @@ const LandingSection: React.FC = () => {
             <p>
               <strong>{c.user}</strong> {c.text}
             </p>
-            <span className="coment-likes">{c.likes} ♥</span>
+            <LikeButton likes={c.likes} user={c.user} />
           </div>
         ))}
       </div>

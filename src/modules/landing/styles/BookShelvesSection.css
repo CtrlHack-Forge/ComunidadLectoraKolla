@@ -2,7 +2,7 @@
 .book-shelves-section {
   overflow-x: clip;
   content-visibility: auto;
-  contain-intrinsic-size: auto 700px;
+  contain-intrinsic-size: auto 900px;
   padding: 5rem 1rem;
   background: linear-gradient(
     transparent,
@@ -34,18 +34,71 @@
   border-radius: 0 0 4px 4px;
 }
 
-.shelf-board .shelf-book {
-  width: 80px;
-  height: 120px;
-  border-radius: 6px 6px 0 0;
-  transition: transform 0.25s ease-out;
-  transform-origin: bottom;
+.shelf-book {
+  --bw: 78px;
+  --bh: 116px;
+  --bd: 18px;
+  --cover-radius: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 700px;
+  transition: opacity 0.4s;
+}
+
+/* De lado en la repisa; al señalarlo sale y muestra la tapa. */
+.shelf-book .book3d {
+  transform: rotateY(38deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shelf-book .landing-cover {
+  box-shadow: none;
+}
+
+.shelf-book:focus-visible {
+  outline: 2px solid var(--kolla-primary);
+  outline-offset: 4px;
+}
+
+.shelf-book:focus-visible .book3d {
+  transform: translateZ(70px) rotateY(-8deg);
 }
 
 @media (hover: hover) {
-  .shelf-board .shelf-book:hover {
-    transform: scale(1.06);
+  .shelf-book:hover .book3d {
+    transform: translateZ(70px) rotateY(-8deg);
   }
+}
+
+/* El libro elegido dejó su hueco. */
+.shelf-book[aria-pressed="true"] {
+  opacity: 0.25;
+}
+
+.shelf-chosen {
+  --bw: 170px;
+  --bh: 252px;
+  --bd: 32px;
+  --open-scale: 0.85;
+  margin-top: 2.5rem;
+}
+
+.shelf-chosen .book-stage {
+  gap: 1.25rem;
+}
+
+.shelf-hint {
+  margin-top: 0.875rem;
+  color: var(--kolla-text-secondary);
+  font-size: 0.875rem;
+}
+
+.shelf-hint strong {
+  display: block;
+  color: var(--kolla-text);
+  font-size: 1rem;
 }
 
 .shelf-text {
@@ -82,8 +135,9 @@
     border-radius: 0;
   }
 
-  .shelf-board .shelf-book {
-    width: 68px;
-    height: 102px;
+  .shelf-book {
+    --bw: 62px;
+    --bh: 94px;
+    --bd: 14px;
   }
 }
