@@ -8,7 +8,7 @@ import '@/modules/landing/styles/HeroSection.css'; // Import custom styles
 import libro from '../assets/libro-de-educacion.png';
 import chat from '../assets/globos-de-texto.png';
 import grupo from '../assets/grupo.png';
-import InteractiveBook from './InteractiveBook';
+import KollaBook from './KollaBook';
 
 const perks = [
   { icon: libro, label: 'Lee' },
@@ -45,31 +45,7 @@ const HeroSection: React.FC = () => {
           </div>
         </div>
         <div className="hero-scene fade-in-up delay-2">
-          <InteractiveBook
-            className="hero-book"
-            title="Kolla"
-            spine="#7D3F38"
-            cover={
-              <div className="hero-cover">
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  <path d="M36 4H64V22H78V36H96V64H78V78H64V96H36V78H22V64H4V36H22V22H36Z" fill="currentColor" />
-                  <circle cx="50" cy="50" r="20" fill="#8C463E" />
-                  <circle cx="50" cy="50" r="11" fill="currentColor" />
-                </svg>
-                <strong>KOLLA</strong>
-                <span>Tu próxima historia</span>
-              </div>
-            }
-            page={
-              <>
-                <strong className="hero-page-title">Aquí empieza tu historia.</strong>
-                <span className="hero-page-line" />
-                <span className="hero-page-line" />
-                <span className="hero-page-line" />
-                <span className="hero-page-line" />
-              </>
-            }
-          />
+          <KollaBook />
           {perks.map(({ icon, label }, i) => (
             <div key={label} className={`hero-perk hero-perk-${i + 1}`}>
               <Image src={icon} alt="" width={32} height={32} />

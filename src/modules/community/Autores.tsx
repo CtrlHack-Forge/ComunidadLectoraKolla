@@ -1,78 +1,84 @@
 import React from 'react';
+import InfoPage, { InfoCta } from '@/components/info/InfoPage';
+import InteractiveBook from '@/modules/landing/components/InteractiveBook';
+import RevealSection from '@/modules/landing/components/RevealSection';
+import styles from './styles/Autores.module.css';
 
-interface Author {
-  name: string;
-  bio: string;
-  image: string;
-  works: string[];
-}
+const authors = [
+  {
+    name: 'Jaime Saenz',
+    origin: 'La Paz, 1921',
+    bio: 'Poeta y narrador. La noche, la muerte y la ciudad de La Paz recorren toda su obra.',
+    works: ['Felipe Delgado', 'La noche', 'El frío'],
+    color: '#1F2A33',
+  },
+  {
+    name: 'Adolfo Cáceres Romero',
+    origin: 'Oruro, 1937',
+    bio: 'Novelista, cuentista e investigador de la literatura boliviana.',
+    works: ['La mansión de los elegidos', 'La saga del esclavo', 'Octubre negro'],
+    color: '#7D3F38',
+  },
+  {
+    name: 'Óscar Cerruto',
+    origin: 'La Paz, 1912',
+    bio: 'Poeta y narrador. Su primera novela retrata los años de la Guerra del Chaco.',
+    works: ['Aluvión de fuego', 'Cerco de penumbras', 'Patria de sal cautiva'],
+    color: '#5E3440',
+  },
+  {
+    name: 'Gaby Vallejo',
+    origin: 'Cochabamba, 1941',
+    bio: 'Novelista y maestra, referente de la literatura infantil y juvenil del país.',
+    works: ['Hijo de opa', 'Los vulnerables'],
+    color: '#264653',
+  },
+];
 
-const Autores: React.FC = () => {
-  const authors: Author[] = [
-    {
-      name: 'Jaime Saenz',
-      bio: 'Poeta y escritor boliviano, conocido por su obra surrealista y su exploración de temas existenciales.',
-      image: '/minilogo.png', // Placeholder image
-      works: ['El frío', 'La noche', 'Felipe Delgado']
-    },
-    {
-      name: 'Adolfo Cáceres Romero',
-      bio: 'Novelista y ensayista, autor de obras que retratan la sociedad boliviana y sus conflictos.',
-      image: '/minilogo.png', // Placeholder image
-      works: ['No una sino muchas muertes', 'Los dueños de la tierra']
-    },
-    {
-      name: 'Óscar Cerruto',
-      bio: 'Poeta y narrador, reconocido por su estilo innovador y su compromiso social.',
-      image: '/minilogo.png', // Placeholder image
-      works: ['Aluvión de fuego', 'Patria de sal']
-    },
-    {
-      name: 'Gaby Vallejo',
-      bio: 'Escritora contemporánea, autora de novelas que exploran la identidad y la memoria.',
-      image: '/minilogo.png', // Placeholder image
-      works: ['El tungsteno', 'La ciudad de los gatos']
-    }
-  ];
-
-  return (
-    <div className="min-h-[calc(100dvh-var(--header-height))] bg-gradient-to-br from-background via-background to-muted/20 text-foreground py-12 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-extrabold text-primary mb-4 tracking-tight">Autores Nacionales</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Conoce a los autores bolivianos destacados en la Comunidad Lectora. Explora sus obras y contribuciones a la literatura nacional.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
-          {authors.map((author, index) => (
-            <div key={index} className="bg-card border border-border rounded-2xl shadow-xl p-8 hover:shadow-2xl hover:scale-105 transition-all duration-300 ease-in-out w-full max-w-sm">
-              <div className="flex flex-col items-center text-center">
-                <img
-                  src={author.image}
-                  alt={author.name}
-                  className="w-28 h-28 rounded-full mx-auto mb-6 object-cover border-4 border-primary/20 shadow-md"
-                />
-                <h2 className="text-2xl font-bold text-card-foreground mb-3">{author.name}</h2>
-                <p className="text-muted-foreground mb-6 leading-relaxed text-sm">{author.bio}</p>
-                <div className="w-full">
-                  <h3 className="text-lg font-semibold mb-3 text-card-foreground">Obras destacadas:</h3>
-                  <ul className="space-y-1 text-sm text-muted-foreground">
-                    {author.works.map((work, workIndex) => (
-                      <li key={workIndex} className="flex items-center">
-                        <span className="w-2 h-2 bg-primary rounded-full mr-3 flex-shrink-0"></span>
-                        {work}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+const Autores: React.FC = () => (
+  <InfoPage
+    title="Autores"
+    highlight="nacionales"
+    lead="Cuatro voces de la literatura boliviana para empezar a leer. Abre cada libro y descubre sus obras."
+  >
+    <RevealSection className={styles.authors}>
+      {authors.map(({ name, origin, bio, works, color }, i) => (
+        <article
+          key={name}
+          className={`reveal-item scene-3d ${styles.author}`}
+          style={{ '--i': i } as React.CSSProperties}
+        >
+          <InteractiveBook
+            className={styles.book}
+            title={name}
+            spine={color}
+            cover={
+              <div className={styles.cover}>
+                <strong>{name}</strong>
+                <span>{origin}</span>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
+            }
+            page={
+              <ul className={styles.works}>
+                {works.map((work) => <li key={work}>{work}</li>)}
+              </ul>
+            }
+          />
+          <h2>{name}</h2>
+          <p className={styles.origin}>{origin}</p>
+          <p>{bio}</p>
+          <p className={styles.worksText}>
+            <strong>Obras:</strong> {works.join(', ')}.
+          </p>
+        </article>
+      ))}
+    </RevealSection>
+    <InfoCta
+      title="Y las voces que vienen"
+      text="En Kolla también se publican historias nuevas de autores bolivianos."
+      links={[{ label: 'Leer historias', href: '/biblioteca' }]}
+    />
+  </InfoPage>
+);
 
 export default Autores;

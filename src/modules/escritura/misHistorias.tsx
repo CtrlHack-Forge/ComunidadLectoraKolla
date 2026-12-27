@@ -127,14 +127,16 @@ export default function MisHistorias() {
 
     (async () => {
       const s = await supabase.auth.getSession();
-      if (mounted) setAuthReady(!!s?.data?.session);
+      if (!mounted) return;
+      if (s?.data?.session) setAuthReady(true);
+      else router.replace('/login?redirect=/escritura/mis-historias');
     })();
 
     return () => {
       mounted = false;
       try { listener?.subscription?.unsubscribe?.(); } catch {}
     };
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     let mounted = true;
