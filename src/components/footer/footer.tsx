@@ -9,7 +9,6 @@ const Footer: React.FC = () => {
     { title: 'Privacidad', href: '/privacidad' },
     { title: 'Ayuda', href: '/ayuda' },
     /*{ title: 'Publicidad', href: '/advertising' },*/
-    { title: 'Desarrolladores', href: '/desarrolladores' },
   ];
 
   return (

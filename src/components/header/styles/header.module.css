@@ -254,25 +254,14 @@
 .navList {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 0.75rem;
 }
 
 .searchContainer {
-  flex: 1;
-  max-width: 28rem;
-  margin: 0 1rem;
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .searchContainer {
-    display: flex;
-  }
-}
-
-.searchWrapper {
   position: relative;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
+  max-width: 20rem;
 }
 
 .searchIcon {
@@ -333,28 +322,87 @@
   }
 }
 
-/* En pantallas chicas estas opciones están dentro del menú. */
-.mobileAuthButtons {
-  display: none;
+/* Todo lo que va entre el logo y el botón de menú; cambia según haya sesión o no. */
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .mobileAuthButtons {
-    display: flex;
+:global([data-session-hint]) .pending {
+  visibility: hidden;
+}
+
+.navLink {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--header-text);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navLink:hover,
+.navLink[aria-current] {
+  color: var(--kolla-primary);
+}
+
+.navLink[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5rem;
+}
+
+.navLink:focus-visible {
+  outline: 2px solid var(--kolla-primary);
+  outline-offset: 2px;
+}
+
+.visitorActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.buttonPrimary {
+  background: #A85F55;
+  color: #FFFFFF;
+}
+
+.buttonPrimary:hover {
+  background: #934F47;
+}
+
+/* En celular "Iniciar sesión" y el tema están dentro del menú. */
+.onlyDesktop,
+.loginButton {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .loginButton {
+    display: inline-flex;
   }
 }
 
-.mobileSearchContainer {
-  flex: 1;
-  min-width: 0;
-  max-width: 20rem;
+@media (min-width: 1024px) {
+  .onlyDesktop {
+    display: block;
+  }
 }
 
-.mobileSearchWrapper {
-  position: relative;
-  width: 100%;
+/* Sin buscador hay lugar para el logo completo también en celular. */
+.logoContainer[data-visitor] .logoCompleto {
+  display: block;
+}
+
+.logoContainer[data-visitor] .minilogo {
+  display: none;
 }
 
 .menuTrigger {

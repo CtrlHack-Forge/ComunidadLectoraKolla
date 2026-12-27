@@ -6,12 +6,7 @@ import { ChevronDown } from 'lucide-react';
 import { createOptions } from '../data';
 import styles from './styles/CreateMenu.module.css';
 
-type Props = {
-  isAuthenticated: boolean;
-  getHref: (href: string) => string;
-};
-
-const CreateMenu: React.FC<Props> = ({ isAuthenticated, getHref }) => {
+const CreateMenu: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -30,7 +25,7 @@ const CreateMenu: React.FC<Props> = ({ isAuthenticated, getHref }) => {
         <div className={styles.dropdownContainer}>
           <div className={styles.dropdownHeader}>
             <h3 className={styles.dropdownTitle}>
-              {isAuthenticated ? 'Opciones de creación' : 'Inicia sesión para crear'}
+              Opciones de creación
             </h3>
           </div>
 
@@ -38,9 +33,8 @@ const CreateMenu: React.FC<Props> = ({ isAuthenticated, getHref }) => {
             {createOptions.map((item) => (
               <Link
                 key={item.title}
-                href={getHref(item.href)}
+                href={item.href}
                 className={styles.dropdownLink}
-                // No hace falta onClick especial; Link ya te manda al login con redirect si no hay sesión
               >
                 {item.title}
               </Link>

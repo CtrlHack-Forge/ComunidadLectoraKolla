@@ -3,6 +3,14 @@ export interface MenuItem {
   href: string;
 }
 
+// Lo que ve quien aún no inició sesión: solo páginas que se abren sin cuenta.
+export const visitorLinks: MenuItem[] = [
+  { title: 'Historias', href: '/biblioteca' },
+  { title: 'Autores', href: '/community/autores' },
+  { title: 'Acerca de', href: '/acerca-de' },
+  { title: 'Ayuda', href: '/ayuda' },
+];
+
 export const genres: MenuItem[] = [
   { title: 'Romance', href: '/biblioteca?genre=romance' },
   { title: 'Fantasía', href: '/biblioteca?genre=fantasia' },

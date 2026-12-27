@@ -1,132 +1,182 @@
-:root {
-  --coment-bg: var(--kolla-surface);
-  --coment-text: var(--kolla-text);
+.coment-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 4rem 1rem 5rem;
 }
 
+/* Un libro de la galería y la gente comentándolo. */
+.coment-scene {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 0;
+}
 
+.coment-book {
+  --bw: 210px;
+  --bh: 315px;
+  --bd: 36px;
+  --cover-radius: 0;
+  --open-scale: 0.85;
+}
+
+.coment-book .landing-cover {
+  box-shadow: none;
+}
+
+.coment-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 250px;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--kolla-border);
+  border-radius: 12px;
+  background: var(--kolla-surface-raised);
+  color: var(--kolla-text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: var(--kolla-shadow-raised);
+  translate: calc(var(--px, 0) * var(--depth)) calc(var(--py, 0) * var(--depth));
+}
+
+.coment-card p {
+  flex: 1;
+  min-width: 0;
+}
+
+.coment-card strong {
+  display: block;
+}
+
+.coment-card-1 {
+  --depth: -26px;
+  top: 38%;
+  left: 0;
+}
+
+.coment-card-2 {
+  --depth: 18px;
+  right: 0;
+  bottom: 7rem;
+}
+
+/* Con el libro abierto, los comentarios dejan ver la página. */
+.coment-scene:has([data-open]) .coment-card {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.coment-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--kolla-primary);
+  color: var(--kolla-on-primary);
+  font-weight: 600;
+}
+
+.coment-likes {
+  position: relative;
+  flex: none;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--kolla-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.coment-heart {
+  display: inline-block;
+  transition: transform 0.2s ease-out;
+}
+
+.coment-likes:hover .coment-heart,
+.coment-likes[aria-pressed="true"] .coment-heart {
+  transform: scale(1.3);
+}
+
+.coment-likes:focus-visible {
+  outline: 2px solid var(--kolla-primary);
+  outline-offset: 2px;
+}
+
+.coment-burst {
+  position: absolute;
+  top: 0.375rem;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coment-burst {
+    animation: heartBurst 0.9s ease-out calc(var(--n) * 40ms);
+  }
+}
+
+@keyframes heartBurst {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc((var(--n) - 2.5) * 16px), -56px) scale(1.2);
+  }
+}
+
+.coment-text .landing-lead {
+  margin-inline: 0;
+}
+
+@media (max-width: 768px) {
   .coment-section {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 500px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4rem 1rem;
-    max-width: 100%;
-    margin: 0 auto;
-    background: var(--coment-bg);
-    color: var(--coment-text);
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem 1rem 4rem;
+    text-align: center;
   }
 
-  @media (max-width: 768px) {
-    .coment-section {
-      flex-direction: column;
-      padding: 2rem 0.75rem;
-      text-align: center;
-    }
-  }
-  
-  .image-area {
-    position: relative;
-    width: 45%;
+  .coment-text {
+    order: -1;
   }
 
-  @media (max-width: 768px) {
-    .image-area {
-      width: 100%;
-      margin-bottom: 2rem;
-    }
-  }
-  
-  /* Ilustración */
-  .illustration {
-    width: 100%;
-    display: block;
-  }
-  
-  /* Comentarios flotantes */
-  .comment {
-    position: absolute;
-    background: white;
-    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
-    border-radius: 15px;
-    padding: 1rem 1.5rem;
-    width: 220px;
-    font-size: 0.85rem;
-    color: #121212;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  
-  /* Avatar en comentario */
-  .avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-  
-  /* Likes */
-  .likes {
-    margin-left: auto;
-    color: var(--kolla-text-secondary);
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-  }
-  
-  /* Posiciones específicas de los comentarios */
-  .comment-1 {
-    top: 20%;
-    left: 10%;
-  }
-  
-  .comment-2 {
-    bottom: 20%;
-    right: 15%;
-  }
-  
-  /* Área de texto */
-  .text-area {
-    width: 50%;
+  .coment-text .landing-lead {
+    margin-inline: auto;
   }
 
-  @media (max-width: 768px) {
-    .text-area {
-      width: 100%;
-    }
+  .coment-book {
+    --open-scale: 0.72;
   }
 
-  .text-area h1 {
-    font-weight: 900;
-    font-size: 2rem;
-    line-height: 1.2;
-    margin-bottom: 1rem;
+  .coment-scene .book-stage {
+    gap: 4rem;
   }
 
-  @media (min-width: 480px) {
-    .text-area h1 {
-      font-size: 2.25rem;
-    }
+  .coment-card {
+    width: 280px;
   }
 
-  @media (min-width: 768px) {
-    .text-area h1 {
-      font-size: 2.5rem;
-    }
+  .coment-card-1 {
+    top: 125px;
   }
 
-  .text-area p {
-    font-weight: 400;
-    font-size: 1rem;
-    line-height: 1.5;
-    max-width: 500px;
+  .coment-card-2 {
+    top: 290px;
+    bottom: auto;
   }
-
-  @media (min-width: 480px) {
-    .text-area p {
-      font-size: 1.125rem;
-    }
-  }
-  
+}
