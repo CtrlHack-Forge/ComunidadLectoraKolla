@@ -1,0 +1,238 @@
+/* Libro con volumen, hecho solo con CSS. Medidas: --bw ancho, --bh alto, --bd grosor. */
+.book3d,
+.book3d-cover,
+.book-scroll,
+.book-enter,
+.book-float,
+.book-turn {
+  transform-style: preserve-3d;
+}
+
+.book3d {
+  position: relative;
+  width: var(--bw);
+  height: var(--bh);
+}
+
+.book3d > * {
+  position: absolute;
+}
+
+.book3d-back {
+  inset: 0;
+  background: var(--spine);
+  border-radius: 4px 2px 2px 4px;
+  transform: translateZ(calc(var(--bd) / -2)) rotateY(180deg);
+}
+
+.book3d-spine {
+  top: 0;
+  left: calc(var(--bd) / -2);
+  display: grid;
+  place-items: center;
+  width: var(--bd);
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.14) 45%, rgb(0 0 0 / 0.2)), var(--spine);
+  color: #F8F3EE;
+  transform: rotateY(-90deg);
+}
+
+.book3d-spine span {
+  max-height: 88%;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: calc(var(--bd) * 0.42);
+  font-weight: 600;
+}
+
+/* Cantos: las hojas vistas de lado. */
+.book3d-edge {
+  background: repeating-linear-gradient(var(--leaf, 90deg), #F4EADF 0 1px, #D9CBBC 1px 3px);
+}
+
+.book3d-edge-right {
+  top: 3px;
+  right: calc(var(--bd) / -2 + 8px);
+  width: calc(var(--bd) - 8px);
+  height: calc(100% - 8px);
+  transform: rotateY(90deg);
+}
+
+.book3d-edge-top,
+.book3d-edge-bottom {
+  --leaf: 0deg;
+  left: 4px;
+  width: calc(100% - 8px);
+  height: calc(var(--bd) - 8px);
+}
+
+.book3d-edge-top {
+  top: calc(var(--bd) / -2 + 7px);
+  transform: rotateX(90deg);
+}
+
+.book3d-edge-bottom {
+  bottom: calc(var(--bd) / -2 + 7px);
+  transform: rotateX(-90deg);
+}
+
+.book3d-page {
+  inset: 3px 4px 3px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 1rem 1rem 1.5rem;
+  background: linear-gradient(90deg, rgb(80 50 40 / 0.35), transparent 14%), #FBF6EF;
+  color: #29282A;
+  text-align: left;
+  transform: translateZ(calc(var(--bd) / 2 - 2px));
+}
+
+.book3d-cover {
+  inset: 0;
+  transform: translateZ(calc(var(--bd) / 2)) rotateY(0deg);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.book3d-front,
+.book3d-inside {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px 6px 6px 2px;
+  backface-visibility: hidden;
+}
+
+.book3d-front {
+  background: var(--spine);
+  transform: translateZ(0.5px);
+}
+
+/* Bisagra y brillo de la tapa. */
+.book3d-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(80 50 40 / 0.22);
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.25),
+    rgb(255 255 255 / 0.18) 3%,
+    rgb(0 0 0 / 0.14) 6%,
+    transparent 9%,
+    transparent 60%,
+    rgb(255 255 255 / 0.12)
+  );
+}
+
+.book3d-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book3d-inside {
+  border-radius: 6px 2px 2px 6px;
+  background:
+    linear-gradient(270deg, rgb(80 50 40 / 0.35), transparent 14%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23D3AE9F' fill-rule='evenodd' d='M36 4H64V22H78V36H96V64H78V78H64V96H36V78H22V64H4V36H22V22H36ZM50 30a20 20 0 1 0 0 40a20 20 0 1 0 0-40ZM50 39a11 11 0 1 1 0 22a11 11 0 1 1 0-22Z'/%3E%3C/svg%3E")
+      center / 34% no-repeat,
+    #EFE3D6;
+  transform: rotateY(180deg);
+}
+
+/* Escenario: donde el libro se agarra, gira y se abre. */
+.book-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.book-grab {
+  perspective: 1100px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.book-grab:active {
+  cursor: grabbing;
+}
+
+.book-grab img {
+  pointer-events: none;
+}
+
+.book-float {
+  transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+/* Abierto ocupa el doble: se corre para quedar centrado. */
+.book-stage[data-open] .book-float {
+  transform: translateX(calc(var(--bw) * 0.4)) scale(var(--open-scale, 0.9));
+}
+
+.book-stage[data-open] .book3d-cover {
+  transform: translateZ(calc(var(--bd) / 2)) rotateY(-158deg);
+}
+
+.book-toggle {
+  position: relative;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--kolla-border);
+  border-radius: 999px;
+  background: var(--kolla-surface-raised);
+  color: var(--kolla-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.book-toggle:hover {
+  border-color: var(--kolla-primary);
+  color: var(--kolla-primary);
+}
+
+.book-toggle:focus-visible {
+  outline: 2px solid var(--kolla-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-enter {
+    animation: bookEnter 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* El libro acompaña al scroll: llega girado y se acomoda al pasar por la pantalla. */
+  @supports (animation-timeline: view()) {
+    .book-stage--scroll .book-scroll {
+      animation: bookScroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes bookEnter {
+  from {
+    transform: translateY(40px) rotateY(-200deg) scale(0.6);
+  }
+}
+
+@keyframes bookScroll {
+  from {
+    transform: rotateY(-110deg) rotateZ(-8deg);
+  }
+  to {
+    transform: none;
+  }
+}

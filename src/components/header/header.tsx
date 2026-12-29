@@ -3,9 +3,8 @@
 import React, { useState } from 'react';
 import KollaLogo from '@/components/brand/KollaLogo';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { NavigationMenu, NavigationMenuList } from '../ui/navigation-menu';
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -13,173 +12,232 @@ import {
   DropdownMenuProvider,
   useDropdownMenu,
 } from '../ui/dropdown-menu';
-import { Menu, Search, LogOut, User, ChevronDown } from 'lucide-react';
+import { Check, Menu, LogOut, User, ChevronDown } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-//import GenreMenu from './components/GenreMenu';
 import CommunityMenu from './components/CommunityMenu';
 import CreateMenu from './components/CreateMenu';
-import { genres, community, createOptions } from './data';
+import HeaderSearch from './components/HeaderSearch';
+import ThemeMenu, { themeOptions } from './components/ThemeMenu';
+import { genres, community, createOptions, visitorLinks } from './data';
 import styles from './styles/header.module.css';
 
-// 👇 Asegúrate de tener este hook en tu AuthContext de Firebase
 import { useAuth } from '@/context/AuthContext';
+import { useTheme } from '@/lib/theme-provider';
+
+type AuthUser = NonNullable<ReturnType<typeof useAuth>['user']>;
 
 interface MenuItem {
   title: string;
   href: string;
 }
 
-const Header: React.FC = () => {
-  const { user, logout } = useAuth(); // <- estado de Firebase
+type MobileMenuProps = {
+  isAuthenticated: boolean;
+  onLogout: () => void;
+};
 
-  // Si no hay sesión, manda a /login?redirect=<destino>
-  const getHref = (href: string) =>
-    user ? href : `/login?redirect=${encodeURIComponent(href)}`;
+// Vive fuera de Header para que abrir una sección no vuelva a montar el menú.
+const MobileMenuContent: React.FC<MobileMenuProps> = ({ isAuthenticated, onLogout }) => {
+  const { isOpen, setIsOpen } = useDropdownMenu();
+  const [openSection, setOpenSection] = useState<string | null>(null);
+  const { preference, setPreference } = useTheme();
+
+  const links: MenuItem[] = isAuthenticated ? [{ title: 'Historias', href: '/biblioteca' }] : visitorLinks;
+
+  const sections: { title: string; items: MenuItem[] }[] = isAuthenticated
+    ? [
+        { title: 'Explora', items: genres },
+        { title: 'Comunidad', items: community },
+        { title: 'Escribir', items: createOptions },
+      ]
+    : [];
+
+  const accountLinks: MenuItem[] = isAuthenticated
+    ? [{ title: 'Perfil', href: '/perfil' }]
+    : [
+        { title: 'Iniciar sesión', href: '/login' },
+        { title: 'Regístrate', href: '/register' },
+      ];
+
+  return (
+    <DropdownMenuContent floating className={styles.dropdownContent} inert={!isOpen}>
+      {links.map((item) => (
+        <DropdownMenuItem key={item.title} asChild className={styles.dropdownItem}>
+          <Link href={item.href} onClick={() => setIsOpen(false)}>{item.title}</Link>
+        </DropdownMenuItem>
+      ))}
+      {sections.map(({ title, items }) => {
+        const expanded = openSection === title;
+        return (
+          <React.Fragment key={title}>
+            <DropdownMenuItem
+              onClick={() => setOpenSection(expanded ? null : title)}
+              aria-expanded={expanded}
+              className={styles.dropdownItem}
+            >
+              <span>{title}</span>
+              <ChevronDown className={`${styles.chevronIcon} ${expanded ? styles.chevronIconOpen : ''}`} />
+            </DropdownMenuItem>
+            {expanded && items.map((item) => (
+              <DropdownMenuItem key={item.title} asChild className={`${styles.dropdownItem} ${styles.dropdownItemIndented}`}>
+                <Link href={item.href} onClick={() => setIsOpen(false)}>{item.title}</Link>
+              </DropdownMenuItem>
+            ))}
+          </React.Fragment>
+        );
+      })}
+
+      <DropdownMenuItem
+        onClick={() => setOpenSection(openSection === 'Tema' ? null : 'Tema')}
+        aria-expanded={openSection === 'Tema'}
+        className={styles.dropdownItem}
+      >
+        <span>Tema</span>
+        <ChevronDown className={`${styles.chevronIcon} ${openSection === 'Tema' ? styles.chevronIconOpen : ''}`} />
+      </DropdownMenuItem>
+      {openSection === 'Tema' && themeOptions.map(({ value, title }) => (
+        <DropdownMenuItem
+          key={value}
+          onClick={() => setPreference(value)}
+          aria-pressed={preference === value}
+          className={`${styles.dropdownItem} ${styles.dropdownItemIndented}`}
+        >
+          <span>{title}</span>
+          {preference === value && <Check className={styles.chevronIcon} />}
+        </DropdownMenuItem>
+      ))}
+
+      <li className={styles.dropdownDivider} aria-hidden="true" />
+      {accountLinks.map((item) => (
+        <DropdownMenuItem key={item.title} asChild className={styles.dropdownItem}>
+          <Link href={item.href} onClick={() => setIsOpen(false)}>{item.title}</Link>
+        </DropdownMenuItem>
+      ))}
+      {isAuthenticated && (
+        <DropdownMenuItem onClick={onLogout} className={styles.dropdownItem}>Cerrar sesión</DropdownMenuItem>
+      )}
+    </DropdownMenuContent>
+  );
+};
+
+const ProfileMenuContent: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
+  const { isOpen, setIsOpen } = useDropdownMenu();
+  return (
+    <DropdownMenuContent floating className={styles.profileContent} inert={!isOpen}>
+      <DropdownMenuItem asChild className={styles.profileItem}>
+        <Link href="/perfil" onClick={() => setIsOpen(false)}>
+          <User className="h-4 w-4" />
+          <span>Perfil</span>
+        </Link>
+      </DropdownMenuItem>
+      <DropdownMenuItem onClick={onLogout} className={styles.profileItem}>
+        <LogOut className="h-4 w-4" />
+        <span>Cerrar sesión</span>
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  );
+};
+
+const NavLink: React.FC<MenuItem> = ({ title, href }) => {
+  const pathname = usePathname();
+  return (
+    <li>
+      <Link href={href} className={styles.navLink} aria-current={pathname === href ? 'page' : undefined}>
+        {title}
+      </Link>
+    </li>
+  );
+};
+
+/** Encabezado para visitantes: conocer Kolla, mirar historias y entrar. */
+const VisitorHeader: React.FC<{ pending: boolean }> = ({ pending }) => (
+  // Mientras se confirma la sesión, no se muestra a quien parece tenerla (ver theme-script.ts).
+  <div className={`${styles.content} ${pending ? styles.pending : ''}`}>
+    <nav className={styles.desktopNav} aria-label="Principal">
+      <ul className={styles.navList}>
+        {visitorLinks.map((link) => <NavLink key={link.href} {...link} />)}
+      </ul>
+    </nav>
+
+    <div className={styles.visitorActions}>
+      <div className={styles.onlyDesktop}>
+        <ThemeMenu />
+      </div>
+      <Button variant="outline" asChild className={`${styles.button} ${styles.buttonText} ${styles.loginButton}`}>
+        <Link href="/login">Iniciar sesión</Link>
+      </Button>
+      <Button asChild className={`${styles.buttonPrimary} ${styles.buttonText}`}>
+        <Link href="/register">Regístrate</Link>
+      </Button>
+    </div>
+  </div>
+);
+
+/** Encabezado completo: buscar, comunidad, escribir y la cuenta. */
+const MemberHeader: React.FC<{ user: AuthUser; onLogout: () => void }> = ({ user, onLogout }) => {
+  const name = user.user_metadata?.full_name as string | undefined;
+  return (
+    <div className={styles.content}>
+      <HeaderSearch />
+
+      <nav className={styles.desktopNav} aria-label="Principal">
+        <ul className={styles.navList}>
+          <NavLink title="Historias" href="/biblioteca" />
+          <CommunityMenu />
+          <li><CreateMenu /></li>
+        </ul>
+      </nav>
+
+      <div className={styles.actionsContainer}>
+        <ThemeMenu />
+        <DropdownMenuProvider>
+          <DropdownMenuTrigger asChild className={styles.profileTrigger}>
+            <button type="button" aria-label="Abrir menú de perfil">
+              <Avatar className="h-8 w-8">
+                <AvatarImage src={(user.user_metadata?.avatar_url as string | undefined) || ''} alt={name || 'Usuario'} />
+                <AvatarFallback>{name?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
+              </Avatar>
+            </button>
+          </DropdownMenuTrigger>
+          <ProfileMenuContent onLogout={onLogout} />
+        </DropdownMenuProvider>
+      </div>
+    </div>
+  );
+};
+
+const Header: React.FC = () => {
+  const { user, loading, logout } = useAuth();
 
   const handleLogout = async () => {
     await logout();
     window.location.href = "/"; // Redirect to home after logout
   };
 
-  const [isExploraOpen, setIsExploraOpen] = useState(false);
-  const [isComunidadOpen, setIsComunidadOpen] = useState(false);
-  const [isEscribirOpen, setIsEscribirOpen] = useState(false);
-
-  const MobileMenuContent = () => {
-    const { setIsOpen } = useDropdownMenu();
-
-    return (
-      <DropdownMenuContent floating className={styles.dropdownContent}>
-        <DropdownMenuItem onClick={() => setIsExploraOpen(!isExploraOpen)} className={styles.dropdownItem}>
-          <span>Explora</span>
-          <ChevronDown className={`${styles.chevronIcon} ${isExploraOpen ? styles.chevronIconOpen : ''}`} />
-        </DropdownMenuItem>
-        {isExploraOpen && genres.map((item: MenuItem) => (
-          <DropdownMenuItem key={item.title} asChild>
-            <Link href={item.href} className={`${styles.dropdownItem} ${styles.dropdownItemIndented}`} onClick={() => setIsOpen(false)}>
-              {item.title}
-            </Link>
-          </DropdownMenuItem>
-        ))}
-
-        <DropdownMenuItem onClick={() => setIsComunidadOpen(!isComunidadOpen)} className={styles.dropdownItem}>
-          <span>Comunidad</span>
-          <ChevronDown className={`${styles.chevronIcon} ${isComunidadOpen ? styles.chevronIconOpen : ''}`} />
-        </DropdownMenuItem>
-        {isComunidadOpen && community.map((item: MenuItem) => (
-          <DropdownMenuItem key={item.title} asChild>
-            <Link href={item.href} className={`${styles.dropdownItem} ${styles.dropdownItemIndented}`} onClick={() => setIsOpen(false)}>
-              {item.title}
-            </Link>
-          </DropdownMenuItem>
-        ))}
-
-        <DropdownMenuItem onClick={() => setIsEscribirOpen(!isEscribirOpen)} className={styles.dropdownItem}>
-          <span>Escribir</span>
-          <ChevronDown className={`${styles.chevronIcon} ${isEscribirOpen ? styles.chevronIconOpen : ''}`} />
-        </DropdownMenuItem>
-        {isEscribirOpen && createOptions.map((item: MenuItem) => (
-          <DropdownMenuItem key={item.title} asChild>
-            <Link href={getHref(item.href)} className={`${styles.dropdownItem} ${styles.dropdownItemIndented}`} onClick={() => setIsOpen(false)}>
-              {item.title}
-            </Link>
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    );
-  };
-
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        {/* Logo - Left */}
-        <div className={styles.logoContainer}>
+        <div className={styles.logoContainer} data-visitor={!user || undefined}>
           <Link href="/">
             <span className={styles.logoCompleto}><KollaLogo variant="horizontal" height={32} /></span>
             <span className={styles.minilogo}><KollaLogo variant="isotipo" height={32} /></span>
           </Link>
         </div>
 
-        {/* Search - Only Mobile */}
-        <div className={styles.mobileSearchContainer}>
-          <div className={styles.mobileSearchWrapper}>
-            <Search className={styles.searchIcon} />
-            <Input type="search" placeholder="Buscar..." className={styles.searchInput} />
-          </div>
-        </div>
+        {user ? <MemberHeader user={user} onLogout={handleLogout} /> : <VisitorHeader pending={loading} />}
 
-        {/* Desktop Navigation */}
-        <nav className={styles.desktopNav}>
-          <NavigationMenu>
-            <NavigationMenuList className={styles.navList}>
-              {/*<GenreMenu />*/}
-              <CommunityMenu />
-            </NavigationMenuList>
-          </NavigationMenu>
-        </nav>
-
-        {/* Right Actions - Desktop */}
-        <div className={styles.actionsContainer}>
-          {/* 👇 Pasamos si está autenticado y la función getHref */}
-          <CreateMenu isAuthenticated={!!user} getHref={getHref} />
-
-          {user ? (
-            <DropdownMenuProvider>
-              <DropdownMenuTrigger asChild>
-                <button className="relative h-8 w-8 rounded-full border-none bg-transparent hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300">
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src={(user.user_metadata?.avatar_url as string | undefined) || ''} alt={(user.user_metadata?.full_name as string | undefined) || 'Usuario'} />
-                    <AvatarFallback>{(user.user_metadata?.full_name as string | undefined)?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
-                  </Avatar>
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent floating className="w-56">
-                <DropdownMenuItem asChild>
-                  <Link href="/perfil" className="flex items-center">
-                    <User className="mr-2 h-4 w-4" />
-                    <span>Perfil</span>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleLogout} className="flex items-center">
-                  <LogOut className="mr-2 h-4 w-4" />
-                  <span>Cerrar sesión</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenuProvider>
-          ) : (
-            <>
-              <Button variant="outline" asChild className={`${styles.button} ${styles.buttonText}`}>
-                <Link href="/login">Iniciar sesión</Link>
-              </Button>
-              <Button variant="outline" asChild className={`${styles.button} ${styles.buttonText}`}>
-                <Link href="/register">Registrate</Link>
-              </Button>
-            </>
-          )}
-        </div>
-
-        {/* Mobile Menu Button */}
+        {/* Celular y tableta */}
         <div className={styles.mobileMenu}>
           <DropdownMenuProvider>
-            <DropdownMenuTrigger className={styles.menuTrigger}>
-              <Menu className={styles.menuIcon} />
+            <DropdownMenuTrigger asChild className={styles.menuTrigger}>
+              <button type="button" aria-label="Abrir menú">
+                <Menu className={styles.menuIcon} />
+              </button>
             </DropdownMenuTrigger>
 
-            <MobileMenuContent />
+            <MobileMenuContent isAuthenticated={!!user} onLogout={handleLogout} />
           </DropdownMenuProvider>
         </div>
-
-        {/* Login/Register Buttons for Mobile */}
-        {!user && (
-          <div className={styles.mobileAuthButtons}>
-            <Button variant="outline" asChild className={`${styles.button} ${styles.buttonText}`}>
-              <Link href="/login">Iniciar sesión</Link>
-            </Button>
-            <Button variant="outline" asChild className={`${styles.button} ${styles.buttonText}`}>
-              <Link href="/register">Registrate</Link>
-            </Button>
-          </div>
-        )}
       </div>
     </header>
   );

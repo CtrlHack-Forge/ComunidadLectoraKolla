@@ -1,55 +1,50 @@
 import React from 'react';
-import Header from '../../../components/header/header';
-import Footer from '../../../components/footer/footer';
-import KollaLogo from '@/components/brand/KollaLogo';
-import styles from '../styles/AcercaDe.module.css';
+import { BookOpen, PenLine, Users } from 'lucide-react';
+import InfoPage, { InfoCard, InfoCta, InfoSection } from '@/components/info/InfoPage';
+import styles from '@/components/info/InfoPage.module.css';
+import KollaBook from '../components/KollaBook';
 
-const AcercaDe: React.FC = () => {
-  return (
-    <>
-      <Header />
-      <div className={styles.acercaDeContainer}>
-        <div className={styles.heroSection}>
-          <div className={styles.logoSection}>
-            <KollaLogo variant="horizontal" height={96} tagline className={styles.logoCompleto} />
-          </div>
-          <div className={styles.heroText}>
-            <h1 className={styles.mainTitle}>Acerca de Comunidad Lectora Bolivia</h1>
-            <p className={styles.heroSubtitle}>
-              Conectando mentes a través de las palabras
-            </p>
-          </div>
-        </div>
+const offers = [
+  {
+    icon: <BookOpen />,
+    title: 'Leer',
+    text: 'Historias de autores bolivianos, para buscar por título, autor, género o etiqueta.',
+  },
+  {
+    icon: <PenLine />,
+    title: 'Escribir',
+    text: 'Un espacio para crear tus historias, ordenarlas en capítulos y publicarlas.',
+  },
+  {
+    icon: <Users />,
+    title: 'Conectar',
+    text: 'Un punto de encuentro entre lectores, escritores emergentes y amantes de la literatura.',
+  },
+];
 
-        <div className={styles.contentSection}>
-          <div className={styles.card}>
-            <h2>Nuestra Misión</h2>
-            <p>
-              Comunidad Lectora Bolivia es una plataforma dedicada a fomentar la lectura, la escritura y el intercambio cultural en Bolivia.
-              Nuestro objetivo es conectar a lectores apasionados, escritores emergentes y amantes de la literatura en un espacio inclusivo y colaborativo.
-            </p>
-          </div>
-
-          <div className={styles.card}>
-            <h2>Lo que Ofrecemos</h2>
-            <p>
-              En nuestra comunidad, puedes explorar una amplia variedad de libros, participar en discusiones literarias, compartir tus propias historias
-              y conectarte con personas que comparten tus intereses. Creemos en el poder de las palabras para transformar vidas y enriquecer nuestras culturas.
-            </p>
-          </div>
-
-          <div className={styles.card}>
-            <h2>Únete a la Comunidad</h2>
-            <p>
-              Únete a nosotros para descubrir nuevos mundos a través de la lectura, inspirarte con historias locales y globales, y contribuir al crecimiento
-              de una comunidad literaria vibrante en Bolivia.
-            </p>
-          </div>
-        </div>
+const AcercaDe: React.FC = () => (
+  <InfoPage
+    title="Conectamos mentes"
+    highlight="a través de las palabras"
+    lead="Kolla es la Comunidad Lectora Bolivia: una plataforma para fomentar la lectura, la escritura y el intercambio cultural en el país, en un espacio inclusivo y colaborativo."
+    aside={<KollaBook />}
+  >
+    <InfoSection title="Qué puedes hacer en Kolla">
+      <div className={styles.grid}>
+        {offers.map(({ icon, title, text }, i) => (
+          <InfoCard key={title} icon={icon} title={title} index={i}>{text}</InfoCard>
+        ))}
       </div>
-      <Footer />
-    </>
-  );
-};
+    </InfoSection>
+    <InfoCta
+      title="Únete a la comunidad"
+      text="Descubre nuevos mundos, inspírate con historias locales y ayuda a crecer a la literatura boliviana."
+      links={[
+        { label: 'Leer historias', href: '/biblioteca' },
+        { label: 'Resolver dudas', href: '/ayuda' },
+      ]}
+    />
+  </InfoPage>
+);
 
 export default AcercaDe;

@@ -22,7 +22,7 @@ export default function TopBar({
       <div className="top-bar-search">
         <Search className="size-5" />
         <input
-          defaultValue={query}
+          value={query}
           onChange={debouncedHandler}
           placeholder="Buscar por título o autor..."
           className="top-bar-input"

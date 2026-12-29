@@ -1,12 +1,10 @@
 import React from 'react';
-import Header from '../../../components/header/header';
 import Footer from '../../../components/footer/footer';
 import styles from '../styles/Privacidad.module.css';
 
 const Privacidad: React.FC = () => {
   return (
     <>
-      <Header />
       <div className={styles.privacidadContainer}>
         <div className={styles.heroSection}>
           <h1 className={styles.mainTitle}>Política de Privacidad</h1>

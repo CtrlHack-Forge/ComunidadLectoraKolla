@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { registerUser, signInWithGoogle } from "@/services/auth";
+import { PASSWORD_HINT, PASSWORD_MIN_LENGTH, getPasswordError } from "@/lib/passwordRules";
 import GoogleIcon from "./GoogleIcon";
 import styles from "../styles/RegisterForm.module.css";
 
@@ -47,7 +48,8 @@ export default function RegisterForm({
 
     if (!form.name.trim()) e.name = "El nombre es obligatorio.";
     if (!/\S+@\S+\.\S+/.test(form.email)) e.email = "Correo inválido.";
-    if (form.password.length < 6) e.password = "Mínimo 6 caracteres.";
+    const passwordError = getPasswordError(form.password);
+    if (passwordError) e.password = passwordError;
     if (form.confirm !== form.password)
       e.confirm = "Las contraseñas no coinciden.";
 
@@ -95,7 +97,7 @@ export default function RegisterForm({
       if (msg.includes("User already registered"))
         setErr("Ese correo ya está registrado.");
       else if (msg.includes("Password"))
-        setErr("La contraseña es muy débil (mínimo 6).");
+        setErr(`La contraseña no fue aceptada. ${PASSWORD_HINT}`);
       else setErr(msg);
     } finally {
       setLoading(false);
@@ -181,10 +183,13 @@ export default function RegisterForm({
               value={form.password}
               onChange={onChange}
               onBlur={onBlur}
-              placeholder="Mínimo 6 caracteres"
+              placeholder={`Mínimo ${PASSWORD_MIN_LENGTH} caracteres`}
+              aria-describedby="password-help"
             />
-            {touched.password && errors.password && (
-              <small className={styles.errMsg}>{errors.password}</small>
+            {touched.password && errors.password ? (
+              <small id="password-help" className={styles.errMsg}>{errors.password}</small>
+            ) : (
+              <small id="password-help" className={styles.hint}>{PASSWORD_HINT}</small>
             )}
           </div>
 

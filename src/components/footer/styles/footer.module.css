@@ -1,5 +1,5 @@
 .footer {
-  background: var(--kolla-primary-hover);
+  background: #934F47; /* igual en ambos temas: en oscuro, primary-hover es muy claro para texto blanco */
   border-top: 1px solid var(--kolla-primary);
   padding: 2rem 0;
 }
@@ -20,7 +20,7 @@
 }
 
 .footerLink {
-  color: var(--kolla-primary);
+  color: var(--kolla-on-primary);
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 500;
@@ -28,7 +28,8 @@
 }
 
 .footerLink:hover {
-  color: var(--kolla-primary-soft);
+  color: var(--kolla-on-primary);
+  text-decoration: underline;
 }
 
 .footerDivider {
@@ -38,7 +39,7 @@
 
 .footerCopyright {
   text-align: center;
-  color: var(--kolla-primary);
+  color: var(--kolla-on-primary);
   font-size: 0.875rem;
 }
 

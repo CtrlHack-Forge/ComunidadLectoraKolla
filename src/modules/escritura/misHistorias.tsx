@@ -127,14 +127,16 @@ export default function MisHistorias() {
 
     (async () => {
       const s = await supabase.auth.getSession();
-      if (mounted) setAuthReady(!!s?.data?.session);
+      if (!mounted) return;
+      if (s?.data?.session) setAuthReady(true);
+      else router.replace('/login?redirect=/escritura/mis-historias');
     })();
 
     return () => {
       mounted = false;
       try { listener?.subscription?.unsubscribe?.(); } catch {}
     };
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     let mounted = true;
@@ -313,7 +315,7 @@ export default function MisHistorias() {
             </div>
 
             <div className={styles.actions}>
-              <button className={`${styles.btn} ${styles.view}`} onClick={() => router.push(`/biblioteca/obra/${st.id}`)}>
+              <button className={`${styles.btn} ${styles.view}`} onClick={() => router.push(`/biblioteca/ver-info/${st.id}`)}>
                 <Eye size={18} /> Ver
               </button>
 

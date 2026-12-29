@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import supabase from "@/lib/supabaseClient";
 import "../styles/capitulos.css";
 import "../styles/editarCapitulo.css";
+import { AI_CORRECTOR_ENABLED } from "@/modules/escritura/config";
 
 // carga dinámica del corrector IA (evita SSR issues)
 const AITextCorrector = dynamic(
@@ -96,8 +97,8 @@ export default function EditarCapitulo({ storyId, chapterId }: { storyId: string
     loadStoryTitle();
   }, [loadChapter, loadStoryTitle]);
 
-  if (loading) return <div className="page">Cargando capítulo...</div>;
-  if (!chapter) return <div className="page">Capítulo no encontrado.</div>;
+  if (loading) return <div className="page page-editar">Cargando capítulo...</div>;
+  if (!chapter) return <div className="page page-editar">Capítulo no encontrado.</div>;
 
   // Guardar en BD
   async function handleSave(e?: React.FormEvent) {
@@ -140,7 +141,7 @@ export default function EditarCapitulo({ storyId, chapterId }: { storyId: string
   }
 
   return (
-    <main className={`page ${showAI ? "formWithAISide" : ""}`}>
+    <main className={`page page-editar ${showAI ? "formWithAISide" : ""}`}>
       <header className="hero">
         <div className="heroGlow" />
         <div className="heroInner">
@@ -171,6 +172,7 @@ export default function EditarCapitulo({ storyId, chapterId }: { storyId: string
                   />
                 </div>
 
+                {AI_CORRECTOR_ENABLED && (
                 <div className="iaButtonWrapper">
                   <button
                     type="button"
@@ -182,6 +184,7 @@ export default function EditarCapitulo({ storyId, chapterId }: { storyId: string
                     🤖 Kolla IA
                   </button>
                 </div>
+                )}
               </div>
 
               <div className="formGroup">
@@ -216,7 +219,7 @@ export default function EditarCapitulo({ storyId, chapterId }: { storyId: string
             </div>
 
             {/* AI Column (lado derecho) */}
-            {showAI && (
+            {AI_CORRECTOR_ENABLED && showAI && (
               <aside className="aiColumn" aria-label="Panel corrector IA">
                 <div className="aiHeader">
                   <h3 className="aiTitle">KOLLA IA — Corrección y comparación</h3>

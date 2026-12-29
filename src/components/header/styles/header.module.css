@@ -1,5 +1,5 @@
 .header {
-  --header-bg: color-mix(in srgb, var(--kolla-background) 95%, transparent);
+  --header-bg: var(--kolla-surface);
   --header-text: var(--kolla-text);
   --header-hover: var(--kolla-primary);
   --header-border: var(--kolla-border);
@@ -9,33 +9,35 @@
 }
 
 .header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
+  display: flex;
+  align-items: center;
+  height: var(--header-height);
   z-index: 50;
   background: var(--header-bg);
-  backdrop-filter: blur(16px);
-  padding: 0.5rem 0.75rem; /* Reduced padding for mobile */
+  border-bottom: 2px solid var(--kolla-primary);
+  box-shadow: 0 4px 14px rgba(41, 40, 42, 0.1);
+  padding: 0 0.75rem;
   width: 100%;
   box-sizing: border-box;
 }
 
 @media (min-width: 480px) {
   .header {
-    padding: 0.50rem 1rem;
+    padding: 0 1rem;
   }
 }
 
 @media (min-width: 768px) {
   .header {
-    padding: 0.50rem 1.5rem;
+    padding: 0 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .header {
-    padding: 0.50rem 2rem;
+    padding: 0 2rem;
   }
 }
 
@@ -198,12 +200,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   width: 100%;
   max-width: 80rem;
   margin: 0 auto;
 }
 
 .logoContainer {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -248,25 +252,16 @@
 }
 
 .navList {
-  gap: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .searchContainer {
-  flex: 1;
-  max-width: 28rem;
-  margin: 0 1rem;
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .searchContainer {
-    display: flex;
-  }
-}
-
-.searchWrapper {
   position: relative;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
+  max-width: 20rem;
 }
 
 .searchIcon {
@@ -327,27 +322,87 @@
   }
 }
 
-.mobileAuthButtons {
+/* Todo lo que va entre el logo y el botón de menú; cambia según haya sesión o no. */
+.content {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
-@media (min-width: 1024px) {
-  .mobileAuthButtons {
-    display: none;
+:global([data-session-hint]) .pending {
+  visibility: hidden;
+}
+
+.navLink {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--header-text);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navLink:hover,
+.navLink[aria-current] {
+  color: var(--kolla-primary);
+}
+
+.navLink[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5rem;
+}
+
+.navLink:focus-visible {
+  outline: 2px solid var(--kolla-primary);
+  outline-offset: 2px;
+}
+
+.visitorActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.buttonPrimary {
+  background: #A85F55;
+  color: #FFFFFF;
+}
+
+.buttonPrimary:hover {
+  background: #934F47;
+}
+
+/* En celular "Iniciar sesión" y el tema están dentro del menú. */
+.onlyDesktop,
+.loginButton {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .loginButton {
+    display: inline-flex;
   }
 }
 
-.mobileSearchContainer {
-  flex: 1;
-  max-width: 20rem;
-  margin-right: 1rem;
+@media (min-width: 1024px) {
+  .onlyDesktop {
+    display: block;
+  }
 }
 
-.mobileSearchWrapper {
-  position: relative;
-  width: 100%;
+/* Sin buscador hay lugar para el logo completo también en celular. */
+.logoContainer[data-visitor] .logoCompleto {
+  display: block;
+}
+
+.logoContainer[data-visitor] .minilogo {
+  display: none;
 }
 
 .menuTrigger {
@@ -367,23 +422,72 @@
 
 .dropdownContent {
   position: absolute;
-  left: 0;
+  right: 0;
   top: 100%;
-  margin-top: 0.25rem;
-  width: min(256px, 90vw);
+  margin: 0.5rem 0 0;
+  width: 256px;
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
   background: var(--header-bg-dropdown);
   border: 1px solid var(--header-border);
   box-shadow: 0 10px 30px rgba(41, 40, 42, 0.08);
-  border-radius: 0.375rem;
-  overflow: hidden;
 }
 
-@media (max-width: 640px) {
-  .dropdownContent {
-    width: 95vw;
-    left: 50%;
-    transform: translateX(-50%);
-  }
+.dropdownDivider {
+  border-top: 1px solid var(--header-border);
+  margin: 0.25rem 0.5rem;
+}
+
+.themeTrigger {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  justify-content: center;
+  border: none;
+  color: var(--header-text);
+}
+
+.themeTrigger:hover {
+  color: var(--header-hover);
+  background: var(--header-bg-hover);
+}
+
+.themeContent {
+  right: 0;
+  top: 100%;
+  margin: 0.5rem 0 0;
+  width: 10rem;
+  box-shadow: 0 10px 30px rgba(41, 40, 42, 0.08);
+}
+
+.themeCheck {
+  margin-left: auto;
+}
+
+.profileTrigger {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+}
+
+.profileContent {
+  right: 0;
+  top: 100%;
+  margin: 0.5rem 0 0;
+  width: 12rem;
+  box-shadow: 0 10px 30px rgba(41, 40, 42, 0.08);
+}
+
+.profileItem {
+  padding: 0.5rem 0.75rem;
+  color: var(--header-text);
+}
+
+.profileItem:hover {
+  background: var(--header-bg-hover);
 }
 
 .dropdownItem {

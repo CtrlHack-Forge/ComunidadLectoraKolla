@@ -98,7 +98,10 @@ export default function DomeGallery({
   openedImageHeight = '350px',
   imageBorderRadius = '30px',
   openedImageBorderRadius = '30px',
-  grayscale = true
+  grayscale = true,
+  imageFilter = grayscale ? 'grayscale(1)' : 'none',
+  openedImageFilter = imageFilter,
+  idleSpeed = 0 // grados por segundo que gira sola cuando nadie la usa; 0 = quieta
 }) {
   const rootRef = useRef(null);
   const mainRef = useRef(null);
@@ -182,7 +185,6 @@ export default function DomeGallery({
       root.style.setProperty('--overlay-blur-color', overlayBlurColor);
       root.style.setProperty('--tile-radius', imageBorderRadius);
       root.style.setProperty('--enlarge-radius', openedImageBorderRadius);
-      root.style.setProperty('--image-filter', grayscale ? 'grayscale(1)' : 'none');
       applyTransform(rotationRef.current.x, rotationRef.current.y);
 
       const enlargedOverlay = viewerRef.current?.querySelector('.enlarge');
@@ -220,7 +222,6 @@ export default function DomeGallery({
     maxRadius,
     padFactor,
     overlayBlurColor,
-    grayscale,
     imageBorderRadius,
     openedImageBorderRadius,
     openedImageWidth,
@@ -270,6 +271,46 @@ export default function DomeGallery({
     },
     [dragDampening, maxVerticalRotationDeg, stopInertia]
   );
+
+  // Giro en reposo: se detiene al señalarla, arrastrarla o abrir un libro, y fuera de pantalla.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !idleSpeed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    let last = 0;
+    let hovered = false;
+    const step = now => {
+      const dt = Math.min(now - last, 50) / 1000;
+      last = now;
+      if (!hovered && !draggingRef.current && !inertiaRAF.current && !focusedElRef.current && !openingRef.current) {
+        const { x, y } = rotationRef.current;
+        rotationRef.current = { x, y: wrapAngleSigned(y + idleSpeed * dt) };
+        applyTransform(x, rotationRef.current.y);
+      }
+      raf = requestAnimationFrame(step);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (!entry.isIntersecting) return;
+      last = performance.now();
+      raf = requestAnimationFrame(step);
+    });
+    const enter = e => {
+      if (e.pointerType === 'mouse') hovered = true;
+    };
+    const leave = () => {
+      hovered = false;
+    };
+    observer.observe(root);
+    root.addEventListener('pointerenter', enter);
+    root.addEventListener('pointerleave', leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      root.removeEventListener('pointerenter', enter);
+      root.removeEventListener('pointerleave', leave);
+    };
+  }, [idleSpeed]);
 
   useGesture(
     {
@@ -564,7 +605,8 @@ export default function DomeGallery({
         ['--overlay-blur-color']: overlayBlurColor,
         ['--tile-radius']: imageBorderRadius,
         ['--enlarge-radius']: openedImageBorderRadius,
-        ['--image-filter']: grayscale ? 'grayscale(1)' : 'none'
+        ['--image-filter']: imageFilter,
+        ['--opened-image-filter']: openedImageFilter
       }}
     >
       <main ref={mainRef} className="sphere-main">

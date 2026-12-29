@@ -1,5 +1,5 @@
 .login-shell {
-    min-height: 100dvh;
+    min-height: calc(100dvh - var(--header-height));
     display: grid;
     place-items: center;
     padding: clamp(16px, 3vw, 40px);
@@ -7,7 +7,7 @@
     z-index: 1;
   }
   
-  .login-card {
+  .login-shell .login-card {
     position: relative;
     width: min(440px, 92vw);
     background: var(--kolla-surface);
@@ -20,7 +20,7 @@
   }
 
   /* Borde animado sutil - Kolla Terracota */
-  .login-card::before {
+  .login-shell .login-card::before {
     content: "";
     position: absolute;
     inset: -2px;
@@ -41,7 +41,7 @@
   }
 
   /* Blob decorativo - Terracota */
-  .blob {
+  .login-shell .blob {
     position: absolute;
     width: 380px; height: 380px;
     border-radius: 50%;
@@ -56,23 +56,23 @@
     50% { transform: translateY(12px) translateX(-8px); }
   }
   
-  .login-header {
+  .login-shell .login-header {
     position: relative;
     z-index: 1;
     margin-bottom: 18px;
   }
-  .login-title {
+  .login-shell .login-title {
     margin: 0 0 6px;
     font-size: clamp(22px, 2.6vw, 28px);
     letter-spacing: 0.2px;
   }
-  .login-subtitle {
+  .login-shell .login-subtitle {
     margin: 0;
     color: var(--kolla-text-secondary);
     font-size: 14px;
   }
   
-  .form {
+  .login-shell .form {
     position: relative;
     z-index: 1;
     display: grid;
@@ -80,16 +80,16 @@
     margin-top: 8px;
   }
   
-  .field {
+  .login-shell .field {
     display: grid;
     gap: 6px;
   }
-  .label {
+  .login-shell .label {
     font-size: 13px;
     color: var(--kolla-text-secondary);
   }
   
-  .input {
+  .login-shell .input {
     width: 100%;
     padding: 12px 13px;
     border-radius: 10px;
@@ -100,19 +100,19 @@
     box-shadow: var(--kolla-shadow);
     transition: border 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   }
-  .input:focus {
+  .login-shell .input:focus {
     border-color: var(--kolla-primary);
     box-shadow: 0 0 0 4px rgba(168, 95, 85, 0.1);
     transform: translateY(-1px);
   }
   
-  .password-wrap {
+  .login-shell .password-wrap {
     position: relative;
   }
-  .toggle-pass {
+  .login-shell .toggle-pass {
     position: absolute;
-    right: 10px; top: 50%;
-    transform: translateY(-50%);
+    right: 10px; bottom: 0;
+    height: 50px; /* alto del campo; la etiqueta también está en este bloque */
     border: none; background: transparent; color: var(--kolla-text-secondary);
     cursor: pointer; font-size: 12px;
     display: flex;
@@ -120,17 +120,17 @@
     justify-content: center;
   }
   
-  .row {
+  .login-shell .row {
     display: flex; align-items: center; justify-content: space-between;
   }
   
-  .checkbox {
+  .login-shell .checkbox {
     display: inline-flex; gap: 8px; align-items: center;
     font-size: 13px; color: var(--kolla-text-secondary);
     cursor: pointer;
   }
   
-  .btn {
+  .login-shell .btn {
     border: none;
     border-radius: 12px;
     padding: 12px 14px;
@@ -138,49 +138,49 @@
     cursor: pointer;
     transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease;
   }
-  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .login-shell .btn:disabled { opacity: 0.6; cursor: not-allowed; }
   
-  .btn-primary {
+  .login-shell .btn-primary {
     background: linear-gradient(135deg, var(--kolla-primary), var(--kolla-primary-hover));
     color: #fff;
     box-shadow: 0 8px 24px rgba(168, 95, 85, 0.2);
   }
-  .btn-primary:hover { transform: translateY(-1px); }
+  .login-shell .btn-primary:hover { transform: translateY(-1px); }
 
-  .btn-ghost {
+  .login-shell .btn-ghost {
     background: transparent;
     color: var(--kolla-text);
     border: 1px solid var(--kolla-border);
   }
-  .btn-ghost:hover { background: var(--kolla-surface-soft); }
+  .login-shell .btn-ghost:hover { background: var(--kolla-surface-soft); }
 
-  .btn-outline {
+  .login-shell .btn-outline {
     background: transparent;
     color: var(--kolla-text);
     border: 1px solid var(--kolla-border);
   }
-  .btn-outline:hover { background: var(--kolla-surface-soft); }
+  .login-shell .btn-outline:hover { background: var(--kolla-surface-soft); }
 
-  .divider {
-    display: grid; grid-auto-flow: column; align-items: center; gap: 10px;
+  .login-shell .divider {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
     color: var(--kolla-text-secondary); font-size: 12px; margin: 8px 0;
   }
-  .divider::before, .divider::after {
+  .login-shell .divider::before, .login-shell .divider::after {
     content: "";
     height: 1px; background: var(--kolla-border);
   }
 
-  .error {
+  .login-shell .error {
     background: rgba(184, 92, 92, 0.08);
     border: 1px solid rgba(184, 92, 92, 0.35);
     color: var(--kolla-error);
     padding: 10px 12px; border-radius: 10px; font-size: 13px;
   }
 
-  .theme-switch {
+  .login-shell .theme-switch {
     position: absolute; right: 14px; top: 14px; z-index: 2;
   }
-  .theme-switch button {
+  .login-shell .theme-switch button {
     border: 1px solid var(--kolla-border);
     background: var(--kolla-surface); color: var(--kolla-text);
     padding: 8px 10px; border-radius: 10px; cursor: pointer;

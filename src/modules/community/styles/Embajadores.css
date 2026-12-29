@@ -1,6 +1,6 @@
 /* Embajadores Page Styles */
 .embajadores-main {
-  min-height: 100vh;
+  min-height: calc(100dvh - var(--header-height));
   background: linear-gradient(to bottom right, var(--kolla-surface-soft), var(--kolla-accent));
 }
 

@@ -1,94 +1,57 @@
 import React from 'react';
-import { Trophy, Award, Star } from 'lucide-react';
-import './styles/Premios.css';
+import { Award, Feather, Mountain, Trophy } from 'lucide-react';
+import InfoPage, { InfoCard, InfoCta, InfoSection } from '@/components/info/InfoPage';
+import styles from '@/components/info/InfoPage.module.css';
 
-const Premios: React.FC = () => {
-  return (
-    <main className="premios-main">
-      <div className="premios-container">
-        {/* Header Section */}
-        <div className="premios-header">
-          <Trophy className="premios-trophy-icon" />
-          <h1 className="premios-title">
-            Premios Comunidad Lectora
-          </h1>
-          <p className="premios-subtitle">
-            Descubre los premios otorgados por la Comunidad Lectora. Participa en concursos literarios y gana reconocimientos por tus obras.
-          </p>
-        </div>
+const awards = [
+  {
+    icon: <Award />,
+    title: 'Mejor Autor Novel',
+    text: 'Para nuevos talentos que sorprenden con una voz y una creatividad propias.',
+  },
+  {
+    icon: <Mountain />,
+    title: 'Literatura Boliviana',
+    text: 'Para obras que representan la riqueza cultural y literaria de Bolivia.',
+  },
+  {
+    icon: <Feather />,
+    title: 'Poesía Joven',
+    text: 'Para la voz poética de las nuevas generaciones.',
+  },
+];
 
-        {/* Premios Grid */}
-        <div className="premios-grid">
-          {/* Premio 1 */}
-          <div className="premio-card">
-            <div className="premio-header">
-              <Award className="premio-icon premio-icon-blue" />
-              <h3 className="premio-card-title">Premio al Mejor Autor Novel</h3>
-            </div>
-            <p className="premio-description">
-              Reconocimiento a los nuevos talentos literarios que demuestran creatividad excepcional.
-            </p>
-            <div className="premio-stars">
-              <Star className="star-filled" />
-              <Star className="star-filled" />
-              <Star className="star-filled" />
-              <Star className="star-filled" />
-              <Star className="star-filled" />
-            </div>
-          </div>
-
-          {/* Premio 2 */}
-          <div className="premio-card">
-            <div className="premio-header">
-              <Trophy className="premio-icon premio-icon-green" />
-              <h3 className="premio-card-title">Premio Literatura Boliviana</h3>
-            </div>
-            <p className="premio-description">
-              Destacando obras que representan la riqueza cultural y literaria de Bolivia.
-            </p>
-            <div className="premio-stars">
-              <Star className="star-filled" />
-              <Star className="star-filled" />
-              <Star className="star-filled" />
-              <Star className="star-filled" />
-              <Star />
-            </div>
-          </div>
-
-          {/* Premio 3 */}
-          <div className="premio-card">
-            <div className="premio-header">
-              <Award className="premio-icon premio-icon-purple" />
-              <h3 className="premio-card-title">Premio Poesía Joven</h3>
-            </div>
-            <p className="premio-description">
-              Reconociendo la voz poética de las nuevas generaciones literarias.
-            </p>
-            <div className="premio-stars">
-              <Star className="star-filled" />
-              <Star className="star-filled" />
-              <Star className="star-filled" />
-              <Star />
-              <Star />
-            </div>
-          </div>
-        </div>
-
-        {/* Call to Action */}
-        <div className="cta-section">
-          <h2 className="cta-title">
-            ¿Quieres participar?
-          </h2>
-          <p className="cta-description">
-            Únete a nuestros concursos literarios y demuestra tu talento. Las inscripciones están abiertas todo el año.
-          </p>
-          <button className="cta-button">
-            Ver Concursos Activos
-          </button>
-        </div>
+const Premios: React.FC = () => (
+  <InfoPage
+    title="Premios"
+    highlight="Comunidad Lectora"
+    lead="Un reconocimiento a quienes escriben las historias que nos reúnen."
+  >
+    <InfoSection>
+      <div className={`reveal-item ${styles.notice}`}>
+        <Trophy aria-hidden="true" />
+        <p>
+          <strong>Aún no hay una convocatoria abierta.</strong>
+          Las bases y las fechas se publicarán en esta página.
+        </p>
       </div>
-    </main>
-  );
-};
+    </InfoSection>
+    <InfoSection title="Las categorías">
+      <div className={styles.grid}>
+        {awards.map(({ icon, title, text }, i) => (
+          <InfoCard key={title} icon={icon} title={title} index={i}>{text}</InfoCard>
+        ))}
+      </div>
+    </InfoSection>
+    <InfoCta
+      title="Ve preparando tu historia"
+      text="Empieza hoy el texto que quieras presentar cuando se abra la convocatoria."
+      links={[
+        { label: 'Empezar a escribir', href: '/escritura/mis-historias' },
+        { label: 'Leer historias', href: '/biblioteca' },
+      ]}
+    />
+  </InfoPage>
+);
 
 export default Premios;

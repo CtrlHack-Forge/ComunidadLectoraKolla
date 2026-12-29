@@ -6,6 +6,14 @@
   border: 1px solid var(--kolla-border);
   background-color: var(--kolla-surface);
   color: var(--kolla-text);
+  animation: bookCardIn 0.4s ease-out backwards;
+}
+
+@keyframes bookCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 /* GRID INTERNO */
