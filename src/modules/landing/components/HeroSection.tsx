@@ -37,7 +37,7 @@ const HeroSection: React.FC = () => {
               <ArrowRight className="h-5 w-5" />
             </Link>
             <Link
-              href="/explore"
+              href="/biblioteca"
               className="landing-button-secondary"
             >
               Explora historias
