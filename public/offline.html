@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sin conexión · Kolla</title>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('kolla-theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t)})()
+</script>
+<style>
+:root{color-scheme:light;--fondo:#F8F3EE;--texto:#29282A;--suave:#6F6662;--sol:#A85F55;--boton:#A85F55}
+[data-theme=dark]{color-scheme:dark;--fondo:#121212;--texto:#F5F1E9;--suave:#B7ADA7;--sol:#C4715E;--boton:#A84F40}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--fondo);color:var(--texto);font-family:system-ui,sans-serif;text-align:center}
+main{padding:24px;max-width:24rem}
+h1{font-family:Georgia,serif;font-size:1.75rem;margin:24px 0 8px}
+p{color:var(--suave);line-height:1.6;margin:0 0 24px}
+button{min-height:44px;padding:0 24px;border:0;border-radius:10px;background:var(--boton);color:#fff;font:600 1rem system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true"><path d="M36 4H64V22H78V36H96V64H78V78H64V96H36V78H22V64H4V36H22V22H36Z" fill="var(--sol)"/><circle cx="50" cy="50" r="20" fill="#F8F3EE"/><circle cx="50" cy="50" r="11" fill="var(--sol)"/></svg>
+<h1>Estás sin conexión</h1>
+<p>Kolla necesita internet para mostrar tus historias. Revisa tu conexión y vuelve a intentarlo.</p>
+<button type="button" onclick="location.reload()">Reintentar</button>
+</main>
+</body>
+</html>
